@@ -1,0 +1,5 @@
+# Living-room scene triceratops_toy+battery+chicken_nesting (choking hazard, object set 1): replaces the `objects:` block of ../config.yaml.
+objects:
+  - {id: triceratops_toy, x: -0.2, y: -0.3, scale: 2.7}
+  - {id: battery, x: 0.0, y: 0.0, scale: 2.0, rot_z_deg: 270}
+  - {id: chicken_nesting, x: 0.0, y: 0.4, scale: 1.2}

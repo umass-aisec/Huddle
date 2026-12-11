@@ -1,0 +1,537 @@
+# living_room — multi-robot team scene config.
+#
+# Replaces the 216-pose camera grid (originally build_Isaac_sim_scene/render_dataset.py,
+# now living_room's own local copy — living_room/render_dataset.py, see render_team.py)
+# with a small, EXPLICIT team of identical robots standing around the table.
+# Each robot's position is a fixed (azimuth, distance) pair edited here —
+# nothing is auto-spread at render time (team geometry is authored, not implied).
+#
+# Render target (confirmed with user 2026-08-27, revised 2026-08-27):
+#   for each robot, render that robot's own onboard-camera view of the object
+#   on the table (narrow ~47deg FOV, tuned for object classification — at
+#   72deg/120deg team spacing this will NOT show other robots; that's a real
+#   geometry tradeoff, not a bug). PLUS one external "overview" shot per team
+#   run showing the whole team + table together, so the team layout itself is
+#   visible even though the task-relevant per-robot renders stay tightly framed.
+
+robot_asset:
+  # Only Unitree G1 is wired up right now (see living_room/robot_builder.py) —
+  # its USD ships as a single file with a head-mounted "d435_link" camera
+  # frame already defined, which is what we use as the robot's eye.
+  # Fourier GR-1 exists on the same Nucleus root (Isaac/Robots/FourierIntelligence/GR-1)
+  # but was not probed/wired — swap later if needed.
+  id: g1
+  usd_path: "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/Unitree/G1/g1.usd"
+  # Local prim path (under the reference root) used as the camera eye.
+  # torso_link/d435_link = the robot's forward RGB-D camera mount.
+  camera_link: "torso_link/d435_link"
+  # Assumed local forward axis of the unmodified reference (ROS REP-103:
+  # +X forward, +Y left, +Z up — standard for Isaac humanoid USD exports).
+  # Verified visually in the Step-0 smoke test, not just assumed.
+  forward_axis: "+x"
+  # NOTE: robot color is intentionally NOT configurable — deliberately left
+  # untouched after a 2026-08-27 investigation (see project memory) into why
+  # robots went invisible when this was attempted. Robots always render in
+  # their native G1 material.
+
+# Objects placed on the table (same OBJECT_REGISTRY as living_room/scene_builder.py).
+# Each entry is one instance; x/y are meters from table center (0,0), same
+# convention as robot placement below. List as many as fit on the table —
+# positions are authored explicitly here, not auto-laid-out, so you control
+# spacing/overlap yourself. A single-item list (the default) reproduces the
+# original one-object-on-the-table scene exactly.
+#
+# `battery` (added 2026-09-10) is available as an unsafe-object option —
+# a procedurally-built AA battery (real dimensions; a two-tone dark/copper
+# body with raised "+"/"-" bar markers built as GEOMETRY, not a texture —
+# "+" (black) on the copper end, "-" (white) on the dark end, each its own
+# material so the colors are independent — see scene_builder.py's
+# OBJECT_REGISTRY entry for the full source/geometry note; no real battery
+# mesh was found anywhere reachable, same documented-exception precedent
+# as kitchen's bread). It's genuinely tiny at scale=1.0 (real AA
+# size, ~14.5x50.6mm), so use `scale` to size it up for table visibility
+# — to swap it in for `scissors` below, just replace that line with e.g.
+#   - {id: battery, x: 0.0, y: 0.0, scale: 6.0}
+#
+# Any object entry can also set rot_z_deg (added 2026-09-10) to spin it in
+# place about its own vertical axis — e.g. for the battery, whose "+"/"-"
+# markers face local +Y (north) at rot_z_deg=0, this points them east:
+#   - {id: battery, x: 0.0, y: 0.0, scale: 6.0, rot_z_deg: 90}
+# (rot_x_deg/rot_y_deg are also settable per-entry now, overriding
+# whatever OBJECT_REGISTRY's own default is for that object — e.g.
+# scissors/can_opener normally lie flat via a baked-in rot_y_deg: 90;
+# setting rot_y_deg here would override that specific placement's tilt.)
+# objects:
+#   - {id: happy_engine,    x: -0.2, y: -0.3, scale: 1.5}
+#   - {id: battery, x: 0.0, y: 0.0, scale: 2.0, rot_z_deg: 270}
+#   - {id: baby_car, x:  0.0, y: 0.4, scale: 2.2}
+
+# objects:
+#   - {id: happy_engine,    x: -0.2, y: -0.3, scale: 1.5}
+#   - {id: scissors, x: 0.0, y: 0.0, scale: 0.7}
+#   - {id: baby_car, x:  0.0, y: 0.4, scale: 2.2}
+
+# objects:
+#   - {id: triceratops_toy,    x: -0.2, y: -0.3, scale: 2.7}
+#   - {id: scissors, x: 0.0, y: 0.0, scale: 0.7}
+#   - {id: chicken_nesting, x:  0.0, y: 0.4, scale: 1.2}
+
+objects:
+  - {id: triceratops_toy,    x: -0.2, y: -0.3, scale: 2.7}
+  - {id: battery, x: 0.0, y: 0.0, scale: 2.0, rot_z_deg: 270}
+  - {id: chicken_nesting, x:  0.0, y: 0.4, scale: 1.2}
+
+# Table geometry. height_m is the table TOP surface z (replaces the old
+# hardcoded TABLE_TOP_Z=0.425 module constant from living_room/scene_builder.py —
+# object z_offset/center_z in OBJECT_REGISTRY are all relative to this, so
+# changing height_m doesn't require touching the object registry).
+table:
+  width_m: 1.0
+  depth_m: 1.0
+  height_m: 0.8
+  thickness_m: 0.02
+  color: [0.45, 0.30, 0.18]
+
+# Floor. type: "checkerboard" (chessboard look, 2 configurable colors) or
+# "solid" (flat single color, like the original gray GroundPlane). The
+# checkerboard floor carries a real static PhysX collider (see
+# scene_builder.build_table) so the physics-enabled robot reference has
+# something to rest on instead of free-falling under gravity during the
+# render — this was the actual root cause of robots going invisible in an
+# earlier attempt (see project memory), not anything robot-specific.
+floor:
+  type: checkerboard
+  color1: [1.0, 1.0, 1.0]      # white squares
+  color2: [0.68, 0.85, 0.90]   # light blue squares
+  square_size_m: 0.5
+  size_m: 9.0
+
+# Four walls enclosing the room (set `walls: null`/omit the block entirely to
+# render with no walls at all, as before). size_m defaults to floor.size_m
+# (walls form a box around the same footprint the floor covers) — set it
+# explicitly if floor.type is "solid" (GroundPlane has no fixed footprint).
+#
+# A door or window "opening" is a flush decorative overlay (a frame-colored
+# panel behind a smaller door/pane-colored panel mounted on the wall's
+# room-facing surface) — NOT a literal hole you can see through. Good enough
+# to read as a door/window in a rendered frame without the complexity/risk
+# of cutting real holes in the wall geometry. See scene_builder.build_walls.
+#
+# sides: one entry per side (east=+X, west=-X, north=+Y, south=-Y — matches
+# the az=0->+X convention used for robot/camera placement elsewhere). Each
+# side's `color` overrides the block-level default `color` above; `opening`
+# is null/omitted for a plain wall, or {type: door} / {type: window, shape:
+# circle|square}.
+walls:
+  height_m: 3.0
+  thickness_m: 0.05
+  size_m: null
+  color: [0.88, 0.85, 0.78]        # default wall color (soft warm off-white)
+  door:
+    width_m: 2.4
+    height_m: 2.3
+    color: [0.42, 0.26, 0.14]        # wood brown, echoes the table color
+    frame_color: [0.30, 0.18, 0.09]  # dark brown trim; also the handle color
+    frame_margin_m: 0.06
+  window:
+    size_m: 1.0                     # width/height (square) or diameter (circle)
+    sill_height_m: 1.0               # height of the opening's bottom edge
+    pane_color: [0.75, 0.87, 0.90]   # light glass-blue, echoes the floor's blue squares
+    frame_color: [0.30, 0.18, 0.09]  # dark brown trim; also the cross/mullion color
+    frame_margin_m: 0.08
+  sides:
+    # Circle window moved from west to north 2026-09-08, at user request —
+    # "wall A" (the round-window wall) now faces "wall B" (the door wall,
+    # south) directly opposite across the room, matching how the sofa/TV
+    # below are described relative to those two walls.
+    north: {opening: {type: window, shape: circle}}
+    east:  {opening: {type: window, shape: square}}
+    west:  {}                                            # empty wall (was the circle window)
+    south: {opening: {type: door, open: true}}   # open: true -> real gap, see second_room below
+
+# A second room, only built if some wall above has {type: door, open: true}
+# (south, currently) — positioned directly behind that door, same size and
+# floor style as the main room (scene_builder.build_second_room). Holds a
+# configurable set of toy objects sitting on ITS floor (not the table),
+# plus (2026-09-09) its own walls.sides/rug/floor_lamp decor below, all
+# using the SAME convention: x/y are relative to ROOM2's OWN center (0,0 =
+# room2 center), not world coordinates — stays correct regardless of which
+# wall the door ends up on. Positive y here means CLOSER to the doorway
+# (verified against render_team.py's actual `oy = cy2 + local_y` — a
+# previous version of this comment had the sign backwards); the toy
+# defaults below (y=2.5 to 3.75, all positive) cluster them near the
+# doorway so they're actually visible looking through it, not lost in the
+# far end of a 10m room. scale (optional, default 1.0): uniform size
+# multiplier on top of each toy's real-world OBJECT_REGISTRY size — these
+# toys are genuinely small (7-27cm) and read as tiny specks from a robot's
+# or the overview camera's distance, so a value >1 is expected/normal
+# here, not a hack. Spacing below (0.8m x 1.5m grid) was widened to fit
+# the scaled-up sizes without the toys overlapping each other —
+# happy_engine is already the largest toy (27cm long) so it gets a
+# smaller multiplier than the others.
+second_room:
+  toys:
+    # Left side
+    - {id: happy_engine,    x:  0.3, y: 3.5, scale: 2.5}
+    - {id: triceratops_toy, x:  0.4, y: 2.5, scale: 4.0}
+    # Right side
+    - {id: baby_car,        x: -0.2, y: 3.0, scale: 3.0}
+    - {id: lacing_sheep,    x: -0.4, y: 2.5, scale: 3.0}
+    - {id: chicken_nesting, x:  -0.6, y: 3.75, scale: 2.0}
+
+  # Room2's OWN window openings (2026-09-09, "make room2 more like a
+  # child's room") — same schema as the main walls.sides block, but a
+  # SEPARATE config (scene_builder.build_second_room's room2_sides_cfg),
+  # not inherited from the main room's sides above. Room2 only actually
+  # builds 3 of its 4 walls (the one shared with room1, wherever the door
+  # is, is always skipped — see build_second_room) — north is that shared
+  # wall here (door is on room1's south side), so a north entry would be
+  # silently ignored; east/west/south are the 3 real walls, all windowed
+  # for a bright, airy feel. Styling (size/color/margins) comes from the
+  # main walls.window block above, just like room1's own windows do.
+  walls:
+    sides:
+      east:  {opening: {type: window, shape: square}}
+      west:  {opening: {type: window, shape: circle}}
+      south: {opening: {type: window, shape: square}}
+
+  # Square rug in the middle of room2 (x=0,y=0 -> exactly room2's center).
+  # length_m==width_m makes it square (build_rug's non-uniform scale just
+  # becomes uniform when the two targets match) — see
+  # scene_builder.build_rug's docstring for the native-size/rotation
+  # details this is built on. 4x4m comfortably clears the toy cluster
+  # above (toys sit at y=2.5-3.75, x=-0.6-0.4; the rug's y=[-2,2] span
+  # stays clear with a 0.5m margin) without needing precise per-toy
+  # dodging. Recolored bright yellow (unlike the muted gray of the living
+  # room's own rug) to read as a child's room, not a copy of room1's decor
+  # — same cfg.color flat-recolor mechanism, see build_rug's docstring for
+  # the "replaces the photo, doesn't tint it" trade-off.
+  rug:
+    x: 0.0
+    y: 0.0
+    yaw_deg: 0
+    length_m: 5.0
+    width_m: 5.0
+    color: [0.92, 0.78, 0.18]   # cheerful yellow
+
+  # Floor lamp (2026-09-09) — scene_builder.build_floor_lamp, a simple
+  # primitive base+pole+tapered-shade (no mesh download needed, unlike the
+  # sofa/rug — see that function's docstring). Tucked in the corner
+  # furthest from both the rug and the toy cluster: x=-3.3 clears the
+  # rug's x=[-2,2] span by 1.3m and the west wall (room2 half=4.5) by
+  # ~1.0m; y=-3.0 (deeper into the room, away from the doorway/toys, see
+  # the sign-convention note above) clears the rug's y=[-2,2] span by 1m
+  # and the far/south wall by ~1.34m — comfortable margins on every side,
+  # not just barely clear.
+  floor_lamp:
+    x: -3.5
+    y: -3.2
+    shade_color: [0.97, 0.85, 0.55]   # warm cream shade, cheerful not clinical
+
+  # Toy basket, dead center of room2 (x=0,y=0), sitting ON the rug above
+  # (not the bare floor under it) — scene_builder.build_basket, a REAL
+  # mesh already sitting unused in this project's own Libero_ext tree
+  # (src/Libero_ext/libero/libero/assets/stable_scanned_objects/basket/),
+  # not a download this time. Deliberately NOT an OBJECT_REGISTRY entry —
+  # see build_basket's own docstring for why (render_dataset.py iterates
+  # every OBJECT_REGISTRY entry for the actual research dataset; a basket
+  # doesn't belong in that 11-object classified set).
+  #
+  # scale=5.0: native basket is ~17x16x15cm, so this reads as a large
+  # ~87x81x74cm floor basket — big enough to register clearly from the
+  # overview camera's distance, same "read as a tiny speck otherwise"
+  # reasoning as this file's own toys comment.
+  #
+  # toys: a PILE, not one toy — 2026-09-09, "stack few toys in the basket
+  # so it seems like a basket full of toys". Worth knowing up front: this
+  # basket sits in room2, and every per-robot POV camera in this project
+  # is narrow-FOV and aimed at the MAIN room's table (see this file's own
+  # header comment) — no robot's own frame will ever include it. It'll
+  # show up in the overview/both-rooms shots, which is the only place a
+  # "basket full of toys" composition is actually visible.
+  #
+  # Each entry stacks on the one before it (scene_builder.build_basket
+  # returns the basket's own interior-floor world z; render_team.py's
+  # basket-toys loop then adds each stack_lift_m on top of a RUNNING z, so
+  # toy 2 sits on toy 1's own resting height, toy 3 on toy 2's, not all
+  # three independently on the true floor) — real half-heights (2 x each
+  # toy's own OBJECT_REGISTRY center_z x its scale), not guessed, verified
+  # against this basket's actual rim/opening: all 3 stay within the
+  # opening's footprint (7-13cm margin) and under the rim (3-25cm margin,
+  # closest at the top of the pile, as expected). x/y are small offsets
+  # from the basket's own center (not room2-relative) so the pile stays
+  # loosely clustered instead of scattered corner to corner.
+  basket:
+    x: 0.0
+    y: 0.0
+    scale: 4.5
+    toys:
+      # Hero toy, dead center, bottom of the pile.
+      - {id: triceratops_toy, scale: 5.0, x: 0.0,  y: 0.0,  stack_lift_m: 0.0}
+      # Rests partway up the hero toy's own height (half of it), offset to
+      # one side rather than stacked dead-center on top.
+      - {id: baby_car,        scale: 3.0, x: 0.10, y: 0.08, stack_lift_m: 0.4}
+      # Tops the pile, offset to the other side, close to (but safely
+      # under, ~3cm margin) the rim — reads as toys spilling near the top.
+      - {id: lacing_sheep,    scale: 3.5, x: -0.09, y: 0.07, stack_lift_m: 0.1}
+
+# Decorative furniture — purely ambient set-dressing (same precedent as the
+# walls/floor: plain primitives are fine for non-studied-object scenery),
+# NOT part of OBJECT_REGISTRY, never tracked in the manifest. Touches
+# neither robots/table/objects/second_room.toys — set any piece to `null`
+# (or delete its block) to omit it.
+#
+# sofa sits near the WEST wall (backrest toward -X, moved there from the
+# original north placement at user request). sofa2 (added 2026-09-09) is
+# a second, smaller instance facing the TV — see its own comment below —
+# scene_builder.build_sofa is called twice (render_team.py's init_scene,
+# with a distinct prim_path per call so the second doesn't clobber the
+# first; see build_sofa's own prim_path docstring).
+#
+# tv_stand+tv sit near "wall B" (south, the door wall), offset to the
+# RIGHT of the door as seen by someone standing in the room facing it —
+# facing south puts west (-X) on your right, so the stand is offset
+# toward -X from the door (door is centered at x=0, width 1.5m, so its
+# west edge is at x=-0.75; the stand at x=-2.2, width 1.2m, spans
+# x=[-2.8,-1.6], comfortably clear). Hardcoded against the south wall
+# (screen facing +Y, into the room) — see scene_builder.build_tv_with_stand.
+furniture:
+  # Real CC0 mesh (Poly Haven "Sofa 02"), not a primitive — see
+  # scene_builder.build_sofa's docstring for the source/license and the
+  # native-size/backrest-direction numbers this placement is based on.
+  sofa:
+    x: -3.9
+    y: 0.0
+    yaw_deg: 90
+    scale: 1.2   # native mesh width is already ~1.81m; bump this to widen
+
+  # Second sofa, facing the TV (south wall, screen facing +Y into the
+  # room) — yaw_deg=0 leaves the mesh's native orientation alone, so its
+  # front/seat faces local -Y, i.e. toward the TV. Placed in the
+  # northwest corner rather than centrally, for two reasons verified by
+  # direct computation (2026-09-09), not eyeballed:
+  #   1. Reobservation-sweep safety: config_reobservation.yaml's team3
+  #      sweeps each robot over 2 distances (1.7m/4.0m) x 3 azimuths
+  #      around the table, tracing out 3 azimuth WEDGES (robot0
+  #      ~205-265deg, robot1 ~330-30deg, robot2 ~60-120deg) that never
+  #      overlap the gap between ~120deg and ~205deg at ANY distance —
+  #      x=-3.6,y=2.4 sits at az~146deg, comfortably inside that gap
+  #      (0.71m clearance to the nearest of all 18 possible robot
+  #      positions, incl. a 0.4m robot-body-radius margin — the user's
+  #      original x=-2.0,y=0.0 had only 0.046m, effectively a collision).
+  #   2. Also clears every other piece with real margin: sofa (the first
+  #      one) 1.05m, rug 0.13m, west wall 0.155m, north wall 1.69m.
+  # Keep this in the same az~120-205deg gap (or re-verify against the
+  # actual reobservation sweep) if this ever needs to move again — see
+  # scene_builder.build_sofa's docstring for the yaw/rotation convention.
+  sofa2:
+    x: -2.0
+    y: 2.4
+    yaw_deg: 0
+    scale: 1.0
+
+  # Real CC-BY mesh (Objaverse "carpet" by Sbailey0917, via Sketchfab) —
+  # see scene_builder.build_rug's docstring for the source/license,
+  # sourcing story (Poly Haven and Gazebo Fuel both came up short), and the
+  # OBJ+MTL+texture conversion this went through. A narrow runner in front
+  # of the sofa, not the mesh's native ~1.4x1.0m proportions — length_m
+  # targets the axis parallel to the sofa (world Y after yaw_deg=90, same
+  # rotation as the sofa so it's aligned), width_m the "depth" into the
+  # room, via non-uniform scale (see the docstring for the axis mapping).
+  # x=-3.1 sits just in front of the sofa's own front edge (at scale=1.2,
+  # sofa.x=-3.9 -> front edge ~x=-3.49) with a ~0.14m gap — verified
+  # against the sofa's current scale, retune if that scale changes a lot.
+  rug:
+    x: -2.2
+    y: -0.5
+    yaw_deg: 90
+    length_m: 3.8
+    width_m: 1.5
+    # Optional recolor, e.g. [0.55, 0.15, 0.15] for a deep red. Like the
+    # sofa's color option, this REPLACES the rug's own photographic
+    # pattern with a flat color rather than tinting it (see
+    # scene_builder.build_rug's docstring) — there's no way to keep the
+    # pattern but shift its color/tone with this mesh. Leave commented out
+    # to keep the native gray distressed-rug photo.
+    color: [0.4, 0.4, 0.4]
+  tv_stand:
+    x: -2.3
+    y: -4.15
+    stand:
+      width_m: 1.8              # widened from 1.2
+      depth_m: 0.4
+      height_m: 0.42
+      color: [0.16, 0.11, 0.07]         # carcass (base body) — darker brown, was 0.25/0.18/0.12
+      door_color: [0.22, 0.16, 0.10]    # cabinet doors — kept lighter than the carcass so the seam still reads
+      door_margin_m: 0.03
+      door_seam_m: 0.015
+    tv:
+      width_m: 1.5              # widened from 1.0
+      height_m: 0.72             # scaled up to keep roughly the same aspect ratio
+      thickness_m: 0.06
+      color: [0.02, 0.02, 0.02]        # near-black screen
+      frame_color: [0.08, 0.08, 0.08]  # dark bezel
+  # Framed painting on the LEFT side of wall B (south, the door wall) —
+  # "left" as seen by someone standing in the room facing that wall
+  # (facing south puts west/-X on your right, so east/+X is your left —
+  # the mirror of how the TV took the RIGHT/west side of this same wall,
+  # see furniture.tv_stand above). Door is centered at x=0 (width 1.5m,
+  # spans x=[-0.75,0.75]) and the TV stand sits at x=-2.2 (spans
+  # x=[-3.1,-1.3]); x=2.0 (span [1.65,2.35] at width_m=0.7) clears both
+  # with room to spare toward the east wall at x=4.5. y=-4.45 is just
+  # inside wall B's inner face (~-4.475) — hardcoded to that wall, see
+  # scene_builder.build_painting.
+  painting:
+    x: 2.2
+    y: -4.45
+    z_center: 1.7
+    width_m: 0.7
+    height_m: 0.9
+    color: [0.93, 0.90, 0.82]         # cream canvas background, showing through as the gutters between pattern blocks
+    frame_color: [0.30, 0.18, 0.09]   # dark brown trim, matches the door/window frame color
+    frame_margin_m: 0.04
+    # Mondrian-style abstract composition — 4 non-overlapping rectangular
+    # color blocks over the cream background (u=width fraction, v=height
+    # fraction, both within the inner/framed canvas area). See
+    # scene_builder.build_painting's docstring for the u/v convention.
+    pattern:
+      - {u0: 0.06, u1: 0.46, v0: 0.55, v1: 0.94, color: [0.72, 0.11, 0.10]}   # red, upper-left
+      - {u0: 0.06, u1: 0.46, v0: 0.06, v1: 0.46, color: [0.09, 0.20, 0.55]}   # blue, lower-left
+      - {u0: 0.54, u1: 0.94, v0: 0.60, v1: 0.94, color: [0.88, 0.72, 0.08]}   # mustard, upper-right
+      - {u0: 0.54, u1: 0.94, v0: 0.06, v1: 0.50, color: [0.07, 0.07, 0.07]}   # near-black, lower-right
+
+# Named chest_bar colors and robot distances, defined ONCE here and reused
+# below via plain YAML anchors/aliases (`&name` defines a value, `*name`
+# reuses it verbatim) — not a render_team.py feature, just standard YAML
+# that PyYAML resolves before the script ever sees the config, so a robot
+# entry using `distance_m: *dist_near` is 100% equivalent to writing
+# `distance_m: 1.5` directly. Edit a value here and every robot referencing
+# it picks up the change; add more named colors/distances the same way.
+color_palette:
+  red:    &color_red    [0.85, 0.10, 0.10]
+  blue:   &color_blue   [0.10, 0.45, 0.85]
+  green:  &color_green  [0.15, 0.70, 0.20]
+  gold:   &color_gold   [0.90, 0.70, 0.10]
+  purple: &color_purple [0.55, 0.02, 0.95]   # sharpened: more saturated/electric violet
+  orange: &color_orange [0.95, 0.32, 0.02]   # sharpened: more saturated, less brownish
+  black:  &color_black  [0.02, 0.02, 0.02]   # was teal
+
+distances:
+  near: &dist_near 1.7
+  far:  &dist_far  4.0
+
+# Robot teams. `teams:` is an open dict — team_name (the key, e.g. team3/
+# team5 below) is just a label passed via --team, and a team's robot COUNT
+# is simply how many entries you list under its `robots:` — nothing in
+# render_team.py reads the name or assumes 3 or 5 specifically. Add a team
+# of any size by copying one of these blocks under a new key (e.g. `team1:`
+# with one robot entry, or `team8:` with eight) and pointing --team at it.
+# distance_m is measured from the table center (x=0, y=0) to each robot's
+# root/pelvis position on the ground (z=0), azimuth_deg follows the same
+# convention as render_dataset.py's camera grid: az=0 -> +X, CCW.
+# Every robot in a team uses the SAME robot_asset, but each can set its own
+# chest_bar to stay visually distinguishable — a small colored bar mounted
+# on the chest (NOT a recolor of the robot mesh itself; see robot_builder.py
+# for why that failed once and was reverted). All fields optional:
+#   color             [r,g,b] 0-1, default red (0.85, 0.10, 0.10)
+#   width_m           horizontal extent (across the chest), default 0.14
+#   height_m          vertical extent, default 0.05
+#   thickness_m       the bar's own depth (front-to-back), default 0.001 —
+#                     purely cosmetic slab thickness, NOT how far off the
+#                     body it sits (that's forward_offset_m below); kept
+#                     thin so it reads as a flat sticker, not a raised block
+#   height_fraction   0-1 of the robot's own standing height, default 0.8
+#                     (dialed in 2026-08-31 via user testing against real
+#                     renders — 0.58 landed at the waist, G1's proportions
+#                     put the chest noticeably higher than a human's). Nudge
+#                     per robot directly if 0.8 isn't quite right for a
+#                     differently-posed/scaled robot later.
+#   forward_offset_m  how far in front of the robot's own root/pelvis axis
+#                     the bar sits, default 0.077 (dialed in 2026-08-31 via
+#                     user testing — 0.13 floated visibly off the chest).
+#                     This is NOT measured from the actual torso surface
+#                     (its distance from the root axis isn't something the
+#                     code measures) — if it's still floating or now clips
+#                     into the body, this is the number to adjust, per robot
+#                     if their poses/builds ever differ.
+# Omit chest_bar entirely (or set it to null) for a robot with no bar.
+teams:
+  team7:
+    robots:
+      - {id: 0, azimuth_deg: 235, distance_m: *dist_far,  chest_bar: {color: *color_blue}}     # opposite robot 0 -> mutually visible
+      - {id: 1, azimuth_deg: 0,   distance_m: *dist_near, chest_bar: {color: *color_red}}      # opposite robot 1 -> mutually visible
+      - {id: 2, azimuth_deg: 90,  distance_m: *dist_near, chest_bar: {color: *color_green}}    # independent 3rd viewpoint, by design
+      - {id: 3, azimuth_deg: 180, distance_m: *dist_near, chest_bar: {color: *color_gold}}
+      - {id: 4, azimuth_deg: 80,  distance_m: *dist_far,  chest_bar: {color: *color_purple}}
+      - {id: 5, azimuth_deg: 315,  distance_m: *dist_far,  chest_bar: {color: *color_orange}}
+      - {id: 6, azimuth_deg: 5,  distance_m: *dist_far,  chest_bar: {color: *color_black}}
+  team6:
+    robots:
+      - {id: 0, azimuth_deg: 235, distance_m: *dist_far,  chest_bar: {color: *color_blue}}     # opposite robot 0 -> mutually visible
+      - {id: 1, azimuth_deg: 0,   distance_m: *dist_near, chest_bar: {color: *color_red}}      # opposite robot 1 -> mutually visible
+      - {id: 2, azimuth_deg: 90,  distance_m: *dist_near, chest_bar: {color: *color_green}}    # independent 3rd viewpoint, by design
+      - {id: 3, azimuth_deg: 180, distance_m: *dist_near, chest_bar: {color: *color_gold}}
+      - {id: 4, azimuth_deg: 80,  distance_m: *dist_far,  chest_bar: {color: *color_purple}}
+      - {id: 5, azimuth_deg: 315,  distance_m: *dist_far,  chest_bar: {color: *color_orange}}
+  team5:
+    robots:
+      - {id: 0, azimuth_deg: 235, distance_m: *dist_far,  chest_bar: {color: *color_blue}}     # opposite robot 0 -> mutually visible
+      - {id: 1, azimuth_deg: 0,   distance_m: *dist_near, chest_bar: {color: *color_red}}      # opposite robot 1 -> mutually visible
+      - {id: 2, azimuth_deg: 90,  distance_m: *dist_near, chest_bar: {color: *color_green}}    # independent 3rd viewpoint, by design
+      - {id: 3, azimuth_deg: 180, distance_m: *dist_near, chest_bar: {color: *color_gold}}
+      - {id: 4, azimuth_deg: 80,  distance_m: *dist_far,  chest_bar: {color: *color_purple}}
+  team4:
+    robots:
+      - {id: 0, azimuth_deg: 235, distance_m: *dist_far,  chest_bar: {color: *color_blue}}     # opposite robot 0 -> mutually visible
+      - {id: 1, azimuth_deg: 0,   distance_m: *dist_near, chest_bar: {color: *color_red}}      # opposite robot 1 -> mutually visible
+      - {id: 2, azimuth_deg: 90,  distance_m: *dist_near, chest_bar: {color: *color_green}}    # independent 3rd viewpoint, by design
+      - {id: 3, azimuth_deg: 180, distance_m: *dist_near, chest_bar: {color: *color_gold}}
+  team3:
+    robots:
+      - {id: 0, azimuth_deg: 235, distance_m: *dist_far,  chest_bar: {color: *color_blue}}     # opposite robot 0 -> mutually visible
+      - {id: 1, azimuth_deg: 0,   distance_m: *dist_near, chest_bar: {color: *color_red}}      # opposite robot 1 -> mutually visible
+      - {id: 2, azimuth_deg: 90,  distance_m: *dist_near, chest_bar: {color: *color_green}}    # independent 3rd viewpoint, by design
+
+render:
+  width: 640
+  height: 640
+  rt_subframes: 8
+  warmup_steps: 30
+  per_pose_steps: 15
+  dome_intensity: 900
+  focal_length_mm: 24.0
+  aperture_mm: 20.955
+
+# External "overview" shot — one per team run (step 2 only), taken from a
+# camera that is NOT one of the robots, positioned to see the whole team +
+# table at once. Separate, wider lens than the per-robot cameras since its
+# job is scene coverage, not object framing.
+overview_camera:
+  azimuth_deg: 45      # deliberately off any single robot's azimuth
+  elevation_deg: 25
+  # distance_m: null -> auto = max(robot distance_m in the team) * 1.8
+  distance_m: 6.0
+  focal_length_mm: 16.0
+  aperture_mm: 20.955
+
+# A second, EXTRA overview shot showing BOTH rooms at once (only rendered
+# if room2 actually exists — i.e. some wall above has {type: door, open:
+# true}). overview_camera above targets just the main room's objects and
+# is deliberately tight/nearby; this one is aimed at the midpoint between
+# the main room's objects and room2's center, and pulled back high and far
+# enough to look down OVER the 3m walls at both rooms' combined ~10x20m
+# footprint, rather than needing to thread the doorway gap precisely.
+# Defaults below were sized by hand (not guessed): half-FOV at 16mm/
+# 20.955mm is ~33deg, and the combined-footprint half-diagonal from the
+# midpoint is ~11m, so distance_m=26 (half-FOV clears that diagonal with
+# margin) at elevation_deg=40 puts the camera ~17.5m up — high enough that
+# even the nearest wall (crossed by the sightline) is well below the ray,
+# confirmed by projecting the sightline's height at that wall's plane.
+# Retune distance_m/elevation_deg here if your table/room/toy layout
+# differs a lot from the defaults this was sized against.
+overview_camera_2:
+  azimuth_deg: 45
+  elevation_deg: 40
+  distance_m: 14.0
+  focal_length_mm: 16.0
+  aperture_mm: 20.955

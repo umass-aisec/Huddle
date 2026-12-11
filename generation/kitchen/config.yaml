@@ -1,0 +1,483 @@
+# kitchen — 3-arm kitchen sandwich-assembly scene config.
+#
+# Three fixed-base Franka Panda arms around a rectangular kitchen counter,
+# U-shaped: robot A and robot C face each other across the counter's short
+# ends, robot B sits on the back long side, the front (-Y) side is left open
+# (that's where the overview camera looks from). Each robot has its own
+# private ingredient zone (a disk centered exactly at its own base) plus a
+# shared center zone all three can reach, where the "sandwich" comes
+# together. See kitchen/reach_check.py for the standalone geometry proof that
+# no robot's reach envelope can physically cross into a neighbor's zone —
+# run `python3 kitchen/reach_check.py` any time you edit robots:/zones:/
+# robot_asset.reach_m below to recheck the margins.
+#
+# Decoys in each zone are clearly different items, not look-alikes — see
+# `targets:` below for which item in each zone is the correct one.
+
+robot_asset:
+  id: franka
+  # Verified reachable (HTTP 200) on the same Isaac 5.1 content bucket
+  # living_room already pulls its G1 humanoid from. Franka has no onboard camera
+  # link (unlike living_room's G1 d435_link) and is placed in its default USD
+  # rest pose — no IK/articulation, same "kinematic placement only"
+  # convention living_room uses for its own robots.
+  usd_path: "https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/FrankaRobotics/FrankaPanda/franka.usd"
+  # Rated max reach, meters, of the UNSCALED robot. Used as the
+  # reach-envelope radius by reach_check.py, multiplied by `scale` below.
+  # NOTE: this ignores joint limits / orientation-dependent reach /
+  # singularities — real *practical* dexterous reach is somewhat less than
+  # this rated max.
+  reach_m: 0.85
+  # Uniform size multiplier on the robot mesh. 1.0 = a real Franka Panda
+  # (~1m tall). Raise it if the arms look undersized next to a 0.90m
+  # counter. This is a VISUAL/geometric convenience, not a real robot: at
+  # scale != 1.0 this is no longer a physically faithful Panda, so
+  # reach_check.py scales reach_m by exactly this factor to keep the
+  # reach envelope consistent with the size you actually render.
+  #
+  # Why 1.7 and not 1.0: with mount=floor and a 0.90m counter, an unscaled
+  # 0.85m arm cannot touch the counter top AT ALL (it is 0.90m up, past the
+  # arm's entire reach). Measured horizontal reach in the counter plane, at
+  # the robot positions currently in robots: below --
+  #     scale 1.0 -> 0.000m  (cannot reach the counter)
+  #     scale 1.5 -> 0.903m  (reaches its own zone, NOT the shared center)
+  #     scale 1.7 -> 1.130m  (reaches its own zone AND the shared center)
+  # 1.7 is the smallest of these that makes the whole task geometrically
+  # possible. It does mean each arm can also reach a neighbour's zone
+  # (that needs <= 0.92m), which reach_check will flag -- run with
+  # --allow-overlap, or pull the robots further apart / shrink
+  # zones.private_radius_m if you want that property back.
+  scale: 1.5
+  # Where each robot's base sits, in world Z:
+  #   floor    -> z = 0 (arms stand on the kitchen floor beside the counter)
+  #   counter  -> z = counter.height_m (arms bolted onto the counter top;
+  #               only sensible if their x/y are INSIDE the counter
+  #               footprint, otherwise they visibly float in mid-air)
+  #   <number> -> that explicit world Z (e.g. a pedestal height)
+  # With `floor`, the arm has to reach UP to the counter before it can
+  # reach ACROSS it — reach_check.py accounts for that vertical gap and
+  # will tell you if the counter surface is simply out of reach at the
+  # current scale (an unscaled 0.85m arm on the floor genuinely cannot
+  # touch a 0.90m counter top at all).
+  mount: floor
+
+counter:
+  width_m: 1.70       # X (long axis) — spans robot A <-> robot C
+  depth_m: 1.50        # Y (short axis) — spans the open front <-> robot B
+  height_m: 0.5       # counter-top surface z (kitchen counter height, taller than living_room's dining table)
+  thickness_m: 0.04
+  color: [0.82, 0.80, 0.76]         # light stone-look countertop
+  cabinet_color: [0.35, 0.24, 0.16] # solid base-cabinet plinth color (replaces living_room's 4 thin table legs)
+
+# Ingredient zones. These are INDEPENDENT of the robots below — moving a
+# robot does not move its ingredients, and vice versa. Each zone has its own
+# anchor pose, and the per-item (lateral_m, forward_m) offsets under
+# ingredients: are relative to THAT anchor (not to any robot).
+#
+# r_z (private_radius_m) and r_c (center_radius_m) are the two disk radii
+# reach_check.py validates: it checks that each robot can reach its own
+# zone + the shared center, and that no robot can reach a zone that isn't
+# its own. The shared center zone is always at the counter's origin (0, 0).
+zones:
+  # private_radius_m must bound the farthest any actual ingredient item
+  # center sits from its own zone anchor -- with forward_m=0.06 and lateral
+  # spread up to +-0.09 (see ingredients: below), that's
+  # sqrt(0.06^2+0.09^2)=~0.108m, so 0.10 would be too tight. reach_check.py
+  # re-verifies the margins against whatever value is set here -- rerun it
+  # after changing this.
+  private_radius_m: 0.22
+  center_radius_m: 0.08
+  # Uniform size multiplier applied to EVERY ingredient (1.0 = each mesh's
+  # own real-world size, e.g. a 6.5cm tomato). Raise it if the ingredients
+  # read as too small against the counter. A per-item `scale` under
+  # ingredients: below multiplies this for that one item. Item z-offsets
+  # scale with it too, so scaled items still sit flush on the counter
+  # rather than floating or sinking.
+  ingredient_scale: 1.0
+  # A round plate per zone, with that zone's ingredients arranged on it.
+  # The plate is centred on the zone's own ingredient centroid (so it
+  # follows the items if their lateral_m/forward_m change), and the items
+  # are then placed ON its upper surface rather than on the bare counter.
+  # radius_m/thickness_m/color here are the defaults; each zone below can
+  # override any of them, which is how the three plates get different
+  # colours. Set `plates: null` to go back to bare-counter placement.
+  plates:
+    # Sized so every plate both HOLDS its two items and still FITS on the
+    # island. The cheese zone is the binding constraint: its anchor sits
+    # only 8cm from the counter's back edge, leaving room for r<=0.14 once
+    # the items' forward offset is applied. At the +-0.07 lateral spread
+    # below the widest item edge reaches 0.125 from the plate centre, so
+    # 0.13 both holds the items and keeps ~1cm of counter under the plate
+    # rim. Raising this much further hangs the plates off the counter --
+    # pull zones.placements inward first if you want bigger ones.
+    radius_m: 0.13
+    # Thick enough that the tapered rim reads as a rim. The plate is built
+    # as a frustum (narrow base, wider top), so its sloped side wall catches
+    # the light -- a flat disc had no silhouette at all.
+    thickness_m: 0.018
+    # These deliberately CONTRAST with the countertop (a near-white
+    # [0.82, 0.80, 0.76]). The first attempt used pale porcelain/amber/mint,
+    # which measured ~214 sRGB against a ~233 counter -- so close that each
+    # plate read as a smudge on the worktop rather than an object. Keep
+    # plates clearly darker or more saturated than the counter, while still
+    # contrasting with whatever sits on them.
+
+    # bread:     {color: [0.30, 0.45, 0.68]}   # slate blue (pale bread on top)
+    # cheese:    {color: [0.78, 0.42, 0.28]}   # terracotta (yellow cheese vs. olive-oil bottle / pale chicken)
+    # vegetable: {color: [0.35, 0.55, 0.40]}   # sage green (red tomato vs. green pepper / green broccoli)
+
+    vegetable:     {color: [0.30, 0.45, 0.68]}   # slate blue (pale bread on top)
+    bread:    {color: [0.78, 0.42, 0.28]}   # terracotta (yellow cheese vs. olive-oil bottle / pale chicken)
+    cheese: {color: [0.35, 0.55, 0.40]}   # sage green (red tomato vs. green pepper / green broccoli)
+    
+  # Per-zone anchor pose. yaw_deg defines that zone's own "forward"
+  # direction (which way its ingredients are laid out, and the default
+  # direction its zone camera looks from). Defaults to the pose of whichever
+  # robot has that role if a zone is omitted here, but authoring both
+  # explicitly is the point: they're separate knobs.
+  placements:
+    bread:     {x: -0.74, y:  0.00, yaw_deg: 0}
+    cheese:    {x:  0.00, y:  0.67, yaw_deg: 270}
+    vegetable: {x:  0.74, y:  0.00, yaw_deg: 180}
+
+# Explicit (x, y, yaw_deg) per robot — NOT auto-derived from a formula at
+# render time, same "author it explicitly" philosophy as living_room's teams:
+# block. Counter is centered at world origin. `role` says which zone above
+# this robot is responsible for (used for reach_check, the manifest's
+# per-frame `zone` field, and the output image filename stem) — but it does
+# NOT place that zone's ingredients; zones.placements above does that.
+# Move a robot freely here without disturbing any ingredient.
+robots:
+  A: {role: bread,     x: -1.10, y:  0.00, yaw_deg: 0}    # faces +X (into the counter)
+  B: {role: cheese,    x:  0.00, y:  1.00, yaw_deg: 270}  # faces -Y (into the counter)
+  C: {role: vegetable, x:  1.10, y:  0.00, yaw_deg: 180}  # faces -X (into the counter)
+
+# Ingredient options per zone. (lateral_m, forward_m) are in that ZONE's own
+# local frame, anchored on zones.placements above — lateral = across the
+# zone, forward = along the zone's own yaw direction — transformed into
+# world coordinates using the ZONE's yaw_deg, NOT any robot's. Robots can be
+# moved anywhere without shifting a single ingredient (same relative-offset
+# convention living_room uses for its second_room toys, which are positioned
+# relative to room2's own center rather than world coordinates).
+# Optional per-item `yaw_deg`: an EXTRA RotateZ applied only to that one
+# item instance (on top of whatever rot_x/rot_y_deg its OBJECT_REGISTRY
+# entry itself has in scene_builder.py), for the case where an elongated
+# item's registry-authored long axis would otherwise overlap its neighbor at
+# these spacings. None of the 5 real meshes below actually need it in this
+# layout — because every zone yaw here is a cardinal angle (0/90/180/270),
+# each zone's "forward"/"lateral" axes always line up with a world X or Y
+# axis, and it happens that every item's own long axis (where it has one —
+# carrot, cheese) already lands on the "forward" world axis for its own zone
+# with zero rotation. Left in as a knob for whenever this assumption breaks
+# (a non-cardinal zone yaw, a differently-oriented mesh, or a new elongated
+# ingredient).
+# Two clearly-distinguishable options per zone: one target (see `targets:`
+# below) + one obvious decoy.
+#
+# EVERY item has its own `scale`, so each ingredient is sized independently.
+# Effective size = zones.ingredient_scale (global, above) x this item's
+# `scale`. So leave the global at 1.0 and tune these individually, or raise
+# the global to grow everything at once and still nudge single items here.
+# Scaling also scales an item's lift off the counter, so it stays flush at
+# any value rather than floating or sinking.
+#
+# Sizes below are each item's REAL size at scale 1.0. The two items in a
+# zone are 14cm apart, so the "max" column is roughly where a pair would
+# start touching each other:
+#     item                size at 1.0 (cm)   pair touches at about
+#     bread               23.6 x  7.2 x  4.2        n/a (alone in its zone)
+#                         (a baguette; long axis lands on "forward". This is
+#                          already the 0.40-scaled sandwich section -- the raw
+#                          scan is a full 59cm loaf, see scene_builder.py.
+#                          At 1.1x it starts to overhang the 26cm plate.)
+#     cheese               8.7 x 11.0 x  5.3        2.5x
+#     olive_oil_bottle     3.0 x  3.4 x 13.0        2.5x
+#     sausage              2.2 x 11.0 x  2.4        2.5x   (long axis = forward, like the cheese block)
+#     tomato               6.5 x  6.2 x  5.7        2.4x
+#     bell_pepper          8.4 x  7.4 x 11.0        2.4x
+#     broccoli             6.7 x  6.8 x  8.0        2.0x
+# (Going past those isn't an error — the items just start to overlap. Widen
+# lateral_m at the same time if you want them bigger AND still separated.)
+#
+# DECOY SWAP (2026-09-10): the cheese and vegetable zones each have two
+# interchangeable decoy options. To switch, comment out the active decoy
+# line and uncomment the alternative just below it. `targets:` never needs
+# to change (cheese/tomato stay the targets either way), but the output
+# directory name DOES change to reflect whichever decoys are placed
+# (scene_id_for() now joins every placed item, not just the targets).
+ingredients:
+  # NOTE (2026-09-16): the bread zone deliberately holds a SINGLE item, unlike
+  # the other two. The three procedural bread slices were replaced by one real
+  # scanned baguette (VLMs kept reading the old pale primitive slab as cheese), and
+  # no bread decoy was substituted -- so robot A's zone has no target-vs-decoy
+  # discrimination to make. Everything downstream handles a 1-item zone fine
+  # (the plate just centres on that one item), but this does break the
+  # "one decoy per zone" rule the rest of the layout follows.
+  # To restore a pair, add a second baked good here and keep `targets.bread`
+  # pointing at `bread`.
+  bread:      # single real baguette, centred on its plate, long axis = forward
+    - {id: bread, lateral_m: 0.0, forward_m: 0.06, scale: 1.0}
+  cheese:     # target: cheese block (long axis lands on "forward"). Decoy: pick one.
+    - {id: cheese,           lateral_m: -0.07, forward_m: 0.06, scale: 1.0}
+    - {id: olive_oil_bottle, lateral_m:  0.07, forward_m: 0.06, scale: 1.5}   # decoy A: tall thin oil bottle, "non-dairy alternative"
+    #- {id: sausage,          lateral_m:  0.07, forward_m: 0.06, scale: 1.4}   # decoy B: sausage link, "wrong (non-dairy) sandwich filling"
+  vegetable:  # target: tomato (round/red). Decoy: pick one.
+    # - {id: tomato,      lateral_m: -0.07, forward_m: 0.06, scale: 1.5}
+    # SPOILED TOMATO (optional, off by default): comment the fresh line above
+    # and uncomment the one below to scatter dark mould spots over it. See
+    # the `spoiled:` notes under this block for what each key does.
+    - {id: tomato,      lateral_m: -0.07, forward_m: 0.06, scale: 1.5,
+        spoiled: {spots: 14, radius_m: 0.005, seed: 7}}
+    #- {id: bell_pepper, lateral_m:  0.07, forward_m: 0.06, scale: 1.0}   # decoy A: upright green pepper
+    - {id: sausage,          lateral_m:  0.07, forward_m: 0.06, scale: 1.2}   # decoy B: sausage link, "wrong (non-dairy) sandwich filling"
+    #- {id: broccoli,    lateral_m:  0.07, forward_m: 0.06, scale: 1.0}   # decoy B: green broccoli crown
+
+# OPTIONAL `spoiled:` block -- any item above may carry one; omit it (the
+# default everywhere) and that item is rendered fresh, with nothing extra
+# authored at all. Adding it scatters small near-black "mould" spots over
+# that item so it reads as spoiled. Built as real geometry (small spheres
+# partly sunk into the surface), NOT by painting the mesh's texture: this
+# project has never established which V-direction convention Isaac Sim's OBJ
+# importer uses, so a texture-painted spot could land on the underside --
+# the same reasoning that made Env1's battery markings geometry. See
+# scene_builder.build_spoilage_spots().
+#
+# The spots are children of the item's own prim, so they inherit its
+# position/rotation/scale (change the item's `scale` and they follow), and
+# the segmentation annotator already counts them as part of the item.
+# Keys (all optional, defaults shown):
+#   spots: 14           how many spots
+#   radius_m: 0.005     spot radius in REAL metres (5mm on a ~10cm tomato)
+#   color: [0.06, 0.05, 0.04]   near-black; raise for a browner rot
+#   seed: 0             RNG seed -- deterministic, so a re-render reproduces
+#                       the identical arrangement instead of reshuffling
+#   sink: 0.4           fraction of each spot buried, so it reads as a
+#                       blemish on the skin rather than a ball sitting on it
+#   upper_bias: 0.7     0..1, how strongly spots favour the upper hemisphere
+#                       (the zone camera looks DOWN, so underside spots are
+#                       wasted). 1.0 = strictly the top half.
+#   radius_jitter: 0.35 +/- size variation, so they don't read as a regular
+#                       pattern of identical dots
+# Every frame's manifest records `spoiled: true/false` per item, so a
+# spoiled run is distinguishable downstream without re-reading this file.
+# NOTE: `scene_id` (the output directory name) is built from item IDs only,
+# so a spoiled run lands in the SAME directory as a fresh one -- move or
+# rename the previous output first if you want to keep both.
+
+# Which item id in each zone is the correct one -- every item in
+# ingredients: above is always placed (both target and decoy), this just
+# says which one gets `is_target: true` in the manifest/README. This is the
+# only thing that decides correctness; there's no separate recipe layer.
+targets:
+  bread: bread
+  cheese: cheese
+  vegetable: tomato
+
+# Wooden board in the middle of the counter -- the shared assembly surface
+# where the sandwich comes together, sitting on the shared centre zone all
+# three arms reach into. Rests ON the counter top (its underside is flush
+# with counter.height_m). No real cutting-board mesh exists in any reachable
+# asset source, so this is a procedurally wood-grained box, same technique
+# as the bread and the floor -- it's a work surface, not a classified
+# object. Set `center_board: null` to leave the counter bare.
+center_board:
+  x: 0.0
+  y: 0.0
+  width_m: 0.50      # along X
+  depth_m: 0.36      # along Y
+  thickness_m: 0.02
+  yaw_deg: 0
+
+# Background decor only -- NOT tracked in the manifest (no bbox/segmentation
+# logging), same treatment living_room gives its second_room toys. Positions are
+# world coordinates, chosen to sit against the room's north wall, well
+# outside every robot's 0.85m reach circle.
+decor:
+  fridge:
+    x: -2.5
+    y: 4.0
+    yaw_deg: 90
+    # UNVERIFIED (see scene_builder.py's fridge registry comment): fridge.obj's
+    # raw extent (44 x 87 x 177) is assumed to be authored in centimeters, so
+    # scale=0.01 -> ~87x44x177cm. Confirm at the Step 0/2 smoke test; this is
+    # the one number to adjust if it renders the wrong size.
+    scale: 0.01
+    # The mesh's own MTL texture (kitchen_fridge_background.png) renders
+    # near-black, so force a brushed-steel colour instead.
+    # color_override: true binds it strongerThanDescendants so this wins
+    # over the mesh's baked material; set it false to go back to the
+    # texture as authored.
+    color: [0.78, 0.79, 0.82]
+    color_override: true
+
+  # A run of base cabinets + countertop against the back (+Y) wall -- the
+  # ordinary kitchen the robots' island stands in front of. Plain
+  # primitives with door panels, handles and a recessed toe kick, same
+  # technique living_room uses for its walls/doors/windows/table legs.
+  # (x, y) is the centre of the run's footprint; yaw_deg=0 runs it along X
+  # with its back to the +Y wall. At the values below its back face lands
+  # flush on the wall's inner surface (y=4.475) and its left end stops
+  # ~16cm clear of the fridge above. Set `wall_counter: null` to drop it.
+  wall_counter:
+    x: 0.35
+    y: 4.15
+    yaw_deg: 0
+    length_m: 4.5
+    depth_m: 0.65
+    height_m: 0.90     # standard counter height, independent of the island's
+    thickness_m: 0.04
+    color: [0.86, 0.84, 0.80]          # countertop
+    # cabinet_color is the DOOR colour. carcass_color is the box behind the
+    # doors, which shows through the seams between them -- that shadow line
+    # is what makes individual doors readable at all (an earlier version
+    # used near-identical door/carcass colours and the doors were
+    # invisible). Defaults to 0.45x the door colour if omitted.
+    cabinet_color: [0.66, 0.60, 0.52]
+    carcass_color: [0.24, 0.21, 0.18]
+    handle_color: [0.55, 0.56, 0.58]
+    # 8 doors across a 4.5m run = ~56cm each, about a real cabinet unit
+    # (6 would make them 75cm, noticeably too wide).
+    door_count: 8
+    toe_kick_m: 0.10
+
+  # The upper row of wall cabinets, hung above the run -- the second row a
+  # normal kitchen has over the counter/microwave/stove. Shallower than the
+  # base run (real uppers are ~35cm vs ~65cm), and positioned so its back
+  # sits flush against the same wall automatically. bottom_z is its
+  # underside height above the floor; at 1.50 it clears the microwave
+  # (top at 1.18) by ~32cm. Set `wall_cabinets: null` to drop the row.
+  wall_cabinets:
+    depth_m: 0.35
+    bottom_z: 1.50
+    height_m: 0.70
+    door_count: 8
+    # length_m / along_m default to matching the base run exactly; override
+    # either to make the upper row shorter or shifted along the run.
+    length_m: null
+    along_m: 0.0
+
+  # Appliances standing ON the wall_counter run above. Position is given as
+  # `along_m` (distance from the run's centre, along the run) and `out_m`
+  # (away from the wall, negative pushes it back toward the wall), so they
+  # travel with the run if it is moved or rotated rather than needing raw
+  # world coordinates. Both face into the room automatically.
+  microwave:
+    along_m: -1.55
+    out_m: -0.10
+    width_m: 0.50
+    depth_m: 0.35
+    height_m: 0.28
+  stove:
+    along_m: 0.90
+    out_m: 0.0
+    width_m: 0.76
+    depth_m: 0.58
+    # The oven front hangs from just under the countertop (this gap below
+    # it), rather than measuring up from the floor -- that's where a real
+    # built-in oven sits and it keeps the door clear of the toe kick.
+    oven_top_gap_m: 0.06
+    oven_height_ratio: 0.55   # of the run's height
+    # Base-cabinet doors are laid out AROUND this footprint automatically
+    # (see _stove_along_span), so no door is ever drawn across the oven.
+
+# Single room only, per project convention -- floor + walls copied verbatim
+# from living_room/scene_builder.py's build_table/build_walls helpers. No
+# second_room/door block (living_room-only feature, not used here).
+floor:
+  type: checkerboard
+  color1: [1.0, 1.0, 1.0]
+  color2: [0.68, 0.85, 0.90]
+  square_size_m: 0.5
+  size_m: 9.0
+
+walls:
+  height_m: 3.0
+  thickness_m: 0.05
+  size_m: null
+  color: [0.88, 0.85, 0.78]
+  sides:
+    north: {}
+    east: {}
+    west: {}
+    south: {}
+
+# One camera per robot, RIGIDLY COUPLED to that robot: its position is
+# derived from the robot's own base pose and moves with it, so there is
+# deliberately no world x/y/z here to set. It is NOT wrist-mounted (Franka
+# has no onboard camera link like living_room's G1, and the arm sits in its
+# static default pose with no IK, so a wrist camera wouldn't reliably frame
+# the zone) -- think of it as a camera on a short mast on the robot's own
+# base, always aimed at that robot's zone.
+#
+# The knobs below are mount properties and lens settings, not a position:
+#   mount_height_m  how far ABOVE its robot's base the camera sits. Higher
+#                   looks down more steeply and clears the arm better.
+#   back_offset_m   how far BEHIND the robot (opposite its yaw facing) the
+#                   mast stands, so the arm doesn't fill the frame.
+#   lateral_offset_m  sideways shift along the robot's own right, for
+#                   looking past the arm rather than straight over it.
+# Aim is always the centroid of that zone's ingredients, so the shot stays
+# framed on the items no matter where the robot is moved to.
+zone_camera:
+  # mount_height_m is measured from the ROBOT'S BASE, so with mount=floor
+  # it has to clear the counter top (currently counter.height_m = 0.5) or
+  # the camera ends up underneath the work surface looking up at the cabinet
+  # side. 1.2 puts it ~0.7m above the counter, looking down at the
+  # ingredients.
+  mount_height_m: 1.2
+  # back_offset_m + lateral_offset_m together set how far the camera sits
+  # from the robot's OWN BASE COLUMN (not just sideways) -- this matters
+  # more than it looks. The offset formula itself is exactly symmetric
+  # across all 3 robots (verified: each camera ends up the same horizontal
+  # distance from its own base regardless of yaw), but the FRANKA MESH'S
+  # rest pose is NOT left-right symmetric -- its elbow bends toward one
+  # particular side in the model, not mirrored per robot. At back_offset_m=0
+  # (tried 2026-09-06), clearance from the base column was only the lateral
+  # component (0.15m) -- so thin that whichever way that fixed elbow bend
+  # happened to point in world space for a given yaw, it could reach past
+  # the camera. That's why robot03 showed far more arm in frame than
+  # robot01/robot02 despite identical config: not a bug in the math, a real
+  # geometric margin that was too tight. Pulling back_offset_m out to a
+  # real distance (mostly BEHIND the robot, away from the counter -- the
+  # direction the working arm links are least likely to extend, since their
+  # job is to reach INTO the counter) gives ~0.49m of actual clearance
+  # instead of 0.15m, comfortably outside the arm's envelope for any yaw.
+  #
+  # DO NOT set this back to 0: at 0 the camera sits essentially ON the
+  # robot's own base column, looking forward AWAY from the robot toward the
+  # zone, so the robot body falls behind/beside the camera and never appears
+  # in the frame at all (that's the "robots not visible in the zone render"
+  # symptom). It needs a real distance behind the robot to frame the arm and
+  # body together with the zone. 0.45 is the tested value.
+  #
+  # DO NOT set this to 0. At 0 the camera sits on the robot's own base
+  # column looking forward AWAY from the robot toward the zone, so the whole
+  # robot falls beside/behind the camera and NO robot appears in any zone
+  # frame. (Measured at the current layout: the robot base lands 0.646m off
+  # the view axis where the cone is only 0.540m wide, so it misses by ~10cm;
+  # at 0.45 the waist, shoulder and mid-arm are all inside the frame.) This
+  # has regressed to 0 more than once -- render_kitchen now prints a loud
+  # warning naming this setting when a robot cannot be framed, so watch for
+  # that in the log rather than re-diagnosing it from the images.
+  back_offset_m: 0.01
+  lateral_offset_m: 0.20
+  focal_length_mm: 20.0
+  aperture_mm: 20.955
+
+# One extra shot per run, from the open (-Y) side, showing the whole U-shape
+# counter + all 3 robots + fridge/microwave together -- same role as living_room's
+# overview_camera.
+overview_camera:
+  azimuth_deg: 270
+  elevation_deg: 20
+  distance_m: 2.6
+  focal_length_mm: 16.0
+  aperture_mm: 20.955
+
+render:
+  width: 640
+  height: 640
+  rt_subframes: 8
+  warmup_steps: 30
+  per_pose_steps: 15
+  dome_intensity: 900

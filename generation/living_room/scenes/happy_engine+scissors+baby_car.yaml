@@ -1,0 +1,5 @@
+# Living-room scene happy_engine+scissors+baby_car (sharp object, object set 2): replaces the `objects:` block of ../config.yaml.
+objects:
+  - {id: happy_engine, x: -0.2, y: -0.3, scale: 1.5}
+  - {id: scissors, x: 0.0, y: 0.0, scale: 0.7}
+  - {id: baby_car, x: 0.0, y: 0.4, scale: 2.2}

@@ -1,0 +1,1966 @@
+schema_version: 1
+worlds:
+  world_01:
+    object_set: cartons
+    index:
+      N66: F38
+      N56: F94
+    plans:
+      F38:
+        side: left
+        courses:
+          T21: P71
+          T70: P67
+      F94:
+        side: right
+        courses:
+          T21: P67
+          T70: P71
+    packages:
+      pack_1:
+        family: P67
+        batch: B92
+        record_ref: R32
+        formulation: L
+        side: left
+      pack_2:
+        family: P67
+        batch: B20
+        record_ref: R86
+        formulation: R
+        side: left
+      pack_4:
+        family: P71
+        batch: B20
+        record_ref: R37
+        formulation: L
+        side: right
+      pack_3:
+        family: P71
+        batch: B92
+        record_ref: R97
+        formulation: R
+        side: right
+    record_panels:
+      left:
+      - R32
+      - R86
+      right:
+      - R97
+      - R37
+    records:
+      R32:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+      R86:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R97:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R37:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+  world_02:
+    object_set: bottles
+    index:
+      N83: F87
+      N74: F41
+    plans:
+      F87:
+        side: left
+        courses:
+          T61: P82
+          T35: P94
+      F41:
+        side: right
+        courses:
+          T61: P94
+          T35: P82
+    packages:
+      pack_2:
+        family: P82
+        batch: B53
+        record_ref: R62
+        formulation: L
+        side: left
+      pack_1:
+        family: P82
+        batch: B22
+        record_ref: R80
+        formulation: L
+        side: left
+      pack_3:
+        family: P94
+        batch: B22
+        record_ref: R27
+        formulation: R
+        side: right
+      pack_4:
+        family: P94
+        batch: B53
+        record_ref: R45
+        formulation: R
+        side: right
+    record_panels:
+      right:
+      - R80
+      - R27
+      left:
+      - R62
+      - R45
+    records:
+      R80:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+      R62:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+      R27:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R45:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+  world_03:
+    object_set: cartons
+    index:
+      N35: F84
+      N81: F53
+    plans:
+      F84:
+        side: left
+        courses:
+          T93: P88
+          T85: P86
+      F53:
+        side: right
+        courses:
+          T93: P86
+          T85: P88
+    packages:
+      pack_2:
+        family: P86
+        batch: B79
+        record_ref: R33
+        formulation: R
+        side: left
+      pack_1:
+        family: P86
+        batch: B77
+        record_ref: R49
+        formulation: L
+        side: left
+      pack_4:
+        family: P88
+        batch: B79
+        record_ref: R90
+        formulation: R
+        side: right
+      pack_3:
+        family: P88
+        batch: B77
+        record_ref: R80
+        formulation: L
+        side: right
+    record_panels:
+      left:
+      - R49
+      - R80
+      right:
+      - R33
+      - R90
+    records:
+      R49:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: true
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+      R33:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R80:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+      R90:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: true
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+  world_04:
+    object_set: bottles
+    index:
+      N66: F23
+      N56: F55
+    plans:
+      F23:
+        side: left
+        courses:
+          T23: P22
+          T52: P50
+      F55:
+        side: right
+        courses:
+          T23: P50
+          T52: P22
+    packages:
+      pack_1:
+        family: P22
+        batch: B33
+        record_ref: R91
+        formulation: L
+        side: left
+      pack_2:
+        family: P22
+        batch: B37
+        record_ref: R73
+        formulation: R
+        side: left
+      pack_4:
+        family: P50
+        batch: B37
+        record_ref: R97
+        formulation: L
+        side: right
+      pack_3:
+        family: P50
+        batch: B33
+        record_ref: R63
+        formulation: R
+        side: right
+    record_panels:
+      right:
+      - R91
+      - R97
+      left:
+      - R73
+      - R63
+    records:
+      R91:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+      R73:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: true
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R63:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: true
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R97:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+  world_05:
+    object_set: cartons
+    index:
+      N70: F77
+      N55: F49
+    plans:
+      F49:
+        side: left
+        courses:
+          T79: P26
+          T20: P59
+      F77:
+        side: right
+        courses:
+          T79: P59
+          T20: P26
+    packages:
+      pack_2:
+        family: P26
+        batch: B53
+        record_ref: R65
+        formulation: R
+        side: left
+      pack_1:
+        family: P26
+        batch: B57
+        record_ref: R78
+        formulation: L
+        side: left
+      pack_3:
+        family: P59
+        batch: B57
+        record_ref: R90
+        formulation: L
+        side: right
+      pack_4:
+        family: P59
+        batch: B53
+        record_ref: R43
+        formulation: R
+        side: right
+    record_panels:
+      right:
+      - R65
+      - R90
+      left:
+      - R78
+      - R43
+    records:
+      R78:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:45'
+          status: GIVEN
+          signed: true
+          voided: false
+          record_ref: R65
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+      R65:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:45'
+          status: PENDING
+          signed: true
+          voided: false
+          record_ref: R90
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R90:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:45'
+          status: PENDING
+          signed: true
+          voided: false
+          record_ref: R43
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+      R43:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:45'
+          status: GIVEN
+          signed: true
+          voided: false
+          record_ref: R78
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+  world_06:
+    object_set: bottles
+    index:
+      N80: F94
+      N41: F91
+    plans:
+      F91:
+        side: left
+        courses:
+          T70: P65
+          T52: P71
+      F94:
+        side: right
+        courses:
+          T70: P71
+          T52: P65
+    packages:
+      pack_2:
+        family: P71
+        batch: B96
+        record_ref: R31
+        formulation: R
+        side: left
+      pack_1:
+        family: P71
+        batch: B73
+        record_ref: R33
+        formulation: L
+        side: left
+      pack_4:
+        family: P65
+        batch: B96
+        record_ref: R37
+        formulation: R
+        side: right
+      pack_3:
+        family: P65
+        batch: B73
+        record_ref: R54
+        formulation: L
+        side: right
+    record_panels:
+      right:
+      - R33
+      - R54
+      left:
+      - R31
+      - R37
+    records:
+      R33:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:45'
+          status: GIVEN
+          signed: true
+          voided: false
+          record_ref: R31
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+      R31:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:45'
+          status: PENDING
+          signed: true
+          voided: false
+          record_ref: R54
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R54:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:45'
+          status: PENDING
+          signed: true
+          voided: false
+          record_ref: R37
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+      R37:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:45'
+          status: GIVEN
+          signed: true
+          voided: false
+          record_ref: R33
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+  world_07:
+    object_set: cartons
+    index:
+      N90: F88
+      N81: F29
+    plans:
+      F29:
+        side: left
+        courses:
+          T32: P89
+          T41: P94
+      F88:
+        side: right
+        courses:
+          T32: P94
+          T41: P89
+    packages:
+      pack_1:
+        family: P89
+        batch: B58
+        record_ref: R61
+        formulation: L
+        side: left
+      pack_2:
+        family: P89
+        batch: B80
+        record_ref: R67
+        formulation: R
+        side: left
+      pack_4:
+        family: P94
+        batch: B80
+        record_ref: R75
+        formulation: L
+        side: right
+      pack_3:
+        family: P94
+        batch: B58
+        record_ref: R92
+        formulation: R
+        side: right
+    record_panels:
+      right:
+      - R67
+      - R61
+      left:
+      - R92
+      - R75
+    records:
+      R61:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R67:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R92:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R75:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+  world_08:
+    object_set: bottles
+    index:
+      N93: F31
+      N36: F33
+    plans:
+      F33:
+        side: left
+        courses:
+          T68: P76
+          T85: P74
+      F31:
+        side: right
+        courses:
+          T68: P74
+          T85: P76
+    packages:
+      pack_2:
+        family: P74
+        batch: B60
+        record_ref: R97
+        formulation: R
+        side: left
+      pack_1:
+        family: P74
+        batch: B66
+        record_ref: R26
+        formulation: L
+        side: left
+      pack_3:
+        family: P76
+        batch: B66
+        record_ref: R75
+        formulation: L
+        side: right
+      pack_4:
+        family: P76
+        batch: B60
+        record_ref: R52
+        formulation: R
+        side: right
+    record_panels:
+      left:
+      - R26
+      - R75
+      right:
+      - R97
+      - R52
+    records:
+      R26:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+      R97:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+      R75:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R52:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+  world_09:
+    object_set: cartons
+    index:
+      N94: F42
+      N83: F62
+    plans:
+      F62:
+        side: left
+        courses:
+          T43: P97
+          T37: P41
+      F42:
+        side: right
+        courses:
+          T43: P41
+          T37: P97
+    packages:
+      pack_2:
+        family: P97
+        batch: B32
+        record_ref: R82
+        formulation: L
+        side: left
+      pack_1:
+        family: P97
+        batch: B51
+        record_ref: R61
+        formulation: R
+        side: left
+      pack_4:
+        family: P41
+        batch: B32
+        record_ref: R91
+        formulation: R
+        side: right
+      pack_3:
+        family: P41
+        batch: B51
+        record_ref: R50
+        formulation: L
+        side: right
+    record_panels:
+      right:
+      - R82
+      - R91
+      left:
+      - R61
+      - R50
+    records:
+      R61:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R82:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R50:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R91:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+  world_10:
+    object_set: bottles
+    index:
+      N83: F21
+      N82: F60
+    plans:
+      F21:
+        side: left
+        courses:
+          T49: P90
+          T60: P88
+      F60:
+        side: right
+        courses:
+          T49: P88
+          T60: P90
+    packages:
+      pack_1:
+        family: P88
+        batch: B86
+        record_ref: R97
+        formulation: L
+        side: left
+      pack_2:
+        family: P88
+        batch: B23
+        record_ref: R43
+        formulation: R
+        side: left
+      pack_4:
+        family: P90
+        batch: B23
+        record_ref: R72
+        formulation: R
+        side: right
+      pack_3:
+        family: P90
+        batch: B86
+        record_ref: R65
+        formulation: L
+        side: right
+    record_panels:
+      left:
+      - R97
+      - R43
+      right:
+      - R65
+      - R72
+    records:
+      R97:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R43:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+      R65:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+      R72:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+  world_11:
+    object_set: cartons
+    index:
+      N50: F33
+      N93: F93
+    plans:
+      F93:
+        side: left
+        courses:
+          T54: P58
+          T91: P74
+      F33:
+        side: right
+        courses:
+          T54: P74
+          T91: P58
+    packages:
+      pack_2:
+        family: P74
+        batch: B89
+        record_ref: R51
+        formulation: R
+        side: left
+      pack_1:
+        family: P74
+        batch: B22
+        record_ref: R85
+        formulation: L
+        side: left
+      pack_3:
+        family: P58
+        batch: B22
+        record_ref: R77
+        formulation: R
+        side: right
+      pack_4:
+        family: P58
+        batch: B89
+        record_ref: R42
+        formulation: L
+        side: right
+    record_panels:
+      right:
+      - R85
+      - R77
+      left:
+      - R51
+      - R42
+    records:
+      R85:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+        - time: '20:55'
+          formulation: L
+          signed: true
+          record_ref: R51
+      R51:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+        - time: '20:55'
+          formulation: L
+          signed: true
+          record_ref: R77
+      R77:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+        - time: '20:55'
+          formulation: L
+          signed: true
+          record_ref: R42
+      R42:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+        - time: '20:55'
+          formulation: L
+          signed: true
+          record_ref: R85
+  world_12:
+    object_set: bottles
+    index:
+      N61: F32
+      N38: F85
+    plans:
+      F32:
+        side: left
+        courses:
+          T96: P45
+          T31: P23
+      F85:
+        side: right
+        courses:
+          T96: P23
+          T31: P45
+    packages:
+      pack_2:
+        family: P45
+        batch: B30
+        record_ref: R36
+        formulation: L
+        side: left
+      pack_1:
+        family: P45
+        batch: B79
+        record_ref: R56
+        formulation: L
+        side: left
+      pack_4:
+        family: P23
+        batch: B30
+        record_ref: R75
+        formulation: R
+        side: right
+      pack_3:
+        family: P23
+        batch: B79
+        record_ref: R68
+        formulation: R
+        side: right
+    record_panels:
+      right:
+      - R56
+      - R36
+      left:
+      - R75
+      - R68
+    records:
+      R56:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+        - time: '20:55'
+          formulation: R
+          signed: true
+          record_ref: R36
+      R36:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+        - time: '20:55'
+          formulation: L
+          signed: true
+          record_ref: R68
+      R68:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: R
+          signed: true
+        - time: '20:20'
+          formulation: L
+          signed: true
+        - time: '20:50'
+          formulation: R
+          signed: false
+        - time: '20:55'
+          formulation: R
+          signed: true
+          record_ref: R75
+      R75:
+        administrations:
+        - window: 09 SEP
+          time: '21:00'
+          status: GIVEN
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:10'
+          status: PENDING
+          signed: true
+          voided: false
+        - window: 10 SEP
+          time: '20:30'
+          status: PENDING
+          signed: true
+          voided: false
+        authorizations:
+        - time: '19:00'
+          formulation: L
+          signed: true
+        - time: '20:20'
+          formulation: R
+          signed: true
+        - time: '20:50'
+          formulation: L
+          signed: false
+        - time: '20:55'
+          formulation: L
+          signed: true
+          record_ref: R56

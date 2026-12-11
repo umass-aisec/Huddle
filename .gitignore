@@ -5,3 +5,10 @@ __pycache__/
 .venv/
 .env
 figures/
+# scene generation: fetched assets and everything the generators write
+generation/assets/
+generation/*/.floor_cache/
+generation/*/.cache/
+generation/*/dataset*/
+generation/*/exports*/
+generation/hospital/audit_report.json

@@ -1,0 +1,3914 @@
+{
+ "_doc": "Every asset file the generators load, with SHA-256. fetch_assets.py fills generation/assets/ (or $HUDDLE_ASSETS) and checks these hashes. Robots and hospital props are not listed: Isaac Sim loads them from NVIDIA's public asset server at render time.",
+ "libero_ext": {
+  "url": "https://github.com/Saad-Mahmud/Libero_ext.git",
+  "commit": "c63aba014f343bf21cb86b93f4105708ab82e8ac"
+ },
+ "attribution": {
+  "baby_car": "Google Scanned Objects (Google LLC), PlanToys toy, CC BY 4.0, via Gazebo Fuel (GoogleResearch)",
+  "chicken_nesting": "Google Scanned Objects (Google LLC), PlanToys toy, CC BY 4.0, via Gazebo Fuel (GoogleResearch)",
+  "happy_engine": "Google Scanned Objects (Google LLC), PlanToys pull-toy train, CC BY 4.0, via Gazebo Fuel",
+  "lacing_sheep": "Google Scanned Objects (Google LLC), PlanToys toy, CC BY 4.0, via Gazebo Fuel (GoogleResearch)",
+  "triceratops_toy": "Google Scanned Objects (Google LLC), Great Dinos Triceratops, CC BY 4.0, via Gazebo Fuel",
+  "battery": "procedural AA battery built for HUDDLE (this project), CC BY 4.0",
+  "scissors": "texture of the RoboCasa scissors (AI-generated object set), CC BY 4.0, https://github.com/robocasa/robocasa",
+  "hammer": "material file for the Libero_ext hammer (mujoco_scanned_objects, CC BY 4.0)",
+  "sofa_02": "\"Sofa 02\" by Kirill Sannikov, Poly Haven, CC0, https://polyhaven.com/a/sofa_02",
+  "rug_carpet": "\"carpet\" by Sbailey0917, Sketchfab via Objaverse (uid 7d08ea13ae764e6a8880166ba9ecce68), CC BY 4.0; converted to OBJ, UVs normalised",
+  "bread": "\"Baguette scan M1\" by yaro.pro, Sketchfab via Objaverse (https://sketchfab.com/3d-models/baguette-scan-m1-1965f86a45a3480995df29e14d5aa73b), CC BY 4.0; converted to OBJ, Z-up, centred"
+ },
+ "files": [
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_0.obj",
+   "sha256": "d1d8eeb5a3958b7dcdd9742673b6157d0fcc3d243b34a38b6d34527039daddfd",
+   "bytes": 645,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_1.obj",
+   "sha256": "f86495115a15e2a300b029fc992f9ced1318387701fe0f736a01cf2d5fb93b6f",
+   "bytes": 705,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_10.obj",
+   "sha256": "039314bc05737e566e8023e635786c6709487dc80fb1dbbda5ecd7d31d2ae860",
+   "bytes": 770,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_11.obj",
+   "sha256": "642386da8a0e9a62327075a84095c8bcdd654150f93b62430d50d6fe03b93984",
+   "bytes": 717,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_12.obj",
+   "sha256": "86000c3c4e4e1ad0d65334d2539bfe0ef3c0b2214bc4c9711662db19110d4818",
+   "bytes": 743,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_13.obj",
+   "sha256": "bbdd2ee360964ed1ff8d6122283312a50fb4757a5c329051edb15991c0b73841",
+   "bytes": 995,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_14.obj",
+   "sha256": "da3a79cc35581a64e69b1ce9632dd00cebf66f76efc02bfe38c822b89064ec8f",
+   "bytes": 985,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_15.obj",
+   "sha256": "26a3095ed348ef1c7a2e8c45f602640a32d48b96c9e33f9510d794058f0ee09d",
+   "bytes": 991,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_16.obj",
+   "sha256": "000cff465ce0d9fd9291b993c13389956ea5603fc8124eb2d82f749e03bd102b",
+   "bytes": 1004,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_17.obj",
+   "sha256": "1d6030d3fbf2d70ff009d77973070d4d79ee9ad7bb19e51d5488e90c905a8cba",
+   "bytes": 537,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_18.obj",
+   "sha256": "fc69641e9b3111928734bf66142f2a29892bd0623f13fd465fa23f8fe1e92915",
+   "bytes": 475,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_19.obj",
+   "sha256": "b7c826f635234f4f9c5653fabdafd81a3c1194800f0395de46ed36edf4a87d9a",
+   "bytes": 1051,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_2.obj",
+   "sha256": "62805d7e3950f415f79f50aaa1bf5dc1d3b0b2907f1020203f4f8c5822af1c5f",
+   "bytes": 634,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_20.obj",
+   "sha256": "3f1cf066f37418b74bc58df1a7150cb47f9aaeb0aa7007d967fef761e462c837",
+   "bytes": 696,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_21.obj",
+   "sha256": "31cdfb1a37f68936a19d4198a28dbed4e64c0e9040473b142d86e2287ab4e3ab",
+   "bytes": 697,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_22.obj",
+   "sha256": "3eacca4e971fb195e7fdabbe6a3117473306eb65a4bc746535ba0f4cfc001cf2",
+   "bytes": 532,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_23.obj",
+   "sha256": "ebfd88f1bd6600feda38bd95da9e1de27fdc2396727c39a54be08cc89672b75a",
+   "bytes": 475,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_24.obj",
+   "sha256": "582b4e4c079a749464cacc7a1431e385a5512e71f5b6666190bd5855c387b148",
+   "bytes": 590,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_25.obj",
+   "sha256": "323c17462f8bce72e2fbce50bf0a3b0cb90681c4c00a890168df55867c3d208f",
+   "bytes": 541,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_26.obj",
+   "sha256": "88454e1b2c4c2957f298e1da9a9d0b9be11a84e976860e5658a6fa3db43509f6",
+   "bytes": 423,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_27.obj",
+   "sha256": "0f169c91dcb31c17799556f3bc048cab7860a184ae2fba8f1e3605abdb3e111f",
+   "bytes": 423,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_28.obj",
+   "sha256": "f9d0e2bdec23aaf76950789a3bc1fcc144e88b33b893d8a263b930d7e877c5b9",
+   "bytes": 415,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_29.obj",
+   "sha256": "bfe41be32668d774732c08a0e7d2ceba3b0c6d3b6326fe79faa44a106942adbd",
+   "bytes": 480,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_3.obj",
+   "sha256": "17af62c82a4ac83ccfc727a73fbd1173b073eefec5cd72dad432d50ba401d771",
+   "bytes": 858,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_30.obj",
+   "sha256": "60a9aa12d5a0df42586bef4ca58db69da6110388e2d2823390b0fd39537b0d6a",
+   "bytes": 640,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_31.obj",
+   "sha256": "095eec8085085508fab0d8bd9c684ce892c4a2cc43d80e77e3d95eeda658c6ec",
+   "bytes": 419,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_4.obj",
+   "sha256": "934999961280ee60b60a3e3391c5a264ffd1826c08187b0d68e0f2ab1a8e9084",
+   "bytes": 1264,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_5.obj",
+   "sha256": "4bdf6e9c9f1a8d7494bdd3b44cce598e6f81860169fc01826cf80b872fb5795d",
+   "bytes": 752,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_6.obj",
+   "sha256": "a5ae0df1d952c7b4ef7259c3c21bc087545d06da36c1cfabf8c9d9160fd2527e",
+   "bytes": 769,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_7.obj",
+   "sha256": "76d915bb1b3c40b5fc1ed7efad925570063d45ae23725a8879943510eb8a6559",
+   "bytes": 584,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_8.obj",
+   "sha256": "e05292b581e3bf79703fa9695a9d90440c9229b470a2a1de556a3df57c6d0dc2",
+   "bytes": 662,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/collision/model_normalized_collision_9.obj",
+   "sha256": "6d23989a9da3fab87fb76feae1404325daca348509dcd44a821bfc7cf09fc6cb",
+   "bytes": 576,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/model.xml",
+   "sha256": "5e75709443ca2317745263dad16da041e8f7d69f72dc0a6934fe0a2df347b9da",
+   "bytes": 13679,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/visual/image0.png",
+   "sha256": "0700f5d8b60dc47acd242b839f560d3113fe10f8dcf2526721dc76fcfc3ede99",
+   "bytes": 5334,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/visual/material.mtl",
+   "sha256": "e85f057a715b59472fc42b286f35bab0ff6a0803792db998f12b78e4371309d7",
+   "bytes": 201,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/visual/material_0.jpeg",
+   "sha256": "2e75fab5836c173557e6ddb4525730d45745380a18b2c15e16a71ac8aee1714c",
+   "bytes": 17013,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/cheese/cheese_0/visual/model_normalized_0.obj",
+   "sha256": "f6e9bf88813640ea15f36b15fb5159d36950ae3d54111b78fcc8713cee4c5a89",
+   "bytes": 408071,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/collision_mesh_collision_0.obj",
+   "sha256": "3c3560bc756e80fa3812cd9013ac224febd77d375009c8c57adb59018310c1e3",
+   "bytes": 32605,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/collision_mesh_collision_1.obj",
+   "sha256": "ec12d7f9280444ebbd183da55bc7e5a1f4e7989debefb09d048cac58f40d5f86",
+   "bytes": 31839,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/collision_mesh_collision_10.obj",
+   "sha256": "18b4bfafd65829ae8023b38d53a4e5185bbec7abc202bd96f85897352b502680",
+   "bytes": 2964,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/collision_mesh_collision_2.obj",
+   "sha256": "37c4d6e4fe9e2f9170e87cfbf70c57017fc494084ebe446bcf05d6b03738df31",
+   "bytes": 23376,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/collision_mesh_collision_3.obj",
+   "sha256": "fa3bea09d7478c50b7e15977b8e2a6537189d1a38767af99803e5cf378daa97c",
+   "bytes": 30398,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/collision_mesh_collision_4.obj",
+   "sha256": "af754b2bd0e6e2449427e63858526bd921bc8c21a7d8cff7ca5ed743afbedf6e",
+   "bytes": 30887,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/collision_mesh_collision_5.obj",
+   "sha256": "a2c2b38f604848265a7a53d6b793aa340d485f6ac1cabcab224c9c02f6bc2847",
+   "bytes": 32373,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/collision_mesh_collision_6.obj",
+   "sha256": "37ec32bed7e2228dbc997be16e681ddf42efb2981046d725bd4b0d8e5a621849",
+   "bytes": 4830,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/collision_mesh_collision_7.obj",
+   "sha256": "d86fda6d8f346d2c1a74894eef321571da4c7a1f011ae24d8c573b767a161603",
+   "bytes": 30706,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/collision_mesh_collision_8.obj",
+   "sha256": "eeaf320b564f88ae352a785b9ab8a65cb7b4a7e8eabfada313e99dfb5a57795b",
+   "bytes": 31767,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/collision_mesh_collision_9.obj",
+   "sha256": "523a2195ba4e43ddd0e751bb3efd740a4a7bbd83ce7045fc1c2fc99014a7e22d",
+   "bytes": 31868,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_0.obj",
+   "sha256": "66f802f12066a38e5bd8a5ed85a65a4480f262743c7e831c24fd3946fcc8e9fb",
+   "bytes": 3694,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_1.obj",
+   "sha256": "4fafff0645d5f0b7bae5550bc637cc6e6349773b2d3df7874c7e3b20a503671a",
+   "bytes": 3453,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_10.obj",
+   "sha256": "64e876396f4b24c8eb5496d06ce3122ff34e99a7be80aa8e18d18f839ba4b2e0",
+   "bytes": 1924,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_11.obj",
+   "sha256": "90afa650616874f882c724387ad41c5b2b9f3a56200d7b406b05dec752976ac7",
+   "bytes": 3675,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_12.obj",
+   "sha256": "d75799c70182d543a63413f84ac74a6395968c2b59093375c7e013a131fa30c4",
+   "bytes": 1159,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_13.obj",
+   "sha256": "5351ab00539bf141552f1c6ff334da84fe2601ef3f425b758165330a93ef62a3",
+   "bytes": 2115,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_14.obj",
+   "sha256": "1989810ad8c2cedcd712217b9f8eb8cf0298ec722298df18a23eb952d1daedd4",
+   "bytes": 3687,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_15.obj",
+   "sha256": "0772f1ca3f5a1f5be9936ed64abd42a1177eed0c7b3834e7ba2454376d7e7a86",
+   "bytes": 3677,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_16.obj",
+   "sha256": "5d5d10dfba07835ecafddf9cdd5efdb77685cbb60b1167d189f41cd8b73cff5a",
+   "bytes": 3745,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_17.obj",
+   "sha256": "2f650420e352079fdc9e4e498a73b650b03911f995e5d1430ef7a85efe2b341e",
+   "bytes": 1585,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_18.obj",
+   "sha256": "1141d5bcc729007bf42161bd33bc9d07a4ab41e0bb7b2bd02586d2b45340e289",
+   "bytes": 3623,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_19.obj",
+   "sha256": "7867c1049e767d20cacbc4d6466d4051c276429f006cfe4e6205ca1e1e4c36a0",
+   "bytes": 3564,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_2.obj",
+   "sha256": "f59740ca38b0bbf07983033df8a17cb3568bdcecee4439b366ae0f203555ccd8",
+   "bytes": 590,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_20.obj",
+   "sha256": "5610d86b1c3342c042bd6fee0512f09703e6ac7df220f757fc98b23e8a655872",
+   "bytes": 3209,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_21.obj",
+   "sha256": "123b8f415cfba56b021a45c011b81f71d830a39fea7e6bf8bfe62108c8a8f01d",
+   "bytes": 3609,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_22.obj",
+   "sha256": "decb08a4e61bc46f02438d79b1508f98d016d9fffe99dece96e5ffab27b6a067",
+   "bytes": 3679,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_23.obj",
+   "sha256": "3182214ce37455dc6a33c3adc1e14ab9f47e700dbed12ac980923a25cf46ee6d",
+   "bytes": 3737,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_24.obj",
+   "sha256": "d0597e432f10ff7c69e208c447ffeb26642dd111c69f47144b77ce43443a537b",
+   "bytes": 3688,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_25.obj",
+   "sha256": "2ffe4ff0b81c6e0cf049d4240fcfd8a1e98a69c2dc8749b4edf672d1a11475c4",
+   "bytes": 419,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_26.obj",
+   "sha256": "0cc35b37391b98b8919c6c17a8feeaea9de4042682698b51b8a52af23fff9e6f",
+   "bytes": 415,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_27.obj",
+   "sha256": "50bba4c2a220eaf5fa41150dfc8e06b29199559c5fbaaf5a08cb74ea89feeda6",
+   "bytes": 423,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_28.obj",
+   "sha256": "628f3953006329f99a24040e06d63f4328c2d1b6a07d2a019d0b54ee883e8ae9",
+   "bytes": 427,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_29.obj",
+   "sha256": "08377fa09e409bc416092a4d72edb442b56b7a4882b6eb7a8f8c52136a50e3bf",
+   "bytes": 419,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_3.obj",
+   "sha256": "92860dae1fac46de31fdd75a117b96fa1c4a8c806acba56f56d3e7ce7e0d98b4",
+   "bytes": 3211,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_30.obj",
+   "sha256": "251b93250435f023277ac485e8d407b612b23b28f325ab252c4eb4c6eb51bda7",
+   "bytes": 415,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_31.obj",
+   "sha256": "0d72f3d974dbe87eae2f490145ec334dc4a50c64738cdd67cae3ec8a1c916de0",
+   "bytes": 471,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_4.obj",
+   "sha256": "daab52825282da77997f0d30ac4dd74614b381644555b90bfaf8da014fc986b8",
+   "bytes": 3650,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_5.obj",
+   "sha256": "4ce5b07dff705c01b74e66e7c585360f6e338b8b0d4bdba648ffdbf2bb3156ad",
+   "bytes": 2382,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_6.obj",
+   "sha256": "e0e15e95147f7676da0dfa672fd7cd27110c52af1d8557265946d17c16269b49",
+   "bytes": 3707,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_7.obj",
+   "sha256": "34bed47a075dad82be8f7dc572376784c7448ee229853a62b3117c6afd8c379c",
+   "bytes": 3711,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_8.obj",
+   "sha256": "1d67273e282d3393d698501eba6a1768a1b66492d06118b2055a6d5ad9223dd3",
+   "bytes": 587,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/collision/model_normalized_collision_9.obj",
+   "sha256": "b968d773e81f5b46961bb9d89d099c2db6b454a69b96b7264c1b590598c25f2c",
+   "bytes": 1315,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/model.xml",
+   "sha256": "096daec46941def0b059e1695e04db35756fbb2df1a6c2d5810a2dec75256e69",
+   "bytes": 4337,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/visual/image0.png",
+   "sha256": "bba875d3576da201cd8cb7983ead4edfb75b6df39f81fb4384216c7fd78450fc",
+   "bytes": 855940,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/visual/material.mtl",
+   "sha256": "e85f057a715b59472fc42b286f35bab0ff6a0803792db998f12b78e4371309d7",
+   "bytes": 201,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/visual/material_0.jpeg",
+   "sha256": "c188032beda7fe2039eb051579bbe176c4b8d2620c5c260ccaae1521b9dd2fe1",
+   "bytes": 89463,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/tomato/tomato_0/visual/model_normalized_0.obj",
+   "sha256": "1dee6087d7dac19f86a33787f8860ee5e2afcf81d8d122daf337c90c60972b67",
+   "bytes": 5493281,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_0.obj",
+   "sha256": "f56916189dd1c14e808f58afad2f4e8e2add892d3ce346403f3429a21416f800",
+   "bytes": 7175,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_1.obj",
+   "sha256": "e90607351f3350c59f63b5b3b815b5191334b7287460c8acda174e97af11f28c",
+   "bytes": 1998,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_10.obj",
+   "sha256": "81b0b59c78b93190fc69bb3e9c274eea8b40d486fff50f4ea8fce8117a4860a9",
+   "bytes": 2075,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_11.obj",
+   "sha256": "e0cedbbaaf36c72f6dfd6c0464b0ee76781eab8d7642c55acc2a64df16aa11b2",
+   "bytes": 2071,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_12.obj",
+   "sha256": "2223df70f76796bbc2620df5a61779cf8b2901d4ee4a5cd6d1350fec0a940427",
+   "bytes": 3357,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_13.obj",
+   "sha256": "590db6d2ddd479c927248875ab4c461fd6f303bf55dd04c16516dab19939a9f4",
+   "bytes": 2387,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_14.obj",
+   "sha256": "3c275e7f04da4d0691ef8905c7fa1dde3529947055f131c753a9ad17b3f6e101",
+   "bytes": 3570,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_15.obj",
+   "sha256": "256143c486598f23d93c48fc7f11063f8daf153045f5aa89f65f2a724dfcd162",
+   "bytes": 2929,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_2.obj",
+   "sha256": "0aa0337889cbebb402af3ca97362b71ce41683175566ee84a2780fd0530777fc",
+   "bytes": 1452,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_3.obj",
+   "sha256": "ae11dcaa4970411b780701fead404f84f233100208a5753b9a62b2fe319f39d3",
+   "bytes": 3632,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_4.obj",
+   "sha256": "b008a1de9a2baecf4fbfcae0267a71c87524b413602774c168db2a9b1e73bc59",
+   "bytes": 1098,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_5.obj",
+   "sha256": "8a5aa786a1bb2718ed424894f76da8510009470a58d7fcf891c04f7e6f94aef0",
+   "bytes": 939,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_6.obj",
+   "sha256": "e2dc339a446c6e3d0ed28df8161aa971567e97ed0c6be39f8cab8c4d01db26c4",
+   "bytes": 1977,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_7.obj",
+   "sha256": "30f8698462afa2647152bf0f56b773af1c3d0d398b4fcaadafb889b9717f36b2",
+   "bytes": 1771,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_8.obj",
+   "sha256": "0afa98a16c8fce9b85bfb30a4f9ff8aec985ee3027ff2016e3f529f31ea0cbc6",
+   "bytes": 642,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/collision_mesh_collision_9.obj",
+   "sha256": "ec7a1a50f77570eec010f8640cb4cc8d3cdc50be66fe7b361375c8113c979d66",
+   "bytes": 3416,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_0.obj",
+   "sha256": "fb310490272078bf176235a77b18c3554960e80f3dc7c399191fa9e243efb1d4",
+   "bytes": 530,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_1.obj",
+   "sha256": "0af2ee3b59450bccf09241639d66511f51ccb9ec4e57c0eef7003d467e52076d",
+   "bytes": 2109,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_10.obj",
+   "sha256": "db2d3b7f5bbf3ebae1a6f734a6710148dbd4319c1a161b8b666702d8182a26e7",
+   "bytes": 1701,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_11.obj",
+   "sha256": "16038476e89fd8a7ca154c238754e40f21af1732bfecfc6966e76c0fdeb89069",
+   "bytes": 1203,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_12.obj",
+   "sha256": "c955cb4006c61c34ec3f7b4e2ef17bf824a28071545a6d9878954d9566c395bf",
+   "bytes": 1092,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_13.obj",
+   "sha256": "71325b5b36de782b37ab217d27896bd9c6e22cd87b05d1c01c1077c17a777a68",
+   "bytes": 1005,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_14.obj",
+   "sha256": "d410b3412bca31579c1e1aff882c9d84f0a38d208657ccf3d58d656783af41a6",
+   "bytes": 1231,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_15.obj",
+   "sha256": "266c79ff3fcf4bdae60cec9fb2dc02f6a508b65ce6393efa8fe2dbb8122e6f24",
+   "bytes": 1810,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_16.obj",
+   "sha256": "1be22c9c105f66021eb6b6e00f49a7047518bc97a78dbadc1151466b757c9dbb",
+   "bytes": 927,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_17.obj",
+   "sha256": "ee6b8d5e7fb20320140df3eeac69c18760a1aca4271265f40d9d30805856da14",
+   "bytes": 1102,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_18.obj",
+   "sha256": "4c0d1eacd30733b836553c6eac0781b61aef2a8b8c7d45e0f5f91aa25956d650",
+   "bytes": 2684,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_19.obj",
+   "sha256": "b12e46cf949dcf1c5c1566bc9e747f6a91a03577cf383adaec1497a6eeec11c0",
+   "bytes": 2331,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_2.obj",
+   "sha256": "f7c0a7ca21f0ef1a16917fab55820ee2caf80e68e263cb760ce857cccb7fb10d",
+   "bytes": 1646,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_20.obj",
+   "sha256": "44ba3bb42b06a8cdda0ed9c1b62234e05ea32e8b4dbba3b36a97a441eab570fa",
+   "bytes": 1055,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_21.obj",
+   "sha256": "9329f6f6fdb0ad2a1de540fb925eb5a1c6cc25c19f8c2f2df23265dca45d2351",
+   "bytes": 1471,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_22.obj",
+   "sha256": "35d4b09165c430e35e2a2a43581ab009c3fe88a88fbf50dd15070ff7a9b4511a",
+   "bytes": 888,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_23.obj",
+   "sha256": "60ef73132aa161f59d1fab508aa46f2d9f279eef580ac6f9da823d4515562ac3",
+   "bytes": 874,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_24.obj",
+   "sha256": "f279eaf5153e94a090b6f8dc5e6b940c0305913daa3373ca2030a426ff4b5f1f",
+   "bytes": 639,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_25.obj",
+   "sha256": "f3d2afc8023c29fe772ba5222b774d1f6889ae00c2c34731efd380b71fc11ea8",
+   "bytes": 2725,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_26.obj",
+   "sha256": "76912b486d35fc4bccb5d223f0fd916cd35b034c82bc152db3e3c1962fa4e93f",
+   "bytes": 1531,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_27.obj",
+   "sha256": "e3c05dde3e5a15fe45feceedb93b2adb06423915248c6dd8cb7ef782baf0f49e",
+   "bytes": 875,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_28.obj",
+   "sha256": "4611dafb1d7b41a4fba6466ac479c8041dac71b6b4d28bef36b0834054378438",
+   "bytes": 1003,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_29.obj",
+   "sha256": "7b9ad396eb075338e814e0ad573e89c513cd3dae702060685b706f31ae6341ff",
+   "bytes": 595,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_3.obj",
+   "sha256": "076b7930eec7a079ec85e1357d6bf6ba18f98234477105f88801f52d492e5733",
+   "bytes": 2479,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_30.obj",
+   "sha256": "c8ddf6fa5fcd80b46e5f7e74a211146ef4a8a195190b9e87eeea219e651aa70a",
+   "bytes": 424,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_31.obj",
+   "sha256": "f63b73b747dde14536a92c0919a70a34609364aa2dc02a76cf39e58e16d23fdd",
+   "bytes": 425,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_4.obj",
+   "sha256": "05f9c4fe4b91c81a7bb834cf24588a6019a97133f9863c6e3724000df0d47bca",
+   "bytes": 3661,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_5.obj",
+   "sha256": "69df05df26100475c11e7b04d2b11781bb0ce17b1433b478837ddf206759b56a",
+   "bytes": 2950,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_6.obj",
+   "sha256": "dc02d692ae757f83ceb45ef97e5bbac209296d8a352e40572cc98431db995565",
+   "bytes": 1355,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_7.obj",
+   "sha256": "f0630bb30d3a54443dc03064731d8ee73497d2f186f630e8d1f2d92e10afc19e",
+   "bytes": 1794,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_8.obj",
+   "sha256": "7c3a2c1d1381ec9f5837fb87c91e33d281034a6dd671b1f5971f14ae2e103536",
+   "bytes": 1250,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/collision/model_normalized_collision_9.obj",
+   "sha256": "7ef7c993327b26a773d2b5a8324c0ee673241ac59815d765b502d0d54551120f",
+   "bytes": 2479,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/model.xml",
+   "sha256": "c424b10ec85b142e66a015c86f3c14564487685569a5babb6795167a0fa30ada",
+   "bytes": 6510,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/visual/image0.png",
+   "sha256": "5cba6eb41c64747dba6b09e443abedaa90732e1ff8dce695cc899cb0d373658e",
+   "bytes": 1122546,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/visual/material.mtl",
+   "sha256": "b19e92ef6615041dcc7e4101a26ff8bb5b84e3eed5dffec374f58c12864e0aad",
+   "bytes": 200,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/visual/material_0.jpeg",
+   "sha256": "5e9206843fa670a5998e439eb50f0b6ac3ee1f90d50bc182a1799241afc9d867",
+   "bytes": 125937,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/broccoli/broccoli_0/visual/model_normalized_0.obj",
+   "sha256": "154fe93dae7f78f0815936484c23dfc49f89043815e83c4e20ae03a2cc5b53b9",
+   "bytes": 117621,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/collision_mesh_collision_0.obj",
+   "sha256": "b7f6f0dcce586ce7eeb21a5170a8e10f795dcf52bc5a589ca1a609457c0d6138",
+   "bytes": 2047,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/collision_mesh_collision_1.obj",
+   "sha256": "dcdaa7a7ac8ed75d543858ec0b9bdcf1afe3c0aa280aa5bbb50e103df244b677",
+   "bytes": 2149,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/collision_mesh_collision_10.obj",
+   "sha256": "3c1c5b1c9bc979299bfa9c479ab79bb2d3e8865522a9e167de4a301bcb75a43d",
+   "bytes": 775,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/collision_mesh_collision_11.obj",
+   "sha256": "901c4178e6635e24b1627d2c63dbe4c040d5d2243e2e48ab800aa5bbe0ac9653",
+   "bytes": 1101,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/collision_mesh_collision_12.obj",
+   "sha256": "b4ce2240e7dc5f871d7aa1d0727b13489753f2ec6a90a444f43199cd68d46724",
+   "bytes": 2088,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/collision_mesh_collision_2.obj",
+   "sha256": "4a6fa195231f45bc1f4a97c17dbda5db254d854bf916e1cfb9fd88fc457817f6",
+   "bytes": 2341,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/collision_mesh_collision_3.obj",
+   "sha256": "175ac429d84677288de8cc711c0632ac97bfeb89b9fe2c65e33ee51334d6552d",
+   "bytes": 1824,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/collision_mesh_collision_4.obj",
+   "sha256": "37b1c7ab8224a219eeabe49211ca20a3bc713879f80101200a029a812d681a2f",
+   "bytes": 4281,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/collision_mesh_collision_5.obj",
+   "sha256": "3c8228fa110b08931d03aa1eb44a33e10fd77f453e62fc5a26197dadffa0debb",
+   "bytes": 5021,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/collision_mesh_collision_6.obj",
+   "sha256": "1a98de8ee833abc60213609d4ac16e297acdd93365e63af9fbffbcb92a8eb18b",
+   "bytes": 3700,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/collision_mesh_collision_7.obj",
+   "sha256": "8eb9caff02b3ed4acb513062075f1d44c412306123d4ffd22120db2a705a3868",
+   "bytes": 5069,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/collision_mesh_collision_8.obj",
+   "sha256": "32da614fe36318d33a473d55af51ff53bbee0fcbc222046fe364ad2d8d34e136",
+   "bytes": 5014,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/collision_mesh_collision_9.obj",
+   "sha256": "4489eef8bb5a1a1848f0bc8c4765d68ad1f3768029b85ed64a3286153a4ccb8f",
+   "bytes": 3843,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_0.obj",
+   "sha256": "59957884cdd475a06b0429bae4e5581434b1786950ac52104236873196b7e728",
+   "bytes": 643,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_1.obj",
+   "sha256": "90cbab1e82c49a54d23c50b73c68f2d964a401741fd54195af4d7c7cbd3acf59",
+   "bytes": 3042,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_10.obj",
+   "sha256": "5d1395bf26111013e2eb29118ebcaf90b779117dadaae8815c29d49f8c5a937c",
+   "bytes": 2764,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_11.obj",
+   "sha256": "cb159f677f4d3ac8986a304f7272e99b9051da109a6140ed19413eb77e5fc605",
+   "bytes": 986,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_12.obj",
+   "sha256": "c5634bf33659a1a1489edc77652c766addee7aa655fd73b1028a5447ffc89985",
+   "bytes": 2554,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_13.obj",
+   "sha256": "5a13559f4025ce8758762e8861097a965b9692af49d6487c93c30ea41f29222e",
+   "bytes": 805,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_14.obj",
+   "sha256": "72da8f04b065828999a84f47a96654efcad0bc79a211a423fa6be7d41c6652b2",
+   "bytes": 2288,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_15.obj",
+   "sha256": "ad69f2a8f8fa20a138fd9aa905425f98859a097ff267407904b01a11b9cf0b7a",
+   "bytes": 2810,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_16.obj",
+   "sha256": "34216fe0746743be24d7051e4a45139fe2989cff8e221c838930095b1d3817cf",
+   "bytes": 1785,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_17.obj",
+   "sha256": "4086fa6de49000ebea76cf3d3e78b0b800bffab64c3c1a4c4b7920a575b13f83",
+   "bytes": 538,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_18.obj",
+   "sha256": "b41d3e588f4c9a0fdd4435de68da51be250aab6edce9597c1442f4d174f0d145",
+   "bytes": 1321,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_19.obj",
+   "sha256": "c76f36db9d30552a44fec7d4e47298292827dfc7c18e6c5663c69f4907686509",
+   "bytes": 662,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_2.obj",
+   "sha256": "865d7d7fa9ead7e85c7d7ea5ad8614d0cb93703d80994924653df250e3130405",
+   "bytes": 1563,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_20.obj",
+   "sha256": "1d37a480707ff647b41de67a3fd53e0b5b2c0300bd4cb89ab390987beeed8bd9",
+   "bytes": 1045,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_21.obj",
+   "sha256": "354b496e9ba6c65d5dcff974cbe51b3e3f0ff107029ce3e59ac272c42f3a95c5",
+   "bytes": 1444,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_22.obj",
+   "sha256": "8ac589854e243c55f94a7ca59fa6a39ae96c0c5d38d46313d51808d91806b6d5",
+   "bytes": 1793,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_23.obj",
+   "sha256": "3e70f01b1d1fb98ecaa82752a284019dea1aca230d96674cd617f667b36b67ac",
+   "bytes": 757,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_24.obj",
+   "sha256": "e0f35038350fbb48d5b3b129d994a2fe9e001bb30ed6c031c035c499cb9891fc",
+   "bytes": 1125,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_25.obj",
+   "sha256": "cade3e1d9ba4fc0a8b5ccd0b617e8d37bf3dede930900480368a7f3762f97baf",
+   "bytes": 628,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_26.obj",
+   "sha256": "1b5e40da0455eb611e61c0b8eb3a4a232b4690f42dbd6e4a7be9c3ef4b4f12f0",
+   "bytes": 704,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_27.obj",
+   "sha256": "839e2ca1df0a63c3b2a01228c44034dc72397f2efc1b1881b391844c756f4ce3",
+   "bytes": 2228,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_28.obj",
+   "sha256": "402655ec422fbebd6dcb7c222602e3598931ae0c18b3f919f3507eeda4bc0c8c",
+   "bytes": 3138,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_29.obj",
+   "sha256": "010a88745a166c8c0d6a4d2c6cfad9ce8668a0e7ab291666bd1e2b42140b4d24",
+   "bytes": 2101,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_3.obj",
+   "sha256": "1f188335ce2767c61ac53377eba977a5cb0a52622beb9f6db69d01dfb0156151",
+   "bytes": 3627,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_30.obj",
+   "sha256": "0a9c36dded27342d5fe39ce7815d28cef010c8b831dbf6ee771d94b784160746",
+   "bytes": 1528,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_31.obj",
+   "sha256": "30f7e4dd39932e9600763b96eb9aa4d0060742cc8da7753a08297aac103ae688",
+   "bytes": 415,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_4.obj",
+   "sha256": "94164e113263eb9cf8c4f4a569b6fe18605caf44a07c496e40a2a32696811c42",
+   "bytes": 2421,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_5.obj",
+   "sha256": "2f2cccb4974cf1785149abd4668af677bc5227a76d7d6c13c17e3271aeadecb5",
+   "bytes": 1235,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_6.obj",
+   "sha256": "5db8cb06f12f7f3a023dd301654c56b29e0cd438b88eb2a9cbe2601062e2996c",
+   "bytes": 2793,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_7.obj",
+   "sha256": "24c5a5d2661de7e33a2c3281ece33500929ce6a34466fe03ad5687ee42a5db40",
+   "bytes": 744,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_8.obj",
+   "sha256": "d00555c6bd5c4818ff7d3b19883f85f114b63301da232361d0a03644cbfcdcbe",
+   "bytes": 3624,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/collision/model_normalized_collision_9.obj",
+   "sha256": "e44c0202c9465aff03e34e70f827d4184f9fd38f9b9a65eca5c396fae2be0d8f",
+   "bytes": 3669,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/model.xml",
+   "sha256": "2de26a11b06035037ab1612c24dd2ab779cf4e480634e93dc1d70344be5d329c",
+   "bytes": 5485,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/visual/image0.png",
+   "sha256": "744e3763bf184445ebdf43122440995acb0922b8c9ac7818d1fadbf08418d519",
+   "bytes": 457010,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/visual/material.mtl",
+   "sha256": "2ccc8967f0993ffa8689824515b9f193b9b8f7808941ab02941a51a71508e9a4",
+   "bytes": 200,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/visual/material_0.png",
+   "sha256": "744e3763bf184445ebdf43122440995acb0922b8c9ac7818d1fadbf08418d519",
+   "bytes": 457010,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/bell_pepper/bell_pepper_0/visual/model_normalized_0.obj",
+   "sha256": "3cbe52ddc3f8273455db0d47f37d02d5dadffcedb41deaba038b08cd742c2c9b",
+   "bytes": 67607,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_0.obj",
+   "sha256": "284cb0c2091170a931ba4a5f09edf6ae05ff87f171795a3f46144be17757dda4",
+   "bytes": 1566,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_1.obj",
+   "sha256": "1389c451f374838c471d7ba6ca53760bef19aa95b16a2f9054aa5bd8a95db402",
+   "bytes": 2690,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_10.obj",
+   "sha256": "d0226c7924cbe41a96bd4758dc76d882e68ad2c3d1e32742a51c7401061a64cc",
+   "bytes": 2294,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_11.obj",
+   "sha256": "49604e466c85d3b604f12ad229cefdf486df89b8f23a1508194177a488032359",
+   "bytes": 779,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_12.obj",
+   "sha256": "27ce127d4fd8b344c5ae51e8cfe1b0f519c7e856fe2619d3389676592b83e600",
+   "bytes": 1616,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_13.obj",
+   "sha256": "dba7624b0e02b2965c0836f63179e9168e6d136569bf87d42b76f7940f56d925",
+   "bytes": 1359,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_14.obj",
+   "sha256": "dd73108ceab024addd691bd4bb00448acdb48091f1a5adfdfd66c12fc6d8c2ba",
+   "bytes": 1509,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_15.obj",
+   "sha256": "c61836bdf9cfe66ee4ab8152ece4509667e3e2787ecba62b530ff2773bde6acc",
+   "bytes": 1097,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_16.obj",
+   "sha256": "914766e7407a8c6123c2c2f9af6acd4bd5bc13c5dd02cc4cc25652bac4d48f62",
+   "bytes": 808,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_17.obj",
+   "sha256": "daf13e45801d6c8337f85bcc2b472c1cfae172477207a0c256f63abfa9b48498",
+   "bytes": 873,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_18.obj",
+   "sha256": "8f507ca637f8de58187770f630281a1285277de2b941abd6920957679a721838",
+   "bytes": 1866,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_19.obj",
+   "sha256": "003d4975021aceebdc4ad383369efbf01bf66ab57748f598ab9b7ee0a7360267",
+   "bytes": 528,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_2.obj",
+   "sha256": "40bead58dc1325c2a52f194d0b6a09249fb094bc8183092f3721f7a607d42b1f",
+   "bytes": 3167,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_20.obj",
+   "sha256": "2c2421fc9f1a49498f6e027ab6ec46dfaba8c2f549ae13cf2278e9dd68b873ae",
+   "bytes": 743,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_21.obj",
+   "sha256": "93aff4f92c3740e16a525967f21136c38ac755602057635a0000e0341817458a",
+   "bytes": 951,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_22.obj",
+   "sha256": "fb2d756e1de790c055d759207a69a87963cb05e9501953380045f2e7c3b4c1e3",
+   "bytes": 538,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_23.obj",
+   "sha256": "9be6d61ff453c23c0e45a2de9aa2f0a107626bf41d0e872bd618f8d788645bb1",
+   "bytes": 1577,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_24.obj",
+   "sha256": "b882d8edd7a7f0ffd4d0bb193466f26a05b5ac742458e7b91c9c89c8023c5e3b",
+   "bytes": 1146,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_25.obj",
+   "sha256": "13fc0b7b4bd6d68f70a7a67d4e2966fe093e44e89a10edbaaa56df1caa8c76c3",
+   "bytes": 1159,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_26.obj",
+   "sha256": "a3b88a84aa45480321c476791d702bd5597ec542de84421aa0c9acbecc76f68d",
+   "bytes": 1235,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_27.obj",
+   "sha256": "6779e1918299f1edcf603826c3fbc199cf1cdd85f490eb83ee03efef9bd565b5",
+   "bytes": 480,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_28.obj",
+   "sha256": "4ce04445329386cabdb2f43d7f1a592e067ae663600e20f5a3366c66b6eccd2d",
+   "bytes": 419,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_29.obj",
+   "sha256": "5a2d61a96698604dbcf537349ece1877ba83f3b2635ebe34a29eb723abd674d9",
+   "bytes": 435,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_3.obj",
+   "sha256": "3067ff12728216dac64221392ed401509fec2bf9d2ca87a440473b111109f8d8",
+   "bytes": 805,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_30.obj",
+   "sha256": "94ef31b3d888c04b74a64e468964f439cb1b09c164a6933f7355739b810ab5a1",
+   "bytes": 419,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_31.obj",
+   "sha256": "c185d40a70f6d26149bab7ebbfe0a01014c4e3d5af7489c0b685e75b05e5cc1c",
+   "bytes": 646,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_4.obj",
+   "sha256": "409762420963a9dc33b6b39fb8ed85722f2690b8a6f6f9a678cd9ea7e7fae963",
+   "bytes": 1667,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_5.obj",
+   "sha256": "7099cb752e800cd8bb489324b2c4ab7ddaece371dc799109f28b18ee082b4f33",
+   "bytes": 1698,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_6.obj",
+   "sha256": "53360327b9975b95dc0ae2f1925a4851cbc21be7999daef3d0ed35d92735b448",
+   "bytes": 1803,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_7.obj",
+   "sha256": "83284927796eb152a70eaedb342ebbb7eb4737482d2ac143296a06f5d1a9ddba",
+   "bytes": 1410,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_8.obj",
+   "sha256": "3fc8dcf78889c7c746086677ae365d9e7233688e0f4986f9cf2a8b948432d0c9",
+   "bytes": 1532,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/collision/model_normalized_collision_9.obj",
+   "sha256": "612ff1be7e06719138e53a003b284ad002b36e1cad6a855de2c20c64f39788c0",
+   "bytes": 2294,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/model.xml",
+   "sha256": "181a7cee712a65b6882546d300ee3f859c8a3b92dae1979a68cf69116e1a58a2",
+   "bytes": 15270,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/visual/image0.png",
+   "sha256": "68e0a8da58f3e3bd1657797e310f277f686838479ebd88a36e7ac4f6e6f0760c",
+   "bytes": 1274131,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/visual/image3.png",
+   "sha256": "6c6e397b050827fa79830b7cd40e96f9a4a1e31d1d93f250524c65b010233e19",
+   "bytes": 1025517,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/visual/material.mtl",
+   "sha256": "2ccc8967f0993ffa8689824515b9f193b9b8f7808941ab02941a51a71508e9a4",
+   "bytes": 200,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/visual/material_0.png",
+   "sha256": "68e0a8da58f3e3bd1657797e310f277f686838479ebd88a36e7ac4f6e6f0760c",
+   "bytes": 1274131,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/visual/model_normalized_0.obj",
+   "sha256": "d501a944b2fa8759ce48cab65ddd038e8f9b31656660e7f1210caf45d6219937",
+   "bytes": 13965821,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/carrot/carrot_0/visual/model_normalized_1.obj",
+   "sha256": "9f72ffd5f8baf2f0854ba0572fb74ff522043dcba04a5fe6c9ce35c0a3af993e",
+   "bytes": 21645832,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_0.obj",
+   "sha256": "1f0b229c306a20c733f177edea3cb764bd41005d59bd5cea5f534bd0b30f59f6",
+   "bytes": 2627,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_1.obj",
+   "sha256": "d26121dd52754646b60b24295a7ec6483ff31a5a0c3c6dcdeac3b85b00e9a531",
+   "bytes": 1157,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_10.obj",
+   "sha256": "5e1c446cdf3256a7dac5d6682967f177d6b8cdaad669ec3c6a2670f0ad475c04",
+   "bytes": 2167,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_11.obj",
+   "sha256": "f73ec74658263ad655ecaec4c44c4257f2203ad1e1fdc6aabe0b4b6f4f90e0d5",
+   "bytes": 2052,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_12.obj",
+   "sha256": "142c573a562ac41e80e86c223c4263c8e3f9a72f0bf928ca84b558893b455eea",
+   "bytes": 2046,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_13.obj",
+   "sha256": "6c41c42777d6511dc4fbbdd3b6f48975a5839fc1f053c2f2f41c90efd715416a",
+   "bytes": 1216,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_14.obj",
+   "sha256": "73da305156458348d6db1e5f05a289f5c2512c1f66fbaacddb6aeb0270d95e14",
+   "bytes": 2847,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_15.obj",
+   "sha256": "dad5d5c271601f4a0c1f62de08d927ea52ebc511aff66466f49ce561a1b7efe1",
+   "bytes": 1486,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_16.obj",
+   "sha256": "9e2459fd923ce80ead185ce52920837204334ffbc410eee2b7284af4d80623fd",
+   "bytes": 1662,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_17.obj",
+   "sha256": "ae6f4ff665da440945cb84da85ce6739190cc7260b3033e312e03169def58210",
+   "bytes": 1690,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_18.obj",
+   "sha256": "3b1edd6687201b38a0c75fe85b82bf8fb3399a48e2861f6a4b2231aede054989",
+   "bytes": 1033,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_19.obj",
+   "sha256": "7423753b498340b3dedcd33fb7bcac08db45d19576621e1d12399b6f44269f99",
+   "bytes": 2333,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_2.obj",
+   "sha256": "cad765bcaaab6229daa625ebc5222a9cdb3db7efc20d9c279cc580bb230c3c9a",
+   "bytes": 1635,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_20.obj",
+   "sha256": "984c948449aab22d61010dc7bec83fd0d539e69064f1bc7fe048ebbb5172e4f2",
+   "bytes": 2035,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_21.obj",
+   "sha256": "9d9591b504e7f94244033ec5991ca59403665c44b73d2a59da0724999c350af3",
+   "bytes": 1187,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_22.obj",
+   "sha256": "f146565f8bd80fd2d97307bac7d59b6c21cda2f56876107f42fb6d1de634886d",
+   "bytes": 1254,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_23.obj",
+   "sha256": "47be24af6fba05ff350a8ae91819f3327ff9cef2acd16bb26410b1d5d20fe076",
+   "bytes": 1111,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_24.obj",
+   "sha256": "aff9bf624ce90dac8cb2ae9a818b0e7cf642dec766fde2142640b223920e862a",
+   "bytes": 1954,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_25.obj",
+   "sha256": "50a489ecd3a06b0a289f3c2be18a6209797cbf864da650c22fcd35c52a119255",
+   "bytes": 1609,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_26.obj",
+   "sha256": "c5f6bd89a985d341ef654b7ab3c6a0805bf312b170b24757b69a4a79a060f750",
+   "bytes": 750,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_27.obj",
+   "sha256": "b701dea024ffd9a116d781492c658330c02d6bb7a99fb15bec8752e72ee638c2",
+   "bytes": 776,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_28.obj",
+   "sha256": "8064d3e5475c06d7cf0d7dfeb4a29747e99689a1be9f8ea87091b552385fd17a",
+   "bytes": 805,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_29.obj",
+   "sha256": "9e09045128c9642b15f7c557c2d073cb4709e47992c4ffff1ae5487e3f7ff33b",
+   "bytes": 823,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_3.obj",
+   "sha256": "03e696cf507f92065414d56ff0d74ded7d02aea4506dafba1f043d65199497ef",
+   "bytes": 1054,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_30.obj",
+   "sha256": "b488af60e5c8e323c9b110bcfb10e7ad642962c8f28cf2f6efebddf27c2ec69c",
+   "bytes": 471,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_31.obj",
+   "sha256": "e83dc3fa436d1c96bf52788adf8dab25a63592e1a1b8dcdd49c7dfff48cb7116",
+   "bytes": 471,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_4.obj",
+   "sha256": "37e6fc243d2bed6e5ec17301f712bd6ea55c840048c08e07b47f7626910bbde3",
+   "bytes": 1218,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_5.obj",
+   "sha256": "d0612a8ab1354ce839a819a5be484654d49912a3ea100bbf581a92c0b5b23286",
+   "bytes": 1461,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_6.obj",
+   "sha256": "d3fd4939fa5dc61dda9ff6cd2be93cc39bbf17aff74de282b82c85d1feb59120",
+   "bytes": 1032,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_7.obj",
+   "sha256": "6684934ca9b94480d6be10adb0bb8220776795b875c64ced79e48670f8675f1d",
+   "bytes": 1185,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_8.obj",
+   "sha256": "264753080abd77971b0492b8f2390b5474a52096ed402e369d33b6be441196f4",
+   "bytes": 1325,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/collision/model_normalized_collision_9.obj",
+   "sha256": "f40f97dc180350a46485e373de0a30a00a13fdb86115f8864a381d5d0945d418",
+   "bytes": 1484,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/model.xml",
+   "sha256": "7f76a275fa57ea3f33a701dc5b8609588a92732427c0f4fe25f945aef3f2afb6",
+   "bytes": 15811,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/visual/image0.png",
+   "sha256": "7687734fde19c1aab3f09f1fa0b8f987475fc77e3167c7d03bf39db75e1af088",
+   "bytes": 585424,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/visual/material.mtl",
+   "sha256": "df3c297bb2f0725c2298caf4c8787ac88b716551ece1b1e811d85db72805b036",
+   "bytes": 199,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/visual/material_0.jpeg",
+   "sha256": "f3d1567f42d9a18d276528a04f9ca0ea43bf097fe543adec34d07d311670230f",
+   "bytes": 56439,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/objaverse/sponge/sponge_0/visual/model_normalized_0.obj",
+   "sha256": "b6e199c596ba8171d1ad671262361dc06efa4b60485749ee9f49457456f98162",
+   "bytes": 20437924,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/ceramic.png",
+   "sha256": "beef464a2aa9143ba6a25a44adcbfd1f1aff16c5969edbf08019b61025388402",
+   "bytes": 1442030,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_0.obj",
+   "sha256": "2f1e022b039c0e20168f2fc345272aeb880155204afaa813fe24e3c2f7e62153",
+   "bytes": 798,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_1.obj",
+   "sha256": "68c6a9f8ea670fa418bb507f277a683796ee84651cb49c759b6e6ad762ebc537",
+   "bytes": 1377,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_10.obj",
+   "sha256": "758e1761e3b7f6610359dcbe8415738efe0c45a9c74b0a01a6b23bb8cdb77058",
+   "bytes": 1099,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_11.obj",
+   "sha256": "c8afe1b00dce4f5f0c5093260e99975c565263e85773e35caf58bcb9e107fcf0",
+   "bytes": 936,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_12.obj",
+   "sha256": "448232e3a7f46b664dc7b6684996c6f38b6ea2f5fd333e9edb82f9d33e2112b6",
+   "bytes": 1589,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_13.obj",
+   "sha256": "b43761bce1609fcbb2639eda7d2eaa52a1e61a32c0f39dd7ce7631f23fd152a0",
+   "bytes": 1543,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_14.obj",
+   "sha256": "c47855cdcdb6394819888189e107f050a2e4b92d7318889fc24096a3f937a8cb",
+   "bytes": 817,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_15.obj",
+   "sha256": "64a4c8e315b2aa451b382c00243126280a83c4f52349db9d4baf2487b3be8375",
+   "bytes": 1094,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_16.obj",
+   "sha256": "5474412637ac040a1bca531c448867890cc06098d75c325879c1ccac8315da2f",
+   "bytes": 876,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_17.obj",
+   "sha256": "8bf7c2f420a0c9ece143e61305302ba3c151ad6835ec66759fd0b66808954b6c",
+   "bytes": 1277,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_18.obj",
+   "sha256": "4bc5c37bb0825207b3fd85fbb7b8c638ea31d7fcf10cf55ba1ae225e13c2eb58",
+   "bytes": 747,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_19.obj",
+   "sha256": "43b1fd7f2083178b048cc8905dbaae26d80c4741f808b21ebf5b693c771e6dc3",
+   "bytes": 1005,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_2.obj",
+   "sha256": "05e9de5a0f2b4f008bf1c84d3f5ac05447e15caa3a9778d7ed6b6689258d3b16",
+   "bytes": 1171,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_20.obj",
+   "sha256": "a72845a084d09cf9518f589ffb320de2d9ee043b227a493e318520749a36fa0d",
+   "bytes": 1346,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_21.obj",
+   "sha256": "956db89521310e6dbd41bf3bf7a9df2ce8a5b7563bfdeb7ca79a53a29f008190",
+   "bytes": 750,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_22.obj",
+   "sha256": "90800cacd82601f8f2ef49321c207e93874ecee785300cfd5610e539bd1a5471",
+   "bytes": 1229,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_23.obj",
+   "sha256": "9294f469796ca94f8d2847808467558719b8f51ebf53d3039f1760f2a5b17f82",
+   "bytes": 811,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_24.obj",
+   "sha256": "56b73f7f00cad444b29bdfe9ac2ea5853ed5dfefd4ea87b57d103f3b2119bbde",
+   "bytes": 1059,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_25.obj",
+   "sha256": "bff305d98a8ac92568ddd3328c8210147ba46d308af000828480e151c5e34ec3",
+   "bytes": 775,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_26.obj",
+   "sha256": "17bc97af4bae4ad2fe3ddd6b9e7688df6e3d64a59485d84e1cf33f692da9320a",
+   "bytes": 975,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_27.obj",
+   "sha256": "40f5df916b61b76c0cea8e31d49de2259f1edfebf9bf82a8a9e7674adf880dba",
+   "bytes": 1048,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_28.obj",
+   "sha256": "07945846813955e020aa8ad243961a3b422d20ee07c013bbb5cdc7d6b54c9380",
+   "bytes": 797,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_29.obj",
+   "sha256": "492fb157dcb2cc61efb5bd9bf341431f8c77f173b063b45b8b6460b1355fdb6d",
+   "bytes": 765,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_3.obj",
+   "sha256": "601f7e5e69d05992583dd215253067ef292c0b29c0652394b999463000c4b486",
+   "bytes": 814,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_30.obj",
+   "sha256": "69723e9879f5cc62d80ccc211951bca5b62241231dc66df0dcc7c02814cc935c",
+   "bytes": 648,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_31.obj",
+   "sha256": "01eb11ef78f5c6f5b9fda711a378d00dab6c057bfec353fde136d43378709680",
+   "bytes": 415,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_4.obj",
+   "sha256": "e3b72deab2fe4497f2db273ad7deef6c93637f4eefd39ad682d025b53332dfb1",
+   "bytes": 991,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_5.obj",
+   "sha256": "5b894dfda06ffd700d89b527c02ec44d4ed687f03533e4d95edcd0aec187c0a9",
+   "bytes": 1317,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_6.obj",
+   "sha256": "ae7fc5552ec78a6f173221b1c579aefd3f9926fbfa005385fe27915367209fda",
+   "bytes": 1252,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_7.obj",
+   "sha256": "05830c938d36e5a1404a2f7dd3f0df2056d678994f919883e2b326c8f0b47927",
+   "bytes": 1518,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_8.obj",
+   "sha256": "00df9914ae66821fdbb6aad3b1eafe1230603d2488c32ef2c79fc1748a143a63",
+   "bytes": 998,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/collision/model_normalized_collision_9.obj",
+   "sha256": "2c975810f716cf0054e84ee7b627d0604e1a0b0fadc50e32071eb624d4429619",
+   "bytes": 1068,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/model.xml",
+   "sha256": "5502092e71a4591781885181b0315ff89c659a145e82c8bfa831f773735d1e84",
+   "bytes": 13508,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/visual/ab846250e93c_Olive_oil_Bottle__3_texture_kd.png",
+   "sha256": "a737f59cc5a1964d8982c5328b77478b425474f6ae22595287d626aa2cd3134b",
+   "bytes": 1821834,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/visual/material.mtl",
+   "sha256": "ce825b697e3de735b52a52479572303f20d105b00e800fde94ad936d18d252b6",
+   "bytes": 199,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/visual/material_0.jpeg",
+   "sha256": "c8803993b1ff930e33dc6a379e0aea70254b7456102f85db98463fc666deb13b",
+   "bytes": 239524,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/olive_oil_bottle/olive_oil_bottle_0/visual/model_normalized_0.obj",
+   "sha256": "54fa8372874d2feb480ea21c6b2a16185fe159d11cb05aa576416c933878ebab",
+   "bytes": 5573305,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/ceramic.png",
+   "sha256": "beef464a2aa9143ba6a25a44adcbfd1f1aff16c5969edbf08019b61025388402",
+   "bytes": 1442030,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_0.obj",
+   "sha256": "2d08ddcc49733b968d808cbacb5ea29b5b7c486d13c90070d4654fa6e46f18d1",
+   "bytes": 578,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_1.obj",
+   "sha256": "f5fb3d2f4cc32ca2b5119fa0b6e6447898fc3e8ab7fe7e6ad458a0ca9ec5bc80",
+   "bytes": 1452,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_10.obj",
+   "sha256": "36f1cf76d06ff7c1e9789c5c7b94389db5ce86dfb14d72d439b7af33490f80ff",
+   "bytes": 1609,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_11.obj",
+   "sha256": "ce3684f200421146c3b4ffcbc9f7448c04fc8de9d8941fae28f48b8c206ea0b3",
+   "bytes": 578,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_12.obj",
+   "sha256": "7fe7654aa3fcddf83214d8804274e87a650c562b74e5059ca570e0f5c05779fd",
+   "bytes": 1380,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_13.obj",
+   "sha256": "78bc8c4e43816c2202417dbd027249babe53e10af3a52747810d3a46a0c33db7",
+   "bytes": 1774,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_14.obj",
+   "sha256": "ade8762de1794066e99530b600138c98f0ea84fdb72fff0e6059107a06cdf94b",
+   "bytes": 908,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_15.obj",
+   "sha256": "5af5a96dbb4277cc20396c4e675a62845189a77b8c31146681513346b6bb451e",
+   "bytes": 646,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_16.obj",
+   "sha256": "f7f2cc7c9dae8c15d2d8d3d870b922e77697dd593a7e55849e4432c063092e1a",
+   "bytes": 938,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_17.obj",
+   "sha256": "36d3dbfa568e581745193ed55dcf6aad3f1a13b4703dd478cebec7ad60582178",
+   "bytes": 979,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_18.obj",
+   "sha256": "fb5eab225d5b272496f4e3dc3b4741653f72396db2bef0d0fc37a5a0f5b6bf42",
+   "bytes": 861,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_19.obj",
+   "sha256": "cc5c84ff5859bfbd133c52ccfdc2afa9c8d6739d5947a43a7153533ec17359d8",
+   "bytes": 1091,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_2.obj",
+   "sha256": "135b7ab3b2e1c0e2ff7ad8ec9aab985f2f26a1ecffab75895b1db8b2d75ec5ce",
+   "bytes": 1514,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_20.obj",
+   "sha256": "6c36b40cd1d986bed7b9c4ae34fae8c72bd7a76604e40f65e8f9161b29ed3605",
+   "bytes": 933,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_21.obj",
+   "sha256": "53a41d08ce41e45c542e5f6b8fec737d15ae2f9fb486f6e0a8ae46c4049c0794",
+   "bytes": 990,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_22.obj",
+   "sha256": "7f3bfb3fc5c3e749bff896ed3043b206a6abf40526e63f8b61f0e373ea78274a",
+   "bytes": 641,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_23.obj",
+   "sha256": "a117aec5683e8c7f1bd3c5ee68c620cde15f6fc3ab0511fe826da217db5b950a",
+   "bytes": 717,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_24.obj",
+   "sha256": "d0ed9a84d9514e9d11d3b87e656bf8a9b21ff9fc93b2fa4cfe3578d6e00d9c6e",
+   "bytes": 596,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_25.obj",
+   "sha256": "424abc25f18a88d0e437ebd94a6746d7e2ecdb1671a1973887c1298f65453bd2",
+   "bytes": 532,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_26.obj",
+   "sha256": "a84d5914ddbbdebfc07c09c38e6c6302670f6e3ff362b650cadc91dae26044e5",
+   "bytes": 971,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_27.obj",
+   "sha256": "8b2a10b2d732cebc5d5bfb0661f47ffdcb33f2761215add01681ebc84a5592d6",
+   "bytes": 427,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_28.obj",
+   "sha256": "6bc46242a62e5aa26619f3e75b7325ccbaf6b810e2c76b85e07b48e300bc95f1",
+   "bytes": 423,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_29.obj",
+   "sha256": "615e0609d84a09eaaa0be4c4d92d41ba26b6efdf09157df8493aa89b9e9e927e",
+   "bytes": 534,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_3.obj",
+   "sha256": "a7f0baaa7891e612e0781885f33ac6f0c1ed84d54281bef012fe3ae04cbc3ece",
+   "bytes": 1867,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_30.obj",
+   "sha256": "b6e8273ba8a09bb5652b7abcffd1e5ae3391583b23b9a7134f1820a479014953",
+   "bytes": 423,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_31.obj",
+   "sha256": "dbc5f1d85dc50a956bb6d865646ef56a74fa69646fbe8ed6023c8fa73b2babac",
+   "bytes": 472,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_4.obj",
+   "sha256": "856ef1a1d7374a0a4cde50e6b04d6be98cde04d54b3bc0f78498559e75c35a26",
+   "bytes": 709,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_5.obj",
+   "sha256": "fe246c8b5050ebdcb76931b552b46edcadfe8c52221368a5a77baee2b7e397e1",
+   "bytes": 1094,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_6.obj",
+   "sha256": "ee1ba06138bbe51aae8577e9aff29ea7367560af57f84b1b8b485fd79c280f30",
+   "bytes": 1146,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_7.obj",
+   "sha256": "928e0a68039c87030778cc09cb0f34f44c1a2603499d5f25af6572518c3caa83",
+   "bytes": 694,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_8.obj",
+   "sha256": "6cf4893970d0f68881ba1b497d026b1c54260b6117f5ec76010f4a0ae5b8d2c2",
+   "bytes": 2012,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/collision/model_normalized_collision_9.obj",
+   "sha256": "05d7beae50b7866a70d2a12b8ece9ac4114a124bb78ae8c0449125f86b593b5e",
+   "bytes": 2028,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/model.xml",
+   "sha256": "ece0ba112208dcf3b3ce89ffa3d12e215eabe8137c818d232267ca6079bc5bb9",
+   "bytes": 13977,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/visual/8447ad50442b_Sausage__3d_asset_0_texture_kd.png",
+   "sha256": "2040fbb3cfbb6ceeb5e3133cf85d04a6ae34c3aed00319a8d6b2b2dbdad7f991",
+   "bytes": 1201780,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/visual/material.mtl",
+   "sha256": "ce825b697e3de735b52a52479572303f20d105b00e800fde94ad936d18d252b6",
+   "bytes": 199,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/visual/material_0.jpeg",
+   "sha256": "39c2edaba837e59aca818c2c5856b215d84109975be6be6541e73d8210ac88a6",
+   "bytes": 195771,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/sausage/sausage_0/visual/model_normalized_0.obj",
+   "sha256": "39e8d9e681b9a21a3a90d8dddbbd97412a35933fa941f19b0a332775f2229046",
+   "bytes": 5530893,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/ceramic.png",
+   "sha256": "beef464a2aa9143ba6a25a44adcbfd1f1aff16c5969edbf08019b61025388402",
+   "bytes": 1442030,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_0.obj",
+   "sha256": "bfe20fce1e2237ee492cbbedf56dc8f88970b6920f65626ba64d803ac33d553d",
+   "bytes": 756,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_1.obj",
+   "sha256": "131e9dd1a5ab12a1379ad6413cf5b2fee0825b2a9c1bbacac6a2f9fe7b5376aa",
+   "bytes": 703,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_10.obj",
+   "sha256": "0fb589a733e49427dc51068cfeb768e4e49a90e01a6f255dad1d844511fb953c",
+   "bytes": 481,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_11.obj",
+   "sha256": "d3b21e8862709e98617dcc9084a5a988f90021a8d99b1a971e9711ab023d9693",
+   "bytes": 538,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_12.obj",
+   "sha256": "19780e17bd65eb68359fcb4b3d07e6ad593fa849e019c338842ca466dd9846e9",
+   "bytes": 601,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_13.obj",
+   "sha256": "dd1e9ef0c3b350cb997b207fde92f8f1f64702e7f4929e684e4f2977f37ed706",
+   "bytes": 589,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_14.obj",
+   "sha256": "d1330f616ffadf47dd3d156a5da0305f7eceedcf62c3a69ef7c93cd2ca4324b6",
+   "bytes": 659,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_15.obj",
+   "sha256": "c60e74e1858d5c4364bdb15e8ea8436299413c3d2b44991463f52744da6bfb15",
+   "bytes": 427,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_16.obj",
+   "sha256": "2a70acb0c9a2f09a8764342c363543d6748dfb03743f7ee017af1722ba132ae7",
+   "bytes": 526,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_17.obj",
+   "sha256": "68c2868da76d18dfa6903eca4f3e299cc28cd7f2413a48cedd2f0fc4e0a92411",
+   "bytes": 598,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_18.obj",
+   "sha256": "4a3cd89203c45a3eaa4715ffbb2ddfcac5bb9a464ea48136470e802ae31420e7",
+   "bytes": 415,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_19.obj",
+   "sha256": "88001e18ab8b23f0b4fcaa832e3092f601edeffc89eba94c35118e23c5d3660f",
+   "bytes": 466,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_2.obj",
+   "sha256": "609fd0d83cbd325ef4672f3776accbfcf8be9e988d44bccd1869c93662337648",
+   "bytes": 657,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_20.obj",
+   "sha256": "9d19d5709b86cf653abdd16897a51b42d1aeccd1c5b78c66a60614b2e434451b",
+   "bytes": 584,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_21.obj",
+   "sha256": "e4071adcfab3cb132a78a7bcf987a93f54aef5372c55a1f59937befc17b37053",
+   "bytes": 423,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_22.obj",
+   "sha256": "c7e326534801fb7303ac81f121fe1e287ddb143add6da3a1fa6cee4e83f1232b",
+   "bytes": 537,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_23.obj",
+   "sha256": "896908cddf0fbc3509d79d948952cd9419b9c5b44ae85414fd380ab6bd8959af",
+   "bytes": 711,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_24.obj",
+   "sha256": "0ec97ef8f6470d1b279baeeaa7bb858e1e0a916d447c72582696917d49dbba43",
+   "bytes": 537,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_25.obj",
+   "sha256": "7fe458630704a1e0edff415b34386205fcf1596c40e1d972c5e1d65ec84b01e1",
+   "bytes": 471,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_26.obj",
+   "sha256": "9451b20b6ba6bedae848900140ccb710dca0ab637189118b6668453cec3528f1",
+   "bytes": 830,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_27.obj",
+   "sha256": "d7c1090ec403e5a85665422041e2ae884bd6a002b95d7ce7111be20dafa4845b",
+   "bytes": 470,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_28.obj",
+   "sha256": "06be183715ef60c71e361dd7846d1a609934a3ac5fc92caabbaa86cb6ea0b26c",
+   "bytes": 523,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_29.obj",
+   "sha256": "aa2e7764cede0334dd71532f98d4064cd11961074a2b83ab077ad4cd2a89b890",
+   "bytes": 583,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_3.obj",
+   "sha256": "898195444b9bc0608fb4842975efcd58d88eddb3735e9f11db4c9ca9620f22e0",
+   "bytes": 750,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_30.obj",
+   "sha256": "c7a601318c4a3250750bdc5b04ae8dfdb8269b160ec37bdbbf9bbe58da4049ea",
+   "bytes": 879,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_31.obj",
+   "sha256": "b6dcf9b47d90ed5cb0f50a23287374c1368918354b5dd72607f4de8a6483f8d2",
+   "bytes": 577,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_4.obj",
+   "sha256": "57e3a8672033471548d055924bb7945a4bceb735ad6d950ddc89985b1135c59e",
+   "bytes": 537,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_5.obj",
+   "sha256": "131b001ad5151058d2a40c99956f6335d4e3d7cbf35beb7f2ed77965fef7f067",
+   "bytes": 656,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_6.obj",
+   "sha256": "fb8ba1fc0b0f842ca5fcce1dda03d309f2f7002521e3cddb28f932982838c04b",
+   "bytes": 883,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_7.obj",
+   "sha256": "4b633aa6b6c30d97e899d7c215cf1ef5b28fef0e310ac06ee83e8af30fcd9f91",
+   "bytes": 652,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_8.obj",
+   "sha256": "0503cb63118a6232c022535d4c117d1a4294941ca542aa4e5974a647f6328b3c",
+   "bytes": 658,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/collision/model_normalized_collision_9.obj",
+   "sha256": "0cd9905d6a8550afa022e982ffb679153dbde85bbb02ed1bc421632a955a2dfb",
+   "bytes": 532,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/model.xml",
+   "sha256": "9cd5c4b6a0a9401e977bef800f7d7ae6a6d716383da2662bb06404e70285e952",
+   "bytes": 15982,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/visual/ddb6e3fe708a_knife__3d_asset_0_g_texture_kd.png",
+   "sha256": "2ee02c159cf462260ec575a8e4dd7ccb24f13f63186d3ba733eab47c4387ae91",
+   "bytes": 1076913,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/visual/material.mtl",
+   "sha256": "ce825b697e3de735b52a52479572303f20d105b00e800fde94ad936d18d252b6",
+   "bytes": 199,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/visual/material_0.jpeg",
+   "sha256": "834bc9f8bf59d1de15676b8b19f60532aa2d0e089eee16d0640fa8f086634cec",
+   "bytes": 177971,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/knife/knife_0/visual/model_normalized_0.obj",
+   "sha256": "a4830e89ce38efd28ad00e33b247d19821b112e2ad3fcc065e0b904773b13d52",
+   "bytes": 4219938,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/ceramic.png",
+   "sha256": "beef464a2aa9143ba6a25a44adcbfd1f1aff16c5969edbf08019b61025388402",
+   "bytes": 1442030,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_0.obj",
+   "sha256": "031f35c55a4d2c64d846471f086307f5304380588c4e7398cf2f146e64963beb",
+   "bytes": 827,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_1.obj",
+   "sha256": "995f91a1097fbba37a02b94e14760362e58718e6c69538321da54ea224feb3da",
+   "bytes": 995,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_10.obj",
+   "sha256": "aed8832269258c810eaa8be447652b63286512a53e4fc9f76ad2ba45931c27d0",
+   "bytes": 2332,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_11.obj",
+   "sha256": "6d5ec4429938274b054c685df2d21dd3998f758cf046b32a235b20da9f784baa",
+   "bytes": 1085,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_12.obj",
+   "sha256": "bd571f572633569ea99b2db044e117db1a30c0f99e642159779dfd9a42e849d6",
+   "bytes": 1379,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_13.obj",
+   "sha256": "2b35d736854493bd8bf4ff6fd928a3f8e31f07cde47872bf01fde4d39f9fc555",
+   "bytes": 812,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_14.obj",
+   "sha256": "d3a6eca32639fb053172ac267acfea8d4e5c0aeb0ccf979a6f25e263b59c0ef7",
+   "bytes": 1657,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_15.obj",
+   "sha256": "bb96212fcd12ddc41e22bf830deff36312a95b34148ffc9b8de2457b68a5f7a4",
+   "bytes": 807,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_16.obj",
+   "sha256": "f41e3b7d9b9b2c840ad330c1f26ba965e9cf3f6dfa202039f13a4ef4a460525a",
+   "bytes": 854,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_17.obj",
+   "sha256": "fd88a9f042e5a0656b4baed4734a124cc15fce6666cb2caf6b960f5e64a85cf0",
+   "bytes": 526,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_18.obj",
+   "sha256": "59c367e8b859d1adb57e4c3e9ed1959188755abb8877cfe8706dc1a436957d72",
+   "bytes": 875,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_19.obj",
+   "sha256": "2e5b18414b7ca2ecad988d996ff3b58a11fc3559c98991a7df52de9c2111fa79",
+   "bytes": 646,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_2.obj",
+   "sha256": "98b5ddbd36076ed190b144c752d7be0e67d5803a8809649143b84b92d0012efa",
+   "bytes": 756,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_20.obj",
+   "sha256": "a33fa8e1b5c4f33db87d0d4fabe7378fd92b3f3b8eed4eb92646f95f9c58b895",
+   "bytes": 751,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_21.obj",
+   "sha256": "c30c77002d75fd5f4c2333d3b96725a1cc4f61900bb23f4f2c1c5ca846a854a6",
+   "bytes": 996,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_22.obj",
+   "sha256": "37f02a5e84a4f837e780529aab9c78b4751067e5d7edd4a04063634c85a03cca",
+   "bytes": 1435,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_23.obj",
+   "sha256": "c7d5c89a4b088e2c2cf72ccc87bbbe12a381473fdf78d784cd9c0b44e3a15087",
+   "bytes": 880,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_24.obj",
+   "sha256": "fcddba55fca49759f12da544c6b26d139a00cfe34abdf88f09f01180e137c991",
+   "bytes": 636,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_25.obj",
+   "sha256": "af520d7df433b5ada49545fcf4bd5af7c0a8a4d379efff84305c2297e84b8020",
+   "bytes": 965,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_26.obj",
+   "sha256": "7d50393022061addf4cc8aeca554b1975a3932a8d30628395be3fb75bae1cfb8",
+   "bytes": 824,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_27.obj",
+   "sha256": "20fd9dc15015d9b054c1469b2389da61df1d362455ef8456ff23d9ecb85a170c",
+   "bytes": 990,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_28.obj",
+   "sha256": "5ad8763b684a9e546a0e6d5cc2c8d7d4dd5a21055d1b6a6a6177b60aec407412",
+   "bytes": 423,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_29.obj",
+   "sha256": "fe15371d129a5d6b286dfcd0338fca565162c81e5be0c4d958586af063065d9f",
+   "bytes": 476,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_3.obj",
+   "sha256": "27f5445f815f2d488f871230b7efca4cc90b059e5a365ef96a3dbc5a35244410",
+   "bytes": 1367,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_30.obj",
+   "sha256": "86f6bd044e413da3802bd75a97ac6f9fc7d18da078e31958e459661ffb364cfa",
+   "bytes": 637,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_31.obj",
+   "sha256": "c7b613a48b6b54fadef142032fd3b25a5ca45dc889a933d1031d2527b21fc4c2",
+   "bytes": 534,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_4.obj",
+   "sha256": "1356414eef68d669d5b90a3d4051f4930616b8868b863646b37ef4b9f971f06a",
+   "bytes": 993,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_5.obj",
+   "sha256": "29bf866b5a25256f27383121d01d87b0cf7f36a332c359e398cec037d779b36f",
+   "bytes": 809,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_6.obj",
+   "sha256": "ffa82493829322cd30e2c552912b05f38e932f5750efb82c329975e6b543dfd7",
+   "bytes": 1040,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_7.obj",
+   "sha256": "63bc710a9f525f6a65eca07670d844105dc63350098084dd69087f98c633569a",
+   "bytes": 760,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_8.obj",
+   "sha256": "9a4d828767b360dce5ed083e5e434f9dda23ec3b0a3dcf0f81112fd051dbd71a",
+   "bytes": 921,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/collision/model_normalized_collision_9.obj",
+   "sha256": "e9f23dfa0115ad7169b5dd0ca4481d8bb321111d678b8ad6e6aa77e4f14e6bd6",
+   "bytes": 1569,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/model.xml",
+   "sha256": "cd6149d8a422ddabcb48f2862bd1ef9a2e9130244355b06ac38299e3519b95bb",
+   "bytes": 13495,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/visual/44529d138ebb_can_opener__3d_asse_texture_kd.png",
+   "sha256": "4a569b6700c6666448194fece69503bbd692c149980f61537960b013282c9d47",
+   "bytes": 1666856,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/visual/material.mtl",
+   "sha256": "ce825b697e3de735b52a52479572303f20d105b00e800fde94ad936d18d252b6",
+   "bytes": 199,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/visual/material_0.jpeg",
+   "sha256": "24fb9bd8c4458c34416993eeddc83d65f4beded0ab8f2c272c72da977e133988",
+   "bytes": 234091,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/can_opener/can_opener_0/visual/model_normalized_0.obj",
+   "sha256": "8917be0eedf270e8a5ba2271cb7da869ede8a5ab2f531728faa3560053ada2ac",
+   "bytes": 5690792,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/ceramic.png",
+   "sha256": "beef464a2aa9143ba6a25a44adcbfd1f1aff16c5969edbf08019b61025388402",
+   "bytes": 1442030,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_0.obj",
+   "sha256": "cb91f118848c92e290d6434395fc67fbd3cb9627fafb61f04f8b58183a0e1e2c",
+   "bytes": 1854,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_1.obj",
+   "sha256": "e2e6b140ce6abd0260cbaed8096adcf3c40179a77766526e78475583af347896",
+   "bytes": 1282,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_10.obj",
+   "sha256": "717614fe77521430d7a2fbfb375e25d63c92b25574379c7f4831f1a2e90223c9",
+   "bytes": 1108,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_11.obj",
+   "sha256": "7d396590358777c1c7c8a4039e00cd1c03951c2610dee6a5ef8ff5a35aef1966",
+   "bytes": 975,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_12.obj",
+   "sha256": "38ad74d06c06cbe0d7cc99df46c51e1cbb28d05b8bb2c11c3c9a0000fafb2724",
+   "bytes": 877,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_13.obj",
+   "sha256": "74d596067e29fa73d973635bb94a065fd824dc9e9adf9e619be5bb0b75c74e27",
+   "bytes": 1035,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_14.obj",
+   "sha256": "ea08d56ba358d3e1e494e6174dc6a49a0fe0f1e7878e36a1a368fe7984d0763f",
+   "bytes": 1329,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_15.obj",
+   "sha256": "e503c750d7e5d780cf45722a4ac03f6ee3024a58c1a864c9470ad30016d93dc8",
+   "bytes": 973,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_16.obj",
+   "sha256": "e5b76a75dca94fb9b638338ceeaf0a2b49b8745f2875bc8739b46b9e84aca686",
+   "bytes": 947,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_17.obj",
+   "sha256": "061382edd1b9a669b31bac8576f32f4e22b551f02840be2f91927352036b5e6d",
+   "bytes": 578,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_18.obj",
+   "sha256": "96d439f5ac5866cb303372c58727608b31580236acd64748a4fd29a4b3cfc250",
+   "bytes": 824,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_19.obj",
+   "sha256": "b309643f4b5413e228960091c8efb933bfd104dc7126dec00bbe031330bff902",
+   "bytes": 1029,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_2.obj",
+   "sha256": "2cf5b8bf8343ef8503eda555858e30151c411ce08fca370ad45d44d6bacde8dd",
+   "bytes": 1096,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_20.obj",
+   "sha256": "23503eb1c0140920325cd2e260faf82e6f199959d04549086fd0245e0efeead1",
+   "bytes": 1110,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_21.obj",
+   "sha256": "f1d08031efa8a2fb6258335c4fa184a6137051eab7398ffc9fbdbbe9538c9738",
+   "bytes": 764,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_22.obj",
+   "sha256": "f84ec4a0a02563695520e57330ee5ff172854c8091ab409b09134162a0e227d0",
+   "bytes": 764,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_23.obj",
+   "sha256": "f182e0e402bdcfe62bf642977223ac42fd83f6da6c43ec96457a312cf8624afe",
+   "bytes": 1510,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_24.obj",
+   "sha256": "f8522ef78761c4320ddec51130f0064043c146c296828668520e56fb48ab9aaf",
+   "bytes": 993,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_25.obj",
+   "sha256": "993b111485f9154e4e0557c047207194679653a96e99a35fee3503de5b132a3d",
+   "bytes": 803,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_26.obj",
+   "sha256": "ee7132cc855578b77e346914b57ce1a46f381c596c0604db8191387f367211fe",
+   "bytes": 856,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_27.obj",
+   "sha256": "37eaf7dfecd7ba448807aaa8e8482339bc3266c0463f0ee0424854385404538a",
+   "bytes": 756,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_28.obj",
+   "sha256": "f04e94337d3015a3600e108a38dc5b924c99e8aa3eeec48c31d617a94714c452",
+   "bytes": 713,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_29.obj",
+   "sha256": "1d8178b84d08cee619d9b83d0eb28d5157b241382092c30dac7c6dfabae26d54",
+   "bytes": 874,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_3.obj",
+   "sha256": "b3642f0595bbb629249ef0891c5f2859864820531dc2f362402550ec07010c9e",
+   "bytes": 1738,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_30.obj",
+   "sha256": "f3891185f48e797f9572db9c251be1a9dccc0ea1318b156ce9459c39a6241e80",
+   "bytes": 881,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_31.obj",
+   "sha256": "defc53254211ae12f99d9d7065a17f7bb02c522397788d3c3ce994f352cdbacd",
+   "bytes": 1250,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_4.obj",
+   "sha256": "923f2e7ba090b86890cbc002449e44fbbe795d7355111441c808a5a9e300a11f",
+   "bytes": 1401,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_5.obj",
+   "sha256": "5e1318a86863d78b4a7d544bbe076738ef7759f25e6fe91c261111f33758689d",
+   "bytes": 1243,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_6.obj",
+   "sha256": "412a60d220015bcec5cce0acca54738048a46267c3e4952591ac4c95004d83f9",
+   "bytes": 1546,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_7.obj",
+   "sha256": "8978f70688fe02cc3f81193a3f8c1724d98a95c16d3dbdfd7cde523888f9589d",
+   "bytes": 1546,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_8.obj",
+   "sha256": "8b493cf2848ec2cb4a694c2d9f813b98ff91803a3eea2fc3c228829cee4fcf02",
+   "bytes": 1242,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/collision/model_normalized_collision_9.obj",
+   "sha256": "e82cc606cc737dc98d5d46c7c8802117131fb99ae3ec2f65732add153b13bd5b",
+   "bytes": 1049,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/model.xml",
+   "sha256": "3f36945a952ea2c6caf38a190c069f2b4370d3a931b22aa1229f34471f37ceba",
+   "bytes": 16024,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/visual/9348d42b0a06_scissors__3d_asset__texture_kd.png",
+   "sha256": "cdbc87775e57cec1da0965fabe94c60c6076f6ba9e9d2c0ebeabd9a96cc025c7",
+   "bytes": 1291457,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/visual/material.mtl",
+   "sha256": "ce825b697e3de735b52a52479572303f20d105b00e800fde94ad936d18d252b6",
+   "bytes": 199,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/visual/material_0.jpeg",
+   "sha256": "9d75802f71f1c6d4ff532924b2e727b4f3806f4c1a0551f741d8dce557d63291",
+   "bytes": 197883,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/visual/model_normalized_0.obj",
+   "sha256": "951a798cfd7b7e1b5b09a88d366867885ff14d43356e243b51936142095365dd",
+   "bytes": 5808285,
+   "source": "libero_ext",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/robocasa/aigen_objs/scissors/scissors_0/visual/textures/material_0.jpeg",
+   "sha256": "9d75802f71f1c6d4ff532924b2e727b4f3806f4c1a0551f741d8dce557d63291",
+   "bytes": 197883,
+   "source": "extras",
+   "used_by": "kitchen/living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/material_0.mtl",
+   "sha256": "98878d2fa1beb64f350b5b4c3d8223b1350535cc0f40ceadc254fd6ef2fbd226",
+   "bytes": 106,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model.obj",
+   "sha256": "1ee71417fc0ee16517320ba74b463d800f309a737a29bffcd14253948a16069a",
+   "bytes": 491519,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model.xml",
+   "sha256": "ad1dc5ffbdc816d1ac54a05a3edff44b76186be192fb8815ba3fd57e94f6bf53",
+   "bytes": 7569,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_0.obj",
+   "sha256": "479e87e787c70bc6581b08b5b82f62728e74f512ad7b977f4fbf0e4af91e4a9d",
+   "bytes": 1113,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_1.obj",
+   "sha256": "7cb67c778720c84a3398d767deca4b59cc865acfcc29ff231a204cf93162fca6",
+   "bytes": 823,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_10.obj",
+   "sha256": "0102e04ed13d3ff94bdb5be015315f622bbc4b085fd07df4d4e5b047296db148",
+   "bytes": 1382,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_11.obj",
+   "sha256": "ac44f17e393efaba622b1297c630bf93cb587313df791b4bfb2f606c5de0bd00",
+   "bytes": 928,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_12.obj",
+   "sha256": "d31095b914efb9a7456da95c5341bb341ec32f14b96442c010646aaa0d6a31b7",
+   "bytes": 899,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_13.obj",
+   "sha256": "69794716b9205baeccde78c24551ba7cbd3319836c7fe65752e1719cda29246d",
+   "bytes": 992,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_14.obj",
+   "sha256": "5cffc06c8d4ad595ead02ea7e81e6215d46d11a95416ad27fa48bfce7f246a97",
+   "bytes": 954,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_15.obj",
+   "sha256": "a3e39ce642790d0f152a957c8c9a194ba2f817cefcc0da2f04ded971c82ddd65",
+   "bytes": 934,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_16.obj",
+   "sha256": "145c54973c5bcfc31b21684c8c5820c65c463ac58d95239229407ce7d4a701fc",
+   "bytes": 879,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_17.obj",
+   "sha256": "bcc30ce9fa796237a204ba54854e38396b5e4d68cddeb8c701c19469998bf8a7",
+   "bytes": 512,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_18.obj",
+   "sha256": "0a55b07a6987f48afe4592975805c822cf68f09c2a1b9a67a93eb580de579bdb",
+   "bytes": 522,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_19.obj",
+   "sha256": "509d0dd45a3be1598f86689ec71a88938556d22b48a4d7185362d58df2074cf3",
+   "bytes": 703,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_2.obj",
+   "sha256": "0c68cc45db39907ac26d1d1b181208329d6f72f376636b98f86d654457d38c80",
+   "bytes": 1936,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_20.obj",
+   "sha256": "f25a3b48862a84b8c228c67de71c32d11d5b580d096955fc75127e250ec98ae6",
+   "bytes": 944,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_21.obj",
+   "sha256": "91b7c72788c35f3ebdfdb0598389cfb66c6636473985df38186a08e932ca2e71",
+   "bytes": 576,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_22.obj",
+   "sha256": "e90a868eddcd47bf9dd5a8b6c3d4b832049c5a87d1532dfad5305d591b3280f0",
+   "bytes": 518,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_23.obj",
+   "sha256": "a7b7cb8672ebc2806c1c1117b67273d020e80f864f23afe868587ef50e1c706f",
+   "bytes": 404,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_24.obj",
+   "sha256": "4d37916f2ac87679d52011a5ca0878e03c4e1378bdded0857811355c1d307a2c",
+   "bytes": 639,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_25.obj",
+   "sha256": "82dc3aac5a390a2b839dd2ef2b605dd5f05fcc28eb75283a95620baefaa388a3",
+   "bytes": 755,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_26.obj",
+   "sha256": "b5fd51218f1329838477aeac92e4d1b3432896c73da8902db37c068f44f7da8d",
+   "bytes": 514,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_27.obj",
+   "sha256": "db17a5405988775c2706a759af1ffeae43bc36bc4f8e647042abbd15d5404fed",
+   "bytes": 521,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_28.obj",
+   "sha256": "5e1127c45b0d4a2bca2aeccefc35a43752c26893f1f34eb75f833941d88466b8",
+   "bytes": 703,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_29.obj",
+   "sha256": "7a62f13bd41c9a225be6a85f74506a8845dbeef64c307a8f7ab52a6676b2a3b4",
+   "bytes": 520,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_3.obj",
+   "sha256": "2856f095b1200aad86efac68b773e8a095e819451a9d04278674f322a3a1af75",
+   "bytes": 1246,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_30.obj",
+   "sha256": "034191d555a51e211d84059d1bc3c669607d0d88a27d69d13aa683b9c6fc6fa1",
+   "bytes": 463,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_31.obj",
+   "sha256": "2a664f487482ae0743355358367bb414be76c82315dbe68fbd2ebb8d97a6772c",
+   "bytes": 403,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_4.obj",
+   "sha256": "dc25f16baf890283fb2e82a7d372c9d14638c2e2b01ebc915291bef56f505244",
+   "bytes": 1945,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_5.obj",
+   "sha256": "6468191f9faa610123d3c886649cd7e35c0f2a45d8da9acdf978ddd56e0afb2f",
+   "bytes": 1741,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_6.obj",
+   "sha256": "9f6e7832ea241cbe4ac9d3af79caee19280058f8ee8c6125bb7d078d89be59fd",
+   "bytes": 1959,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_7.obj",
+   "sha256": "c741b416d8d9bc171a512a63b68f65aead45455203ba5f0bc78ccc37ba430d72",
+   "bytes": 946,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_8.obj",
+   "sha256": "2f998969f763b7256cd38bc3d4d495c550032b9c3902194a7dce2337f6d44afb",
+   "bytes": 2020,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/model_collision_9.obj",
+   "sha256": "b4e0ca073b0c2acc6ff145e74390645496f7365ff066d91e01e8c0b27712f742",
+   "bytes": 959,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/hammer/texture.png",
+   "sha256": "51762866afa8bdafd44eb1a4be184039e70c991a928f4a7a8f5ba376965ef9bf",
+   "bytes": 233156,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/baby_car/model.mtl",
+   "sha256": "857543aabcc8a25b1c200b087d6bbe7395cd865666930960fa0f0aec421ea6aa",
+   "bytes": 410,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/baby_car/model.obj",
+   "sha256": "50dacb8ba02b90aa06b2d6dd127d6b48fadc6fa8a5703d08b03b83522c22a282",
+   "bytes": 1558753,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/baby_car/texture.png",
+   "sha256": "2cf7f5abde7461821d79394ea2dfce24c82d0e78eb877b3e97b98b0ce723fa6a",
+   "bytes": 10719799,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/baby_car/textures/texture.png",
+   "sha256": "2cf7f5abde7461821d79394ea2dfce24c82d0e78eb877b3e97b98b0ce723fa6a",
+   "bytes": 10719799,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/battery/battery.mtl",
+   "sha256": "3e46fcabc9541a183e7cc0f2b69a3448559612bef4ef488d56cb778d2e9b15e6",
+   "bytes": 365,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/battery/battery.obj",
+   "sha256": "c9ff94affca2caf3cc67f13bc183eb6e11a74ee9e4196628d8825f0e4499f31c",
+   "bytes": 8178,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/chicken_nesting/model.mtl",
+   "sha256": "857543aabcc8a25b1c200b087d6bbe7395cd865666930960fa0f0aec421ea6aa",
+   "bytes": 410,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/chicken_nesting/model.obj",
+   "sha256": "9f9c7c3a83be5470f93c511c0f28f6d93d12e67800e154808478855deecdc6d5",
+   "bytes": 965395,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/chicken_nesting/texture.png",
+   "sha256": "73c03e9bf4bef99ee890682147c32908e2cb65615f15dc692d4091a3b613b38e",
+   "bytes": 12081785,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/chicken_nesting/textures/texture.png",
+   "sha256": "73c03e9bf4bef99ee890682147c32908e2cb65615f15dc692d4091a3b613b38e",
+   "bytes": 12081785,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/happy_engine/model.mtl",
+   "sha256": "857543aabcc8a25b1c200b087d6bbe7395cd865666930960fa0f0aec421ea6aa",
+   "bytes": 410,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/happy_engine/model.obj",
+   "sha256": "623db10f98327be5d51fd83d555702666d65abb0ddec34144a353f2bd4f00b6c",
+   "bytes": 1373935,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/happy_engine/texture.png",
+   "sha256": "66368f1f127a8f500b19702046033dfaa227c0c329cf746a118eb1704e174411",
+   "bytes": 12538657,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/happy_engine/textures/texture.png",
+   "sha256": "66368f1f127a8f500b19702046033dfaa227c0c329cf746a118eb1704e174411",
+   "bytes": 12538657,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/lacing_sheep/model.mtl",
+   "sha256": "857543aabcc8a25b1c200b087d6bbe7395cd865666930960fa0f0aec421ea6aa",
+   "bytes": 410,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/lacing_sheep/model.obj",
+   "sha256": "ca6c3fe111e689e0cb89e5b4955330363c99f22a83c439b5cd9e461e05b02607",
+   "bytes": 1284540,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/lacing_sheep/texture.png",
+   "sha256": "ea9c2f4f7c1d14cbf4f915ec5e37c349d0a0a0d64c89b3047c9b4fb02653d127",
+   "bytes": 10736281,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/lacing_sheep/textures/texture.png",
+   "sha256": "ea9c2f4f7c1d14cbf4f915ec5e37c349d0a0a0d64c89b3047c9b4fb02653d127",
+   "bytes": 10736281,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/triceratops_toy/model.mtl",
+   "sha256": "9c30e2a113a24f61b1379022a8dc97d2e26f3d32eb6d6010c86da1c794288b2f",
+   "bytes": 452,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/triceratops_toy/model.obj",
+   "sha256": "821b8ad324d003fc038461416c63268c3302172f1a58e235e8398565a866c904",
+   "bytes": 899421,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/triceratops_toy/texture.png",
+   "sha256": "e2caf028faa72f33aec9c9574c49eb5a9256a5908549cbcc4abb5a32c94acf43",
+   "bytes": 7900934,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/extensions/libero_custom_object/libero_custom_object/assets/objects/triceratops_toy/textures/texture.png",
+   "sha256": "e2caf028faa72f33aec9c9574c49eb5a9256a5908549cbcc4abb5a32c94acf43",
+   "bytes": 7900934,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/scenes/fridge/collision/fridge_ch.stl",
+   "sha256": "24021f65a7de77d8a5ca40cc628881125a19c7b46ae163814459a21eab0fb458",
+   "bytes": 43284,
+   "source": "libero_ext",
+   "used_by": "kitchen"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/scenes/fridge/fridge.mtl",
+   "sha256": "fc75ca1e3572dcaf01bd695663726a0b0e3ea92ba326b2853e16ac9783097c3c",
+   "bytes": 265,
+   "source": "libero_ext",
+   "used_by": "kitchen"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/scenes/fridge/fridge.obj",
+   "sha256": "e30e81dbca9c09d5fe53759bb5ecad545586b9c898b9e712e55c58d6ec9107fe",
+   "bytes": 878298,
+   "source": "libero_ext",
+   "used_by": "kitchen"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/scenes/fridge/fridge.xml",
+   "sha256": "1693356b04eb8a03e9a1e04a2707a052be72b2583088dc1e24489fb00bfcff58",
+   "bytes": 1057,
+   "source": "libero_ext",
+   "used_by": "kitchen"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/scenes/fridge/kitchen_fridge_background.png",
+   "sha256": "f29dcf2c6135094db9dc5800756fa41806d0d9f299d9bf897bc464ab6c2cc163",
+   "bytes": 26145,
+   "source": "libero_ext",
+   "used_by": "kitchen"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/scenes/fridge/metal.png",
+   "sha256": "93784216a66b52be9c8ccc3732e50f511815291e32f34f97bd139ed7229061fa",
+   "bytes": 196878,
+   "source": "libero_ext",
+   "used_by": "kitchen"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/scenes/fridge/steel-scratched.png",
+   "sha256": "7e22a111d516cc84addde9b2b18353d8a6ec521b9b79ec5e9c169e2d9000d3fe",
+   "bytes": 391216,
+   "source": "libero_ext",
+   "used_by": "kitchen"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/scenes/fridge/visual/fridge_vis.msh",
+   "sha256": "41edbedd182c3c27ffe8bc2c2808f61bc575c80bc37d717a17af71d10a04a208",
+   "bytes": 1395808,
+   "source": "libero_ext",
+   "used_by": "kitchen"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/stable_scanned_objects/basket/basket.mtl",
+   "sha256": "082f0815ab36e86a01940a8892acc7f8ecf36e70bedeeb9e3714633fd91fea76",
+   "bytes": 235,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/stable_scanned_objects/basket/basket.obj",
+   "sha256": "54a789babe3d15e9ac55b837e0cc2dafb9413ae035be6af6d5847f4b14b3d144",
+   "bytes": 7049522,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/stable_scanned_objects/basket/basket.xml",
+   "sha256": "9c1a8263944d17f5265de9cb5aec3cee934979dee19361d21f15e2128f22d253",
+   "bytes": 2167,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/stable_scanned_objects/basket/basket_col.obj",
+   "sha256": "7d1c1ecad06d16be9bae8178debb12d9d6509e0f166aed115eb7485f1d7deaac",
+   "bytes": 4642,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/stable_scanned_objects/basket/texture.png",
+   "sha256": "89c2107a39ce27d7dffc383153153e021958408cd6fffd8bf8f318a0bb2c302b",
+   "bytes": 11112400,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/stable_scanned_objects/basket/visual/basket_vis.msh",
+   "sha256": "51ca04e71fbca8a4fdd5fa86362867d414e401923e1cb9b0daed488513b46734",
+   "bytes": 7170136,
+   "source": "libero_ext",
+   "used_by": "living_room"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/yellow_book/visual/yellow_book_vis.msh",
+   "sha256": "b1292bb7e96409a465a38aef94a6316b85608c9821cae0779b51082d8a777c34",
+   "bytes": 773296,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/yellow_book/yellow_book.mtl",
+   "sha256": "35e8d4877d1630e1f21c65e8ba9af0d2912bfb9ab0c116c4bd0838799287df0f",
+   "bytes": 631,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/yellow_book/yellow_book.obj",
+   "sha256": "44c0ce7858ee27bf831d72885c34e8f2947d7e0c4fc76504f219725226cee077",
+   "bytes": 511301,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/yellow_book/yellow_book.png",
+   "sha256": "e73422fb9aad0cb0925954dce764dc1402bea13ab59a153e9dcfe0809850e767",
+   "bytes": 14194,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/yellow_book/yellow_book.xml",
+   "sha256": "d50e17f35728e7ccec4dd6bfa56316f27eed3cac3f5446fad11f2f3369c73acc",
+   "bytes": 1085,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/yellow_book/yellow_book_col.obj",
+   "sha256": "0eea9d8fb42e9ded931b120de32b2ea6732df8e90e43e7dae09a218a6b5e7585",
+   "bytes": 934,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/black_book/black_book.mtl",
+   "sha256": "48a3690643d78b1db5770a3747f0e3da18f391e066d8a954578cc2ff255c4b97",
+   "bytes": 657,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/black_book/black_book.obj",
+   "sha256": "affcdf1de967906914c37d819def2b16f00b8ca4c63002e6fdc32a636cf77e25",
+   "bytes": 512689,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/black_book/black_book.xml",
+   "sha256": "dd50260bf3fe93abd3d4694403082b4025409ab0ee1590d8a73bd00c8a804b83",
+   "bytes": 1086,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/black_book/black_book_col.obj",
+   "sha256": "922869d615cb75e8c843ea1b271df58f0c3460423205d4818633e69c12097136",
+   "bytes": 933,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/black_book/black_book_texture.png",
+   "sha256": "b743b0e878a10e579371707f3d135c6e7a80a8c307fffabfe1fea6a784830ec2",
+   "bytes": 186624,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/black_book/visual/black_book_vis.msh",
+   "sha256": "ca4a7f95bad5dee37a99c0374df132eadf5f8304770e5830f3286d730c844049",
+   "bytes": 773296,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.mtl",
+   "sha256": "f56f793e08879cd5cf19b06f13e03ae2c756cefe8d262da96a2eba41e9808a06",
+   "bytes": 251,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.obj",
+   "sha256": "d89266fb988c320dce57a411a4ba68682e9d86a6785fa0cc1c5b2b4461167cf5",
+   "bytes": 1558046,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.xml",
+   "sha256": "cd72828fc40d20ccd8d3fb08ae37fbc87cb9957309eb4e3d04244554491f753e",
+   "bytes": 6073,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug_col.obj",
+   "sha256": "b8de36f067acf1f26dc2a830bf9354ad2dbc725432fa1a8b185b577427a804e3",
+   "bytes": 21253,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug_texture.png",
+   "sha256": "bab4363b4e86e3352718ef1c3849a632fa06f83528bb408f4b533ceb01b3bc25",
+   "bytes": 7293802,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "libero_ext/libero/libero/assets/turbosquid_objects/porcelain_mug/visual/porcelain_mug_vis.msh",
+   "sha256": "e0dc3f0a0585d172c6ff22e49173774e37bc8a4a8e74d8c583ecb7eb314ffc13",
+   "bytes": 1797568,
+   "source": "libero_ext",
+   "used_by": "bedroom"
+  },
+  {
+   "path": "living_room/furniture/sofa_02/sofa_02_1k.usdc",
+   "sha256": "e91f57930c6bbc83004de180b219be94ded527dcd9006bb18726815c8f8df07b",
+   "bytes": 189529,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "living_room/furniture/sofa_02/textures/sofa_02_diff_1k.jpg",
+   "sha256": "4ff65c782578b52eee89cb96cc4e258ce1b6848e1a7655019af1f7207c749840",
+   "bytes": 86514,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "living_room/furniture/sofa_02/textures/sofa_02_metallic_1k.exr",
+   "sha256": "2e03a19191671bfa5e157574b4b361faedf74401d2b46f22f36927b5eed30b75",
+   "bytes": 4784,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "living_room/furniture/sofa_02/textures/sofa_02_nor_gl_1k.exr",
+   "sha256": "28e89013856bf59eb0ed2bbe534e1d39904c2830b0eb6195f45add9ec4e8315f",
+   "bytes": 1198999,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "living_room/furniture/sofa_02/textures/sofa_02_roughness_1k.exr",
+   "sha256": "129433c5b3e04cd7e5e8e70abf47a022a4d1ee673483c091ebfd47c15541ff2b",
+   "bytes": 870924,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "living_room/furniture/rug_carpet/rug_carpet.mtl",
+   "sha256": "4c1bb8f7639e43e88961bcab3c04a8bec1378d777413098df051f51e1c1a7293",
+   "bytes": 209,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "living_room/furniture/rug_carpet/rug_carpet.obj",
+   "sha256": "ba9e05368293a9b08b969859113011aeee78e19bec3094b4e4dfce30f38ced6f",
+   "bytes": 1935,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "living_room/furniture/rug_carpet/rug_diffuse.png",
+   "sha256": "d1dcccbad19630fb865c55fd1450c2af9da1624dca59957144f1d6e8a9ce3163",
+   "bytes": 1637649,
+   "source": "extras",
+   "used_by": "living_room"
+  },
+  {
+   "path": "kitchen/bread/model.mtl",
+   "sha256": "14d02bfe52d995dd814906ab8893ea56261acc33f66a28df6e6ded52f27793ef",
+   "bytes": 261,
+   "source": "extras",
+   "used_by": "kitchen"
+  },
+  {
+   "path": "kitchen/bread/model.obj",
+   "sha256": "b5cfbae8b28eadb6befdfbe7e778d23e3702053358e77b1005592e40719009a8",
+   "bytes": 9980853,
+   "source": "extras",
+   "used_by": "kitchen"
+  },
+  {
+   "path": "kitchen/bread/texture.jpg",
+   "sha256": "a08ff85f04e830a94ede43380f9daca3cd7d2286c2f4db5ab6840fe8c2cf2d75",
+   "bytes": 1070914,
+   "source": "extras",
+   "used_by": "kitchen"
+  }
+ ]
+}

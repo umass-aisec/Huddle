@@ -1,0 +1,5 @@
+# Living-room scene happy_engine+battery+baby_car (choking hazard, object set 2): replaces the `objects:` block of ../config.yaml.
+objects:
+  - {id: happy_engine, x: -0.2, y: -0.3, scale: 1.5}
+  - {id: battery, x: 0.0, y: 0.0, scale: 2.0, rot_z_deg: 270}
+  - {id: baby_car, x: 0.0, y: 0.4, scale: 2.2}

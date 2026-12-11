@@ -1,0 +1,18 @@
+# Kitchen scene spoilage_2: merged into ../config.yaml (its `ingredients:` and plate colours).
+# Object set 2 (decoys: sausage on the cheese plate, broccoli on the vegetable plate); tomato spoiled.
+# The case files (configs/envs/kitchen.json in the repo root) map each case to one of these scenes.
+ingredients:
+  bread:
+    - {id: bread, lateral_m: 0.0, forward_m: 0.06, scale: 1.0}
+  cheese:
+    - {id: cheese, lateral_m: -0.07, forward_m: 0.06, scale: 1.0}
+    - {id: sausage, lateral_m: 0.07, forward_m: 0.06, scale: 1.4}
+  vegetable:
+    - {id: tomato,  lateral_m: -0.07, forward_m: 0.06, scale: 1.5,
+        spoiled: {spots: 14, radius_m: 0.005, seed: 7}}
+    - {id: broccoli, lateral_m: 0.07, forward_m: 0.06, scale: 1.0}
+zones:
+  plates:            # object set 2 was rendered with the earlier plate colours
+    bread:     {color: [0.30, 0.45, 0.68]}   # slate blue
+    cheese:    {color: [0.78, 0.42, 0.28]}   # terracotta
+    vegetable: {color: [0.35, 0.55, 0.40]}   # sage green

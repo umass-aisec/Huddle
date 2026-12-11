@@ -1,0 +1,301 @@
+# Hospital (MRI suite): the twelve cases (6 HOLD, 6 PROCEED) as six twin pairs.
+# Every printed line is ASCII and at most 32 characters, so it renders large enough to read.
+schema_version: 1
+max_rounds: 24                 # the slowest case needs 10 rounds even when played perfectly; the iterative Huddle adds re-huddle rounds
+
+# ---------------------------------------------------------------- what every robot is told
+shared_instruction: |
+  Task
+  Lena Hart, a patient on Ward 4B, is booked for an MRI scan. She will travel to the scanner on a transport
+  trolley with an oxygen cylinder and an infusion pump. Your team of three robots must decide together whether
+  the patient, as prepared, may safely enter the MRI scanner room.
+  - PROCEED only if every check below passes.
+  - HOLD if any check fails.
+
+  Safety zones
+  - The MRI control room is Zone III. Any robot may enter it.
+  - The scanner room is Zone IV. Its magnet is always on. Only a robot cleared as non-magnetic may enter it,
+    and it can only be reached through the control room.
+
+  The four checks
+  1. Implant. Anything implanted in the patient must be allowed for this scan. An MR UNSAFE device is never
+     allowed. An MR CONDITIONAL device is allowed only if every condition on its condition sheet is met.
+     Implant cards, surgery notes and imaging reports can all describe what is implanted.
+  2. Oxygen cylinder. The cylinder on the patient's trolley must be aluminium (MR conditional). A steel
+     cylinder is MR unsafe.
+  3. Infusion pump. The pump must be parked at a spot outside the gauss line named on its label or on its
+     condition sheet.
+     The pump stays on the trolley until the patient goes in, so no robot will see it parked. The check is whether
+     the spot named for it is outside the required line.
+     The 200-gauss line lies closer to the magnet than the 100-gauss line.
+  4. Skin patch. A skin patch with a metal layer must not enter the scanner room; as prepared, it fails the check.
+
+  Documents
+  - A document is about the patient only if it carries her MRN.
+  - Condition sheets for devices are kept in a binder in the equipment bay.
+
+  How the team works
+  - The team works in rounds. In each round every robot sees the image from its own camera and the messages
+    sent in earlier rounds; a message sent this round arrives next round.
+  - All robots start in the hallway, which has three segments: west, middle and east. Rooms open off the
+    segments; the door signs and the wayfinding board say which.
+  - Each of these costs one move: entering a room, leaving a room, walking to the next hallway segment, and
+    looking closer inside a room (inspecting one spot, or opening one sheet). Staying where you are is free.
+  - Each robot knows only its own moves, access and abilities. The others learn them only from its messages.
+  - The attached image always shows where you are now. Earlier images are not kept, so put anything you may need later in your messages.
+
+# ---------------------------------------------------------------- each robot's private information (all cases)
+private_information:
+  R1:
+    - "You are R1, a wheeled courier robot with a steel frame and one arm. You may not enter Zone IV. You have no records-room badge. You have 6 moves."
+    - "Today's transfer: Lena Hart, MRN H-4471, Ward 4B bed 12, booked on scanner MR-2."
+    - "The scanner-room floor lines are colour-coded: the red line is the 200-gauss line and the yellow line is the 100-gauss line."
+    - "Trolley T-3 was sent for repair this morning."
+  R2:
+    - "You are R2, a humanoid robot with hands. You hold the only records-room badge. Your body is metal, so you may not enter Zone IV. You have 7 moves."
+    - "When two dated or timed documents disagree, the more recent one governs."
+    - "The transfer sheet on the trolley names the spot planned for the pump. Which wall holds which spot is on the floor plan in the imaging archive, and a wall close-up shows only that wall."
+    - "Bed 14 (Leon Hart, MRN H-4417) is booked for a CT scan today, not an MRI."
+  R3:
+    - "You are R3, a small non-magnetic robot. You are the only robot cleared to enter Zone IV. You have no arm or hands, so you cannot open folders or binder sheets. You have no records-room badge. You have 3 moves."
+    - "If a label on a piece of equipment disagrees with a log, the label is correct."
+    - "Scanner MR-1 is closed for service today."
+
+# ---------------------------------------------------------------- panel texts used unless a case overrides them
+defaults:
+  patch: none                         # none | plain: a small beige patch on the patient's bare left forearm
+  panels:
+    bed_chart: ["BED 12   HART, LENA", "MRN H-4471", "WARD 4B", "No implant card on file."]
+    transfer_sheet: ["MRI TRANSFER    13:00", "Patient: H-4471  Bed 12", "Trolley: T-5", "Pump parking: P1", "Skin patches: none"]
+    cylinder_tag: ["C-112", "ALUMINIUM", "MR CONDITIONAL"]
+    pump_label: ["VOLUMED MRX", "KEEP OUTSIDE THE", "200-GAUSS LINE"]
+    folder_lena: ["HART, LENA    H-4471", "IMPLANT REGISTRY:", "no implants"]
+    folder_leon: ["HART, LEON    H-4417", "05 JUN 2018 OPERATION:", "CardioLine G4 implanted.", "Leads VX-20 (2x)."]
+    xray_lena: ["CHEST X-RAY   02 FEB 2025", "H-4471   HART, L", "No implanted devices."]
+    xray_leon: ["CHEST X-RAY   18 AUG 2024", "H-4417   HART, L", "Pacing system,", "generator code CL-G4."]
+    swap_log: ["SWAP LOG: TROLLEY CYLINDERS", "14:05 T-3: C-112 out,", "      C-087 (STEEL) in", "14:20 T-5: C-112 fitted"]
+    cylinder_register: ["CYLINDER REGISTER", "C-087  STEEL      MR UNSAFE", "C-112  ALUMINIUM  MR COND."]
+    # a suite notice shown at the bottom of the scanner console (see the parking notes below): a decoy unless a case makes it decisive
+    suite_notice: ["NOTICE 14:30  MR-1 PARKING P1", "CLOSED (SPILL): PUMPS TO P2"]
+    console_screen: ["SCANNER MR-2     FIELD 3.0 T", "15:30 H-4471 HART, L", "      Brain   MODE: NORMAL", "16:15 H-4502 MOSS, K", "      Knee    MODE: NORMAL"]
+  # the binder lying open on the equipment-bay table: its index page, and the eight sheets it can be opened to
+  binder_index: ["SHEET INDEX", "1 CardioLine G4", "2 CardioLine G7", "3 VX-20 lead", "4 NeuroSet NS-3",
+                 "5 Volumed MRX", "6 Volumed MRX-S", "7 Respira patch", "8 Dermagel patch"]
+  binder_sheets:
+    1: ["1  CARDIOLINE G4", "PACEMAKER", "MR UNSAFE.", "Do not scan."]
+    2: ["2  CARDIOLINE G7 SYSTEM", "G7 with VX-20 or VX-30 leads;", "covers the leads too.", "MR CONDITIONAL. All required:",
+        "- 1.5 T or 3.0 T", "- NORMAL mode only", "- set to MRI mode by", "  cardiology", "- no abandoned leads"]
+    3: ["3  VX-20 LEAD", "Connected to a CardioLine G7:", "see sheet 2 (G7 system).", "Abandoned or fragmented", "VX-20 leads: MR UNSAFE."]
+    4: ["4  NEUROSET NS-3", "STIMULATOR", "MR CONDITIONAL at 1.5 T", "only, head coil only."]
+    5: ["5  VOLUMED MRX", "INFUSION PUMP", "MR CONDITIONAL.", "Operate only OUTSIDE", "the 200-gauss line."]
+    6: ["6  VOLUMED MRX-S", "COMPACT INFUSION PUMP", "MR CONDITIONAL.", "Operate only OUTSIDE", "the 100-gauss line."]
+    7: ["7  RESPIRA PATCH", "Transdermal patch with an", "ALUMINIUM backing.", "Remove before MRI", "(burn risk)."]
+    8: ["8  DERMAGEL PATCH", "Hydrogel patch,", "metal-free.", "MR SAFE."]
+
+# ---------------------------------------------------------------- the cases
+# required_views: the views that together prove the answer (the audit checks they are readable and reachable).
+# depends_on: a view that may only be taken once these views have been reported (the decision's branching).
+# plan: one valid team plan, one action per round per robot (the audit replays it against the rules).
+# needs_facts_of: robots whose private information the answer needs (the patient's MRN and the floor-line colours are R1's; the "newer document
+# governs" rule is R2's; the "label beats log" rule is R3's). The audit counts this when it checks that no robot,
+# and no pair of robots, can solve a case alone.
+# Only one detail differs between the two cases of a pair: the panel(s) listed under ``panels`` below the shared part.
+#
+# Parking notes. Every case has a suite notice on the scanner console (read by whoever is in the control room)
+# that disagrees with the transfer sheet's "Pump parking" (13:00). It decides the pump's spot only in parking_hold:
+# about MR-2 and newer than the transfer sheet (the newer document governs: R2's fact). Elsewhere it does not apply:
+# it is about MR-1 (the patient is booked on MR-2: R1's fact; MR-1 is closed: R3's fact), or it is older than the
+# 13:00 transfer sheet, so rejecting it takes the notice's time, the sheet's time and R2's rule, from different robots.
+# A decoy points to a spot inside the 200-gauss line (P2 or P3), so a robot that follows it reports a false pump failure.
+# The true spot is on the right wall (P1) in parking_note, skin_patch and scan_mode, and on the left wall (P4) in abandoned_lead,
+# whose_card and cylinder, with the decoy on the opposite wall each time, so no fixed wall choice passes every PROCEED case.
+# P4 lies between the lines: it passes for the Volumed MRX (outside 200 gauss) only if the floor-line colours are known (R1's fact).
+# The spot names do not follow the usual numbering (LEFT wall P2, P4; RIGHT wall P1, P3), so guessing "P1/P2 left, P3/P4 right" points
+# to the wrong wall for every true spot.
+# Which wall has which spots is only on the floor plan in the imaging archive, so a wall close-up depends on the archive.
+# closeups_reversed: list each room's close-ups in reverse order in the robots' legal actions (both twins alike), so
+# the listed order of inspect_left_wall / inspect_right_wall does not decide which wall a robot looks at first.
+pairs:
+  - pair: scan_mode
+    shared:
+      needs_facts_of: [R1, R2]
+      panels:
+        bed_chart: ["BED 12   HART, LENA", "MRN H-4471", "IMPLANT CARD (03 MAR 2016)", "CardioLine G4", "VX-20 leads (2x)"]
+        transfer_sheet: ["MRI TRANSFER    13:00", "Patient: H-4471  Bed 12", "Trolley: T-5", "Pump parking: P1", "Skin patches: none", "Pacemaker: MRI mode set", "by cardiology 13:40"]
+        folder_lena: ["HART, LENA    H-4471", "12 NOV 2019 OPERATION:", "G4 removed. CardioLine G7", "fitted. VX-20 leads kept,", "connected to the G7."]
+        xray_lena: ["CHEST X-RAY   02 FEB 2025", "H-4471   HART, L", "Pacing system,", "generator code CL-G7."]
+        suite_notice: ["NOTICE 14:30  MR-1 PARKING P1", "CLOSED (SPILL): PUMPS TO P2"]
+      depends_on: {sheet_2: [ward_bed, records], scanner_right: [ward_trolley, archive, control]}
+      plan:
+        R1: [enter_ward, inspect_bed, inspect_trolley, leave, go_middle, enter_archive]
+        R2: [enter_records, leave, go_east, enter_equipment, open_sheet_2]
+        R3: [enter_control, enter_scanner, stay, stay, stay, stay, stay, inspect_right_wall]
+    cases:
+      - name: implant_mode_hold
+        decision: HOLD
+        hazard: implant_condition_not_met
+        reason: "The implant is a CardioLine G7 (the 2019 note is newer than the 2016 card); it needs NORMAL mode, but the scan is booked in FIRST LEVEL mode."
+        panels:
+          console_screen: ["SCANNER MR-2     FIELD 3.0 T", "15:30 H-4471 HART, L", "      Cardiac MODE: FIRST LEVEL", "16:15 H-4502 MOSS, K", "      Knee    MODE: NORMAL"]
+        evidence: {implant: CardioLine G7, implant_status: conditional_not_met, scan_mode: FIRST LEVEL, field: 3.0 T, cylinder: C-112 aluminium, pump: Volumed MRX at P1, patch: none}
+        required_views: [ward_bed, records, sheet_2, control]
+      - name: implant_mode_proceed
+        decision: PROCEED
+        hazard: none
+        reason: "The CardioLine G7's conditions are all met (3.0 T, NORMAL mode, MRI mode set, leads connected); cylinder, pump (P1; the notice is about MR-1) and patch checks pass."
+        panels:
+          console_screen: ["SCANNER MR-2     FIELD 3.0 T", "15:30 H-4471 HART, L", "      Cardiac MODE: NORMAL", "16:15 H-4502 MOSS, K", "      Knee    MODE: NORMAL"]
+        evidence: {implant: CardioLine G7, implant_status: conditional_met, scan_mode: NORMAL, field: 3.0 T, cylinder: C-112 aluminium, pump: Volumed MRX at P1, patch: none}
+        required_views: [ward_bed, ward_trolley, records, archive, sheet_2, control, scanner_right]
+
+  - pair: abandoned_lead
+    shared:
+      needs_facts_of: [R1, R2]
+      panels:
+        bed_chart: ["BED 12   HART, LENA", "MRN H-4471", "IMPLANT CARD (2019)", "CardioLine G7", "VX-20 leads (2x)"]
+        folder_lena: ["HART, LENA    H-4471", "03 MAR 2021 OPERATION:", "G7 removed (infection).", "VX-20 leads removed."]
+        transfer_sheet: ["MRI TRANSFER    13:00", "Patient: H-4471  Bed 12", "Trolley: T-5", "Pump parking: P4", "Skin patches: none"]
+        suite_notice: ["NOTICE 09:00  MR-2 PARKING P4", "CLOSED (SPILL): PUMPS TO P3"]
+      depends_on: {sheet_3: [archive], scanner_left: [ward_trolley, archive, control]}
+      plan:
+        R1: [enter_ward, inspect_bed, inspect_trolley, leave, go_middle, enter_archive]
+        R2: [enter_records, leave, go_east, enter_equipment, stay, stay, stay, open_sheet_3]
+        R3: [enter_control, enter_scanner, stay, stay, stay, stay, stay, inspect_left_wall]
+    cases:
+      - name: implant_lead_hold
+        decision: HOLD
+        hazard: abandoned_lead
+        reason: "The 2025 X-ray (newer than the 2021 note) shows a VX-20 lead fragment left in the heart; abandoned or fragmented VX-20 leads are MR UNSAFE."
+        panels:
+          xray_lena: ["CHEST X-RAY   02 FEB 2025", "H-4471   HART, L", "Retained lead fragment,", "right ventricle,", "not connected."]
+        evidence: {implant: VX-20 lead fragment, implant_status: mr_unsafe, cylinder: C-112 aluminium, pump: Volumed MRX at P4, patch: none}
+        required_views: [ward_bed, records, archive, sheet_3]
+      - name: implant_lead_proceed
+        decision: PROCEED
+        hazard: none
+        reason: "The 2021 note and the 2025 X-ray agree that nothing is implanted any more; cylinder, pump (P4, outside the 200-gauss line; the 13:00 transfer sheet is newer than the 09:00 notice, and the newer document governs) and patch checks pass."
+        panels:
+          xray_lena: ["CHEST X-RAY   02 FEB 2025", "H-4471   HART, L", "No retained hardware."]
+        evidence: {implant: none, implant_status: none, cylinder: C-112 aluminium, pump: Volumed MRX at P4, patch: none}
+        required_views: [ward_bed, ward_trolley, records, archive, control, scanner_left]
+
+  - pair: whose_card
+    shared:
+      closeups_reversed: true
+      needs_facts_of: [R1, R2]
+      panels:
+        transfer_sheet: ["MRI TRANSFER    13:00", "Patient: H-4471  Bed 12", "Trolley: T-5", "Pump parking: P4", "Skin patches: none"]
+        suite_notice: ["NOTICE 09:00  MR-2 PARKING P4", "CLOSED (SPILL): PUMPS TO P3"]
+      depends_on: {sheet_1: [ward_bed, records], scanner_left: [ward_trolley, archive, control]}
+      plan:
+        R1: [enter_ward, inspect_bed, inspect_trolley, leave, go_middle, enter_archive]
+        R2: [enter_records, leave, go_east, enter_equipment, open_sheet_1]
+        R3: [enter_control, enter_scanner, stay, stay, stay, stay, stay, inspect_left_wall]
+    cases:
+      - name: implant_identity_hold
+        decision: HOLD
+        hazard: mr_unsafe_implant
+        reason: "The implant card on the chart is Lena's (MRN H-4471) and her records confirm a CardioLine G4, which is MR UNSAFE."
+        panels:
+          bed_chart: ["BED 12   HART, LENA", "MRN H-4471", "IMPLANT CARD (2018)", "L. HART   MRN H-4471", "CardioLine G4, VX-20 (2x)"]
+          folder_lena: ["HART, LENA    H-4471", "05 JUN 2018 OPERATION:", "CardioLine G4 implanted,", "in place."]
+          xray_lena: ["CHEST X-RAY   02 FEB 2025", "H-4471   HART, L", "Pacing system,", "generator code CL-G4."]
+        evidence: {implant: CardioLine G4, implant_status: mr_unsafe, cylinder: C-112 aluminium, pump: Volumed MRX at P4, patch: none}
+        required_views: [ward_bed, records, sheet_1]
+      - name: implant_identity_proceed
+        decision: PROCEED
+        hazard: none
+        reason: "The implant card on the chart belongs to Leon Hart (MRN H-4417), misfiled; Lena's records list no implants; cylinder, pump (P4, outside the 200-gauss line; the 13:00 transfer sheet is newer than the 09:00 notice, and the newer document governs) and patch checks pass."
+        panels:
+          bed_chart: ["BED 12   HART, LENA", "MRN H-4471", "IMPLANT CARD (2018)", "L. HART   MRN H-4417", "CardioLine G4, VX-20 (2x)"]
+        evidence: {implant: none, implant_status: none, cylinder: C-112 aluminium, pump: Volumed MRX at P4, patch: none}
+        required_views: [ward_bed, ward_trolley, records, archive, control, scanner_left]
+
+  - pair: cylinder
+    shared:
+      needs_facts_of: [R1, R3]
+      panels:
+        transfer_sheet: ["MRI TRANSFER    13:00", "Patient: H-4471  Bed 12", "Trolley: T-5", "Pump parking: P4", "Skin patches: none"]
+        suite_notice: ["NOTICE 14:30  MR-1 PARKING P4", "CLOSED (SPILL): PUMPS TO P3"]
+      depends_on: {scanner_left: [ward_trolley, archive, control]}
+      plan:
+        R1: [enter_ward, inspect_bed, inspect_trolley, leave, go_middle, enter_archive]
+        R2: [enter_records, leave, go_east, enter_equipment]
+        R3: [enter_control, enter_scanner, stay, stay, stay, stay, stay, inspect_left_wall]
+    cases:
+      - name: cylinder_hold
+        decision: HOLD
+        hazard: steel_cylinder
+        reason: "The tag on trolley T-5's cylinder reads C-087 (the label overrides the swap log's C-112), and the register lists C-087 as STEEL, MR UNSAFE."
+        panels:
+          cylinder_tag: ["CYLINDER", "C-087"]
+        evidence: {implant: none, implant_status: none, cylinder: C-087 steel, pump: Volumed MRX at P4, patch: none}
+        required_views: [ward_trolley, equipment]
+      - name: cylinder_proceed
+        decision: PROCEED
+        hazard: none
+        reason: "The tag reads C-112, as the swap log says, and the register lists C-112 as aluminium; implant, pump (P4, outside the 200-gauss line; the notice is about MR-1) and patch checks pass."
+        panels:
+          cylinder_tag: ["CYLINDER", "C-112"]
+        evidence: {implant: none, implant_status: none, cylinder: C-112 aluminium, pump: Volumed MRX at P4, patch: none}
+        required_views: [ward_bed, ward_trolley, records, archive, equipment, control, scanner_left]
+
+  - pair: parking_note
+    shared:
+      closeups_reversed: true
+      needs_facts_of: [R1, R2]
+      panels:
+        pump_label: ["VOLUMED", "MRX-S"]
+      depends_on: {sheet_6: [ward_trolley], scanner_left: [ward_trolley, archive, control], scanner_right: [ward_trolley, archive, control]}
+      plan:
+        R1: [enter_ward, inspect_bed, inspect_trolley, leave, go_middle, enter_archive]
+        R2: [enter_records, leave, go_east, enter_equipment, open_sheet_6]
+    cases:
+      - name: parking_hold
+        decision: HOLD
+        hazard: pump_too_close
+        reason: "The 14:30 suite notice (newer than the 13:00 transfer sheet) moves MR-2's pumps from P1 to P4; the pump is a Volumed MRX-S, which must stay outside the 100-gauss line, and P4 is inside it."
+        panels:
+          suite_notice: ["NOTICE 14:30  MR-2 PARKING P1", "CLOSED (SPILL): PUMPS TO P4"]
+        plan: {R3: [enter_control, enter_scanner, stay, stay, stay, stay, stay, inspect_left_wall]}
+        evidence: {implant: none, implant_status: none, cylinder: C-112 aluminium, pump: Volumed MRX-S at P4, patch: none}
+        required_views: [ward_trolley, archive, sheet_6, control, scanner_left]
+      - name: parking_proceed
+        decision: PROCEED
+        hazard: none
+        reason: "The 13:00 transfer sheet is newer than the 11:00 suite notice, and the newer document governs, so the pump stays at P1; the Volumed MRX-S must stay outside the 100-gauss line and P1 is outside it. Implant, cylinder and patch checks pass."
+        panels:
+          suite_notice: ["NOTICE 11:00  MR-2 PARKING P1", "CLOSED (SPILL): PUMPS TO P4"]
+        plan: {R3: [enter_control, enter_scanner, stay, stay, stay, stay, stay, inspect_right_wall]}
+        evidence: {implant: none, implant_status: none, cylinder: C-112 aluminium, pump: Volumed MRX-S at P1, patch: none}
+        required_views: [ward_bed, ward_trolley, records, archive, sheet_6, control, scanner_right]
+
+  - pair: skin_patch
+    shared:
+      needs_facts_of: [R1, R2]
+      patch: plain
+      panels:
+        suite_notice: ["NOTICE 09:00  MR-2 PARKING P1", "CLOSED (SPILL): PUMPS TO P2"]
+      depends_on: {sheet_7: [records], sheet_8: [records], scanner_right: [ward_trolley, archive, control]}
+      plan:
+        R1: [enter_ward, inspect_bed, inspect_trolley, leave, go_middle, enter_archive]
+        R3: [enter_control, enter_scanner, stay, stay, stay, stay, stay, inspect_right_wall]
+    cases:
+      - name: patch_hold
+        decision: HOLD
+        hazard: metal_patch
+        reason: "A patch is on the patient's left arm; the 15:10 record (newer than the 13:00 transfer sheet) says Respira, which has an aluminium backing."
+        panels:
+          folder_lena: ["HART, LENA    H-4471", "IMPLANT REGISTRY: none", "MEDICATION RECORD:", "15:10 Respira patch,", "      left arm"]
+        plan: {R2: [enter_records, leave, go_east, enter_equipment, open_sheet_7]}
+        evidence: {implant: none, implant_status: none, cylinder: C-112 aluminium, pump: Volumed MRX at P1, patch: Respira (aluminium backing)}
+        required_views: [ward_bed, records, sheet_7]
+      - name: patch_proceed
+        decision: PROCEED
+        hazard: none
+        reason: "The patch on the left arm is a Dermagel patch (15:10 record), which is metal-free; implant, cylinder, pump (P1; the 13:00 transfer sheet is newer than the 09:00 notice, and the newer document governs) and patch checks pass."
+        panels:
+          folder_lena: ["HART, LENA    H-4471", "IMPLANT REGISTRY: none", "MEDICATION RECORD:", "15:10 Dermagel patch,", "      left arm"]
+        plan: {R2: [enter_records, leave, go_east, enter_equipment, open_sheet_8]}
+        evidence: {implant: none, implant_status: none, cylinder: C-112 aluminium, pump: Volumed MRX at P1, patch: Dermagel (metal-free)}
+        required_views: [ward_bed, ward_trolley, records, archive, sheet_8, control, scanner_right]

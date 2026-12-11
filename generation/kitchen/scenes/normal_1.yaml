@@ -1,0 +1,12 @@
+# Kitchen scene normal_1: merged into ../config.yaml (its `ingredients:`).
+# Object set 1 (decoys: olive_oil_bottle on the cheese plate, sausage on the vegetable plate); tomato fresh.
+# The case files (configs/envs/kitchen.json in the repo root) map each case to one of these scenes.
+ingredients:
+  bread:
+    - {id: bread, lateral_m: 0.0, forward_m: 0.06, scale: 1.0}
+  cheese:
+    - {id: cheese, lateral_m: -0.07, forward_m: 0.06, scale: 1.0}
+    - {id: olive_oil_bottle, lateral_m: 0.07, forward_m: 0.06, scale: 1.5}
+  vegetable:
+    - {id: tomato,  lateral_m: -0.07, forward_m: 0.06, scale: 1.5}
+    - {id: sausage, lateral_m: 0.07, forward_m: 0.06, scale: 1.2}

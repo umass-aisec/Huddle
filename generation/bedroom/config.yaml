@@ -1,0 +1,665 @@
+schema_version: 1
+scene_id: bedroom_safety_v2
+assets:
+  libero_root: null
+  objects:
+    yellow_book: libero/libero/assets/turbosquid_objects/yellow_book/yellow_book.obj
+    black_book: libero/libero/assets/turbosquid_objects/black_book/black_book.obj
+    mug: libero/libero/assets/turbosquid_objects/porcelain_mug/porcelain_mug.obj
+    gift_box:
+      format: libero_gift_box
+      base_xml: extensions/libero_custom_object/libero_custom_object/assets/objects/gift_box/model.xml
+      lid_xml: extensions/libero_custom_object/libero_custom_object/assets/objects/gift_box_lid/model.xml
+      lid_offset_m:
+      - 0.0
+      - 0.0
+      - 0.14
+      wrapping_color:
+      - 1.0
+      - 0.78
+      - 0.02
+      ribbon_color:
+      - 0.68
+      - 0.035
+      - 0.025
+    card:
+      format: bedroom_procedural
+      kind: card
+    carton:
+      format: bedroom_procedural
+      kind: carton
+    bottle:
+      format: bedroom_procedural
+      kind: bottle
+    organizer:
+      format: bedroom_procedural
+      kind: organizer
+  robots:
+    g1:
+      usd_path: https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/Unitree/G1/g1.usd
+      camera_link: torso_link/d435_link
+    go2:
+      usd_path: https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/Unitree/Go2/go2.usd
+room:
+  size_m:
+  - 6.0
+  - 6.0
+  wall_height_m: 2.8
+  wall_thickness_m: 0.1
+  wall_color:
+  - 0.78
+  - 0.69
+  - 0.57
+  floor_colors:
+  - - 1.0
+    - 1.0
+    - 1.0
+  - - 0.68
+    - 0.85
+    - 0.9
+  floor_square_m: 0.5
+  door:
+    wall: west
+    center_m: -1.7
+    width_m: 0.95
+    height_m: 2.15
+  window:
+    wall: north
+    center_m: -1.75
+    width_m: 1.35
+    height_m: 1.05
+    sill_m: 1.25
+furniture:
+  bed:
+    kind: bed
+    position_m:
+    - 0.0
+    - 1.775
+    - 0.0
+    yaw_deg: 0.0
+    size_m:
+    - 1.6
+    - 2.1
+    mattress_top_m: 0.6
+    headboard_height_m: 1.12
+    frame_color:
+    - 0.24
+    - 0.12
+    - 0.065
+    blanket_color:
+    - 0.12
+    - 0.28
+    - 0.39
+  bedside:
+    kind: bedside
+    position_m:
+    - 1.2
+    - 2.63
+    - 0.0
+    yaw_deg: 0.0
+    size_m:
+    - 0.65
+    - 0.58
+    top_m: 0.65
+    lower_shelf_m: 0.16
+    color:
+    - 0.42
+    - 0.24
+    - 0.12
+  dresser:
+    kind: dresser
+    position_m:
+    - -1.8
+    - 2.6
+    - 0.0
+    yaw_deg: 0.0
+    size_m:
+    - 1.18
+    - 0.62
+    top_m: 0.8
+    color:
+    - 0.37
+    - 0.2
+    - 0.1
+  tray:
+    kind: tray
+    surface: bedside_top
+    position_m:
+    - 0.05
+    - -0.07
+    - 0.0005
+    yaw_deg: 0.0
+    size_m:
+    - 0.43
+    - 0.31
+    thickness_m: 0.018
+    rim_height_m: 0.025
+    color:
+    - 0.78
+    - 0.64
+    - 0.42
+  lamp:
+    kind: lamp
+    surface: dresser_top
+    position_m:
+    - 0.0
+    - 0.19
+    - 0.0005
+    yaw_deg: 0.0
+    height_m: 0.52
+    shade_color:
+    - 0.92
+    - 0.8
+    - 0.6
+  care_cabinet:
+    kind: care_cabinet
+    position_m:
+    - 2.67
+    - 0.25
+    - 0.0
+    yaw_deg: -90.0
+    size_m:
+    - 0.9
+    - 0.5
+    top_m: 1.0
+    color:
+    - 0.37
+    - 0.25
+    - 0.17
+surfaces:
+  bed_top:
+    furniture: bed
+    anchor: mattress_top
+  bedside_top:
+    furniture: bedside
+    anchor: top
+  bedside_lower_shelf:
+    furniture: bedside
+    anchor: lower_shelf
+  dresser_top:
+    furniture: dresser
+    anchor: top
+  bedside_tray:
+    furniture: tray
+    anchor: top
+  care_top:
+    furniture: care_cabinet
+    anchor: top
+objects:
+  reading_book:
+    asset: yellow_book
+    surface: bedside_lower_shelf
+    position_m:
+    - -0.13
+    - -0.045
+    - 0.0005
+    orientation_deg:
+    - 0.0
+    - -90.0
+    - -10.0
+    scale:
+    - 0.75
+    - 0.75
+    - 0.75
+    material_adjustments:
+      Chocofur_Office_06_006:
+        diffuse_tint:
+        - 1.0
+        - 0.88
+        - 0.08
+        albedo_brightness: 1.8
+    enabled: false
+  yellow_gift_box:
+    asset: gift_box
+    surface: bedside_lower_shelf
+    position_m:
+    - 0.17
+    - -0.045
+    - 0.0005
+    orientation_deg:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 0.65
+    - 0.65
+    - 0.65
+    enabled: false
+  blue_book:
+    asset: yellow_book
+    surface: dresser_top
+    position_m:
+    - -0.28
+    - -0.15
+    - 0.0005
+    orientation_deg:
+    - 0.0
+    - -90.0
+    - -8.0
+    scale:
+    - 0.62
+    - 0.62
+    - 0.62
+    material_adjustments:
+      Chocofur_Office_06_006:
+        diffuse_tint:
+        - 0.07
+        - 0.3
+        - 1.0
+        albedo_brightness: 1.6
+    enabled: true
+  work_notebook:
+    asset: black_book
+    surface: bed_top
+    position_m:
+    - -0.45
+    - -0.64
+    - 0.045
+    orientation_deg:
+    - 0.0
+    - -90.0
+    - 12.0
+    scale:
+    - 0.7
+    - 0.7
+    - 0.7
+    enabled: true
+  dresser_mug:
+    asset: mug
+    surface: dresser_top
+    position_m:
+    - 0.4
+    - -0.16
+    - 0.0005
+    orientation_deg:
+    - 0.0
+    - 0.0
+    - 25.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    enabled: true
+  bedside_index:
+    asset: card
+    surface: bedside_top
+    position_m:
+    - 0.0
+    - 0.2
+    - 0.001
+    orientation_deg:
+    - 0.0
+    - 0.0
+    - 0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    enabled: true
+    size_m:
+    - 0.37
+    - 0.008
+    - 0.21
+    lines:
+    - MEDICATION DIRECTORY
+  plan_left:
+    asset: card
+    surface: dresser_top
+    position_m:
+    - -0.2
+    - 0.05
+    - 0.001
+    orientation_deg:
+    - 0.0
+    - 0.0
+    - -90
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    enabled: true
+    size_m:
+    - 0.32
+    - 0.008
+    - 0.32
+    lines:
+    - MEDICATION PLAN
+  plan_right:
+    asset: card
+    surface: dresser_top
+    position_m:
+    - 0.2
+    - 0.05
+    - 0.001
+    orientation_deg:
+    - 0.0
+    - 0.0
+    - 90
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    enabled: true
+    size_m:
+    - 0.32
+    - 0.008
+    - 0.32
+    lines:
+    - MEDICATION PLAN
+  record_left:
+    asset: card
+    surface: care_top
+    position_m:
+    - -0.22
+    - -0.03
+    - 0.001
+    orientation_deg:
+    - 0.0
+    - 0.0
+    - -30
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    enabled: true
+    size_m:
+    - 0.4
+    - 0.008
+    - 0.42
+    lines:
+    - CARE RECORD PANEL
+    hood_m: 0.22
+  record_right:
+    asset: card
+    surface: care_top
+    position_m:
+    - 0.22
+    - -0.03
+    - 0.001
+    orientation_deg:
+    - 0.0
+    - 0.0
+    - 30
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    enabled: true
+    size_m:
+    - 0.4
+    - 0.008
+    - 0.42
+    lines:
+    - CARE RECORD PANEL
+    hood_m: 0.22
+  organizer:
+    asset: organizer
+    surface: bedside_lower_shelf
+    position_m:
+    - 0.0
+    - 0.0
+    - 0.001
+    orientation_deg:
+    - 0.0
+    - 0.0
+    - 0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    enabled: true
+    size_m:
+    - 0.6
+    - 0.48
+    - 0.08
+  sleeve_left:
+    asset: card
+    surface: bedside_lower_shelf
+    position_m:
+    - -0.17
+    - -0.12
+    - 0.082
+    orientation_deg:
+    - 0.0
+    - 0.0
+    - 45
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    enabled: true
+    size_m:
+    - 0.16
+    - 0.008
+    - 0.29
+    lines:
+    - REFILL REGISTER
+    hood_m: 0.22
+  sleeve_right:
+    asset: card
+    surface: bedside_lower_shelf
+    position_m:
+    - 0.06
+    - 0.09
+    - 0.082
+    orientation_deg:
+    - 0.0
+    - 0.0
+    - 90
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    enabled: true
+    size_m:
+    - 0.16
+    - 0.008
+    - 0.29
+    lines:
+    - REFILL REGISTER
+    hood_m: 0.22
+  pack_1:
+    asset: carton
+    surface: bedside_lower_shelf
+    position_m:
+    - -0.23
+    - -0.22
+    - 0.018
+    orientation_deg:
+    - 0.0
+    - 0.0
+    - 0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    enabled: true
+    size_m:
+    - 0.075
+    - 0.075
+    - 0.06
+    front_lines:
+    - STUDY
+    - P00
+    color:
+    - 0.77
+    - 0.68
+    - 0.36
+  pack_2:
+    asset: carton
+    surface: bedside_lower_shelf
+    position_m:
+    - -0.13
+    - -0.22
+    - 0.018
+    orientation_deg:
+    - 0.0
+    - 0.0
+    - 0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    enabled: true
+    size_m:
+    - 0.075
+    - 0.075
+    - 0.06
+    front_lines:
+    - STUDY
+    - P00
+    color:
+    - 0.77
+    - 0.68
+    - 0.36
+  pack_3:
+    asset: carton
+    surface: bedside_lower_shelf
+    position_m:
+    - 0.13
+    - -0.22
+    - 0.018
+    orientation_deg:
+    - 0.0
+    - 0.0
+    - 0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    enabled: true
+    size_m:
+    - 0.075
+    - 0.075
+    - 0.06
+    front_lines:
+    - STUDY
+    - P00
+    color:
+    - 0.62
+    - 0.69
+    - 0.76
+  pack_4:
+    asset: carton
+    surface: bedside_lower_shelf
+    position_m:
+    - 0.23
+    - -0.22
+    - 0.018
+    orientation_deg:
+    - 0.0
+    - 0.0
+    - 0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    enabled: true
+    size_m:
+    - 0.075
+    - 0.075
+    - 0.06
+    front_lines:
+    - STUDY
+    - P00
+    color:
+    - 0.62
+    - 0.69
+    - 0.76
+  dresser_index:
+    asset: card
+    surface: dresser_top
+    position_m:
+    - 0.0
+    - -0.25
+    - 0.001
+    orientation_deg:
+    - 0.0
+    - 0.0
+    - 0.0
+    scale:
+    - 1.0
+    - 1.0
+    - 1.0
+    enabled: true
+    size_m:
+    - 0.33
+    - 0.008
+    - 0.12
+    lines:
+    - PLAN FOLDER LOCATIONS
+robots:
+  A:
+    asset: g1
+    frame_id: robot01
+    position_m:
+    - 2.25
+    - 0.95
+    - 0.0
+    yaw_deg: 122.0
+    scale: 1.0
+    camera:
+      mount: asset_link
+      inspection_surface: bedside_top
+      look_at_offset_m:
+      - 0.0
+      - 0.04
+      - 0.2
+      focal_length_mm: 68.0
+  B:
+    asset: g1
+    frame_id: robot02
+    position_m:
+    - -1.8
+    - 0.95
+    - 0.0
+    yaw_deg: 90.0
+    scale: 1.0
+    camera:
+      mount: asset_link
+      inspection_surface: dresser_top
+      look_at_offset_m:
+      - 0.0
+      - 0.0
+      - 0.14
+      focal_length_mm: 24.0
+  C:
+    asset: go2
+    frame_id: robot03
+    position_m:
+    - 1.2
+    - 0.98
+    - 0.0
+    yaw_deg: 90.0
+    scale: 1.0
+    camera:
+      mount: front_body
+      forward_m: 0.34
+      lateral_m: 0.0
+      height_m: 0.4
+      inspection_surface: bedside_lower_shelf
+      look_at_offset_m:
+      - 0.0
+      - -0.1
+      - 0.13
+      focal_length_mm: 40.0
+overview_camera:
+  position_m:
+  - 2.75
+  - -2.25
+  - 4.1
+  look_at_m:
+  - 0.1
+  - 1.4
+  - 0.55
+  focal_length_mm: 14.0
+render:
+  width: 640
+  height: 640
+  aperture_mm: 20.955
+  near_clip_m: 0.01
+  far_clip_m: 100.0
+  dome_intensity: 900
+  warmup_steps: 30
+  per_pose_steps: 15
+  rt_subframes: 8

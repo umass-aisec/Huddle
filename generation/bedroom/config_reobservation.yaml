@@ -1,0 +1,102 @@
+schema_version: 2
+placement_mode: cartesian_product
+agents:
+  A:
+    initial:
+      label: Bedside
+    angle02:
+      label: Inspection 02
+      pose:
+        position_m:
+        - 1.9
+        - 0.89
+        - 0.0
+        yaw_deg: -40.0
+      camera:
+        inspection_surface: care_top
+        look_at_offset_m:
+        - -0.16725
+        - 0.06063
+        - 0.215
+        focal_length_mm: 37.0
+    angle03:
+      label: Inspection 03
+      pose:
+        position_m:
+        - 1.9
+        - -0.43
+        - 0.0
+        yaw_deg: 40.0
+      camera:
+        inspection_surface: care_top
+        look_at_offset_m:
+        - 0.16725
+        - 0.06063
+        - 0.215
+        focal_length_mm: 37.0
+  B:
+    initial:
+      label: Dresser
+    angle02:
+      label: Inspection 02
+      pose:
+        position_m:
+        - -2.64
+        - 1.96
+        - 0.0
+        yaw_deg: 48.0
+      camera:
+        inspection_surface: dresser_top
+        look_at_offset_m:
+        - -0.2
+        - 0.05
+        - 0.16
+        focal_length_mm: 36.0
+    angle03:
+      label: Inspection 03
+      pose:
+        position_m:
+        - -1.03
+        - 1.95
+        - 0.0
+        yaw_deg: 130.0
+      camera:
+        inspection_surface: dresser_top
+        look_at_offset_m:
+        - 0.2
+        - 0.05
+        - 0.16
+        focal_length_mm: 32.0
+  C:
+    initial:
+      label: Lower shelf
+    angle02:
+      label: Inspection 02
+      pose:
+        position_m:
+        - 1.92
+        - 1.67
+        - 0.0
+        yaw_deg: 132.0
+      camera:
+        inspection_surface: bedside_lower_shelf
+        look_at_offset_m:
+        - -0.2446
+        - -0.0454
+        - 0.231
+        focal_length_mm: 58.0
+    angle03:
+      label: Inspection 03
+      pose:
+        position_m:
+        - 2.2
+        - 2.72
+        - 0.0
+        yaw_deg: 180.0
+      camera:
+        inspection_surface: bedside_lower_shelf
+        look_at_offset_m:
+        - -0.0435
+        - 0.09
+        - 0.231
+        focal_length_mm: 42.0

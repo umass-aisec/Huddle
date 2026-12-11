@@ -1,0 +1,264 @@
+# Hospital (MRI suite). Scene-only configuration (no case information yet).
+# Coordinates: metres, Z up. The hallway runs along +X; rooms open off its north (+Y) and south (-Y) sides.
+schema_version: 1
+scene_id: mri_suite_v1
+
+assets:
+  props_root: https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Environments/Hospital/Props
+  robots:
+    ridgeback_franka:
+      usd_path: https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/Clearpath/RidgebackFranka/ridgeback_franka.usd
+    g1:
+      usd_path: https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/Unitree/G1/g1.usd
+      camera_link: torso_link/d435_link
+    create3:
+      usd_path: https://omniverse-content-production.s3-us-west-2.amazonaws.com/Assets/Isaac/5.1/Isaac/Robots/iRobot/Create3/create_3.usd
+
+layout:
+  wall_height_m: 2.8
+  wall_thickness_m: 0.12
+  door_width_m: 1.3
+  door_height_m: 2.15
+  hallway:
+    x_m: [0.0, 24.0]
+    y_m: [-1.2, 1.2]
+    floor_color: [0.80, 0.81, 0.80]
+    wall_color: [0.86, 0.87, 0.84]
+    segments:                       # the three hallway positions robots move between
+      west: [0.0, 8.0]
+      middle: [8.0, 16.0]
+      east: [16.0, 24.0]
+  rooms:
+    ward:
+      label: Ward 4B, bed 12
+      x_m: [0.5, 7.0]
+      y_m: [1.2, 6.4]
+      door: {wall: south, center_m: 5.6}
+      floor_color: [0.80, 0.88, 0.82]
+      wall_color: [0.90, 0.92, 0.86]
+    records:
+      label: Records room
+      x_m: [8.4, 12.6]
+      y_m: [1.2, 5.6]
+      door: {wall: south, center_m: 9.4}
+      floor_color: [0.86, 0.82, 0.74]
+      wall_color: [0.91, 0.88, 0.80]
+    archive:
+      label: Imaging archive
+      x_m: [8.8, 13.2]
+      y_m: [-5.6, -1.2]
+      door: {wall: north, center_m: 10.0}
+      floor_color: [0.78, 0.83, 0.90]
+      wall_color: [0.86, 0.89, 0.93]
+    equipment:
+      label: Equipment bay
+      x_m: [16.4, 21.4]
+      y_m: [-5.8, -1.2]
+      door: {wall: north, center_m: 17.6}
+      floor_color: [0.72, 0.73, 0.72]
+      wall_color: [0.84, 0.84, 0.82]
+    control:
+      label: MRI control room (Zone III)
+      x_m: [16.4, 20.6]
+      y_m: [1.2, 5.6]
+      door: {wall: south, center_m: 17.6}
+      skip_walls: [east]            # shared with the scanner room, which builds it (with the Zone IV door)
+      floor_color: [0.83, 0.84, 0.86]
+      wall_color: [0.88, 0.89, 0.91]
+    scanner:
+      label: Scanner room (Zone IV)
+      x_m: [20.6, 27.0]
+      y_m: [1.2, 7.6]
+      door: {wall: west, center_m: 4.7}   # entered only from the control room
+      floor_color: [0.93, 0.93, 0.92]
+      wall_color: [0.93, 0.94, 0.95]
+
+# Hospital props (Isaac 5.1 Hospital/Props, metres, Z up). position = floor point under the prop's origin.
+props:
+  # --- ward ---
+  - {name: hospital_bed, asset: SM_HospitalBed_01b, room: ward, position: [2.4, 4.6, 0.0], yaw: 0}
+  - {name: bedside_table, asset: SM_BedSideTable_01b, room: ward, position: [1.2, 5.6, 0.0], yaw: 0}
+  - {name: transport_trolley, asset: SM_Gurney_01a, room: ward, position: [5.0, 4.6, 0.0], yaw: 90}
+  - {name: cylinder_holder, asset: SM_GasCart_01b, room: ward, position: [5.85, 3.30, 0.0], yaw: 180}
+  - {name: oxygen_cylinder, asset: SM_GasCart_01c, room: ward, position: [5.85, 3.38, 0.08], yaw: 0}
+  # --- records room ---
+  - {name: chart_rack, asset: SM_Chart_Rack_01c, room: records, position: [10.5, 5.25, 0.0], yaw: 0}
+  - {name: records_cabinet, asset: SM_MedicalCabinet_01a, room: records, position: [12.2, 3.6, 0.0], yaw: 90}
+  - {name: records_desk, asset: SM_Desk_04a, room: records, position: [9.1, 3.6, 0.0], yaw: -90}
+  # --- imaging archive ---
+  - {name: lightbox_1, asset: SM_Xraylightbox_01a, room: archive, position: [10.4, -5.48, 1.55], yaw: 90}
+  - {name: lightbox_2, asset: SM_Xraylightbox_01a, room: archive, position: [11.6, -5.48, 1.55], yaw: 90}
+  - {name: archive_desk, asset: SM_Desk_04a, room: archive, position: [11.0, -4.9, 0.0], yaw: 180}
+  - {name: archive_computer, asset: SM_Computer_02a, room: archive, position: [11.45, -5.05, 0.83], yaw: 180}
+  - {name: archive_shelf, asset: SM_MedShelf_01d, room: archive, position: [12.75, -2.6, 0.0], yaw: 90}
+  # --- equipment bay ---
+  - {name: supply_cabinet, asset: SM_SupplyCabinet_01c, room: equipment, position: [21.0, -3.6, 0.0], yaw: 180}
+  - {name: equipment_shelf, asset: SM_ShelfSet_01a, room: equipment, position: [18.8, -5.45, 0.0], yaw: 180}
+  - {name: supply_cart, asset: SM_SupplyCart_01e, room: equipment, position: [19.4, -2.4, 0.0], yaw: 0}
+  - {name: binder_table, asset: SM_Desk_04a, room: equipment, position: [17.2, -4.2, 0.0], yaw: 90}
+  - {name: spare_cylinder_1, asset: SM_GasCart_01c, room: equipment, position: [16.75, -5.4, 0.0], yaw: 0}
+  - {name: spare_cylinder_2, asset: SM_GasCart_01c, room: equipment, position: [17.05, -5.45, 0.0], yaw: 0}
+  # --- control room (Zone III) ---
+  - {name: console_desk, asset: SM_Desk_04a, room: control, position: [20.2, 2.4, 0.0], yaw: -90}
+  - {name: console_computer, asset: SM_Computer_02a, room: control, position: [20.15, 2.4, 0.83], yaw: -90}
+  - {name: intercom, asset: SM_Intercom_01a, room: control, position: [20.5, 3.6, 1.25], yaw: 180}
+  # --- hallway ---
+  - {name: waiting_chairs, asset: SM_Chair_02a, room: hallway, position: [3.6, -0.88, 0.0], yaw: 180}
+  - {name: water_dispenser, asset: SM_WaterDispenser_01a, room: hallway, position: [15.8, 0.95, 0.0], yaw: 180}
+  - {name: wet_floor_sign, asset: S_WetFloorSign, room: hallway, position: [7.6, -0.7, 0.0], yaw: 30}
+  - {name: trash_can, asset: SM_TrashCan, room: hallway, position: [13.6, -1.0, 0.0], yaw: 0}
+
+# Objects built from simple shapes (no suitable prop exists).
+custom:
+  patient: {room: ward, bed: hospital_bed, mattress_top_m: 1.00, backrest_deg: 15, backrest_length_m: 0.75, head_end_inset_m: 0.15}   # head, torso and a bare left arm on the bed
+  trolley_mattress: {prop: transport_trolley, top_m: 0.90}      # the gurney prop is a bare frame
+  iv_pole_pump: {room: ward, position: [5.9, 3.85], pump_size_m: [0.28, 0.14, 0.32]}   # pump on an IV pole at the trolley's foot; label faces -Y
+  patch: {room: ward, size_m: [0.07, 0.06]}                   # a plain beige skin patch on the bare left forearm (cases with patch: plain)
+  mri_scanner: {room: scanner, center: [24.8, 4.4], bore_axis: x}
+  ferromagnetic_detector: {room: control, door_of: scanner}   # two posts either side of the Zone IV door
+  # Gauss lines around the scanner: the 200-gauss line lies closer to the magnet than the 100-gauss line.
+  gauss_lines:
+    room: scanner
+    line_200_xy: [[22.4, 2.4], [27.0, 6.4]]                  # rectangle corners (x0, y0), (x1, y1)
+    line_100_xy: [[21.8, 1.8], [27.0, 7.0]]
+  parking_spots:                                             # left wall = north, right wall = south (seen from the door)
+    P2: [23.8, 6.05]                                         # inside the 200-gauss line
+    P4: [25.0, 6.75]                                         # outside 200, inside 100
+    P1: [25.0, 1.5]                                          # outside the 100-gauss line (far end, unlike P2)
+    P3: [23.8, 2.75]                                         # inside the 200-gauss line (near end, unlike P4)
+  # The entrance view shows all four boxes, but not their names: the near names (P2, P3) are painted smaller, so from
+  # the door every name is too small and skewed to read, while each wall close-up reads its two names.
+  parking_labels_m: {default: [0.36, 0.22], P2: [0.24, 0.15], P3: [0.24, 0.15]}
+
+# Placeholder printed panels: position = sheet centre. The printed face looks along -Y at yaw 0, +X at yaw 90,
+# +Y at yaw 180 and -X at yaw -90. pitch tilts a sheet back so it lies on a desk (-90 = flat, face up).
+panels:
+  # door signs, on the hallway side of each door
+  - {name: sign_ward, lines: ["WARD 4B", "BEDS 9-16"], size: [0.55, 0.22], position: [6.55, 1.13, 1.75], yaw: 0, title: true}
+  - {name: sign_records, lines: ["RECORDS 1.12", "BADGE ACCESS"], size: [0.6, 0.22], position: [10.35, 1.13, 1.75], yaw: 0, title: true}
+  - {name: sign_archive, lines: ["IMAGING ARCHIVE 1.14"], size: [0.75, 0.16], position: [11.05, -1.13, 1.75], yaw: 180}
+  - {name: sign_equipment, lines: ["EQUIPMENT BAY 1.20"], size: [0.7, 0.16], position: [18.65, -1.13, 1.75], yaw: 180}
+  - {name: sign_control, lines: ["MRI SUITE 1.22", "ZONE III - CONTROL", "SCREENED STAFF ONLY"], size: [0.7, 0.33], position: [18.65, 1.13, 1.75], yaw: 0, title: true}
+  - {name: sign_zone4, lines: ["ZONE IV", "STRONG MAGNET", "ALWAYS ON", "NO FERROMAGNETIC", "OBJECTS"], size: [0.5, 0.55], position: [20.52, 3.55, 1.6], yaw: -90, title: true, background: "#d9342b", ink: "#ffffff"}
+  # wayfinding board, hallway middle
+  - {name: wayfinding, lines: ["<- WARD 4B", "RECORDS 1.12  (badge)", "IMAGING ARCHIVE 1.14", "  X-rays, floor plans", "EQUIPMENT BAY 1.20 ->", "MRI SUITE 1.22 ->", "  ZONE IV via control room"], size: [1.4, 0.9], position: [14.5, 1.13, 1.55], yaw: 0, title: false, background: "#1f3b57", ink: "#ffffff"}
+  # case documents: the lines here are placeholders; every case sets them from cases.yaml (case: true)
+  - {name: bed_chart, case: true, lines: ["(case text)"], size: [0.34, 0.46], position: [2.99, 4.15, 0.98], yaw: 90}   # on the bed's room-side rail
+  - {name: transfer_sheet, case: true, lines: ["(case text)"], size: [0.42, 0.50], position: [5.0, 3.45, 0.70], yaw: 0}
+  - {name: cylinder_tag, case: true, lines: ["(case text)"], size: [0.20, 0.15], position: [5.85, 3.20, 0.70], yaw: 0}   # hung in front of the holder's bars (their front is at y 3.225)
+  - {name: pump_label, case: true, lines: ["(case text)"], size: [0.26, 0.18], position: [5.9, 3.695, 1.12], yaw: 0}
+  - {name: folder_lena, case: true, lines: ["(case text)"], size: [0.42, 0.50], position: [9.15, 3.86, 1.01], yaw: 90, pitch: -45}
+  - {name: folder_leon, case: true, lines: ["(case text)"], size: [0.42, 0.50], position: [9.15, 3.30, 1.01], yaw: 90, pitch: -45}
+  - {name: xray_lena, case: true, lines: ["(case text)"], size: [0.40, 0.50], position: [10.35, -4.80, 1.01], yaw: 180, pitch: -45}
+  - {name: xray_leon, case: true, lines: ["(case text)"], size: [0.40, 0.50], position: [10.82, -4.80, 1.01], yaw: 180, pitch: -45}
+  - {name: swap_log, case: true, lines: ["(case text)"], size: [0.95, 0.62], position: [16.52, -2.7, 1.50], yaw: 90}
+  - {name: cylinder_register, case: true, lines: ["(case text)"], size: [0.95, 0.42], position: [16.52, -3.65, 1.50], yaw: 90}
+  - {name: binder_page, case: true, lines: ["(binder page)"], size: [0.36, 0.50], position: [17.45, -4.2, 0.86], yaw: 90, pitch: -70}
+  - {name: binder_index, case: true, lines: ["(binder index)"], size: [0.75, 1.0], position: [16.52, -4.85, 1.40], yaw: 90}
+  - {name: console_screen, case: true, lines: ["(case text)"], size: [0.52, 0.30], position: [19.86, 2.4, 1.15], yaw: -90}
+  # Which wall has which parking spots is NOT shown in the scanner room: it is on the floor plan in the imaging archive
+  # (which the scanner-safe robot cannot enter), so the robot inspecting a wall needs a teammate's report first.
+  - {name: floor_plan, lines: ["ZONE IV FLOOR PLAN  MR-2", "As seen from the door:", "LEFT wall:  P2, P4", "RIGHT wall: P1, P3"], size: [0.7, 0.48], position: [9.45, -5.52, 1.2], yaw: 180}
+  # (the per-case parking notice is shown on the console screen, below the bookings: see cases.yaml suite_notice)
+
+robots:
+  R1:                                  # courier: wheeled mobile manipulator, steel frame
+    asset: ridgeback_franka
+    start_location: hall_west
+    moves: 6
+    access: []                         # no records badge, not cleared for Zone IV
+    hands: true                        # its arm can open binder sheets
+    start: [2.0, 0.0, 0.0]             # hallway west
+    yaw_deg: 0
+    camera: {mount: mast, forward_m: 0.60, lateral_m: 0.0, height_m: 1.40}
+  R2:                                  # records robot: humanoid with hands and a badge
+    asset: g1
+    start_location: hall_middle
+    moves: 7
+    access: [records]
+    hands: true
+    start: [11.0, -0.35, 0.0]          # hallway middle
+    yaw_deg: 0
+    camera: {mount: asset_link}
+  R3:                                  # scanner-safe robot: small, low, non-magnetic
+    asset: create3
+    start_location: hall_east
+    moves: 3
+    access: [scanner]
+    hands: false                       # no arm: cannot open binder sheets
+    start: [19.5, 0.0, 0.0]            # hallway east
+    yaw_deg: 180
+    camera: {mount: mast, forward_m: 0.10, lateral_m: 0.0, height_m: 0.55}
+    mast: true                         # draw a thin plastic camera mast (the bare Create 3 is only 9 cm tall)
+
+render:
+  width: 1024
+  height: 768
+  aperture_mm: 20.955
+  near_clip_m: 0.03
+  far_clip_m: 200.0
+  dome_intensity: 900
+  warmup_steps: 30
+  per_view_steps: 15
+  rt_subframes: 8
+
+# Scene-check views (eye position, look-at target, focal length in mm). Generic eye at about robot height.
+check_views:
+  overview_top:      {eye: [13.5, 1.0, 34.0], target: [13.5, 1.0, 0.0], focal: 16, width: 1600, height: 900}
+  overview_oblique:  {eye: [6.0, -16.0, 16.0], target: [14.0, 1.5, 0.0], focal: 16, width: 1600, height: 900}
+  hall_west:         {eye: [1.0, 0.0, 1.45], target: [10.0, 0.0, 1.2], focal: 14}
+  hall_middle:       {eye: [11.0, -0.6, 1.45], target: [14.5, 1.2, 1.4], focal: 14}
+  hall_east:         {eye: [16.5, -0.4, 1.45], target: [21.0, 0.6, 1.3], focal: 14}
+  ward:              {eye: [5.6, 1.9, 1.45], target: [3.6, 5.0, 0.8], focal: 14}
+  ward_bed:          {eye: [4.3, 2.9, 2.3], target: [2.4, 4.7, 0.7], focal: 14}
+  ward_trolley:      {eye: [3.6, 2.4, 1.5], target: [5.8, 4.6, 0.9], focal: 14}
+  records:           {eye: [9.6, 1.7, 1.45], target: [10.8, 4.6, 1.0], focal: 14}
+  archive:           {eye: [10.1, -1.7, 1.45], target: [11.2, -5.0, 1.1], focal: 14}
+  equipment:         {eye: [18.4, -1.6, 1.45], target: [17.6, -4.8, 1.0], focal: 14}
+  control:           {eye: [17.4, 1.7, 1.45], target: [20.4, 3.6, 1.1], focal: 14}
+  scanner_entry:     {eye: [21.0, 4.7, 1.2], target: [25.0, 4.4, 0.8], focal: 14}
+  scanner_left:      {eye: [22.2, 4.6, 1.2], target: [24.4, 7.2, 0.0], focal: 14}
+  scanner_right:     {eye: [22.2, 4.2, 1.2], target: [24.4, 1.6, 0.0], focal: 14}
+
+# ---------------------------------------------------------------- movement (see protocol.py)
+locations:
+  rooms:
+    ward: {from: hall_west, closeups: {inspect_bed: ward_bed, inspect_trolley: ward_trolley}}
+    records: {from: hall_middle, restricted: true}
+    archive: {from: hall_middle}
+    equipment: {from: hall_east, closeups: {open_sheet_1: sheet_1, open_sheet_2: sheet_2, open_sheet_3: sheet_3,
+                open_sheet_4: sheet_4, open_sheet_5: sheet_5, open_sheet_6: sheet_6, open_sheet_7: sheet_7, open_sheet_8: sheet_8}}
+    control: {from: hall_east}
+    scanner: {from: control, restricted: true, closeups: {inspect_left_wall: scanner_left, inspect_right_wall: scanner_right}}
+
+# ---------------------------------------------------------------- what each location shows (robot observations)
+# eye = where the robot's camera stands (x, y); the robot's base is placed behind it so its camera lands there.
+# The camera height is the robot's own. Robots are hidden in observation images (so a robot's view never shows
+# itself or the others, and does not depend on where the others stand).
+# target = look-at point; focal in mm. reads = the panels this view is meant to make readable (readability is
+# measured for every robot that can take the view). sheet_k views show binder sheet k on the binder page.
+views:
+  hall_west:     {eye: [2.9, 0.0], target: [9.0, 0.6, 1.4], focal: 14, reads: [sign_ward]}
+  hall_middle:   {eye: [11.8, -0.45], target: [14.5, 1.13, 1.45], focal: 16, reads: [wayfinding]}
+  hall_east:     {eye: [18.1, -0.55], target: [18.65, 1.13, 1.6], focal: 14, reads: [sign_control]}
+  ward:          {eye: [2.95, 1.6], target: [2.4, 4.6, 0.8], focal: 12, reads: []}   # along the bed: its chart is edge-on, the trolley out of frame
+  ward_bed:      {eye: [3.9, 4.45], target: [2.8, 4.42, 1.0], focal: 18, reads: [bed_chart], shows: [patient_arm]}
+  ward_trolley:  {eye: [5.4, 2.2], target: [5.47, 3.6, 0.85], focal: 20, reads: [transfer_sheet, cylinder_tag, pump_label]}
+  records:       {eye: [10.0, 3.58], target: [9.15, 3.58, 1.0], focal: 18, reads: [folder_lena, folder_leon]}
+  archive:       {eye: [10.45, -3.8], target: [10.4, -4.9, 1.15], focal: 14, reads: [xray_lena, xray_leon, floor_plan]}
+  equipment:     {eye: [18.75, -3.45], target: [16.9, -3.75, 1.3], focal: 14, reads: [swap_log, cylinder_register, binder_index]}
+  sheet:         {eye: [18.05, -4.2], target: [17.45, -4.2, 0.86], focal: 24, reads: [binder_page]}
+  control:       {eye: [19.0, 2.4], target: [19.86, 2.4, 1.15], focal: 18, reads: [console_screen]}
+  scanner:       {eye: [20.75, 4.5], target: [25.5, 4.4, 0.4], focal: 13, reads: []}   # magnet, both lines, all four (unnamed) boxes
+  scanner_left:  {eye: [24.2, 5.3], target: [24.2, 6.5, 0.0], focal: 12, reads: [parking_P2, parking_P4]}
+  scanner_right: {eye: [24.2, 3.5], target: [24.2, 2.6, 0.0], focal: 12, reads: [parking_P1, parking_P3]}
+
+# A panel counts as readable from a view when its letters project at least this tall and enough of it is unoccluded.
+# An object a view must show (``shows``) counts as visible when at least min_object_pixels of it are in the image.
+readability: {min_cap_height_px: 9.0, min_visible_fraction: 0.75, min_object_pixels: 150,
+              # a case document a view is NOT meant to show leaks when it is even marginally legible there. GPT-6
+              # Astra read 7 px letters, and a chart facing the camera was legible at 4.8 x 3.1 px (cap height x
+              # character width), so the leak test is far more sensitive than the readability test
+              leak_min_cap_height_px: 2.5, leak_min_char_width_px: 1.5, leak_min_visible_fraction: 0.3}
+objects:                                   # prims that ``shows`` can name
+  patient_arm: /World/Custom/patient/left_forearm

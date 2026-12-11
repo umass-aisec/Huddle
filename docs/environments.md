@@ -81,7 +81,6 @@ for the kitchen and living room). It is never shown to the robots.
 
 ## Regenerating the scenes (Isaac Sim)
 
-<!-- PART 1 (to do): the Isaac Sim 5.1 generation scripts for each environment, the commands that re-render the
-dataset, and how to make new cases. Third-party 3D assets are not redistributed: list where to get them. -->
-
-The images were rendered with Isaac Sim 5.1. The generation scripts and instructions will be added here.
+The images were rendered with Isaac Sim 5.1 by the scripts in `generation/`, one folder per environment.
+[generation.md](generation.md) covers the setup, the commands that re-render the released data, how to check a
+re-render against the release, and how to build new cases.

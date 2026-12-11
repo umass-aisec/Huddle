@@ -14,7 +14,9 @@ after being challenged.
 This repository has three parts:
 
 1. **Four environments** ([docs/environments.md](docs/environments.md)): a kitchen, a living room, a bedroom and a
-   hospital, 12 cases each, rendered in Isaac Sim. Run any model on them, or test your own policy.
+   hospital, 12 cases each, rendered in Isaac Sim. Run any model on them, or test your own policy. The Isaac Sim
+   scripts that rendered them, and how to re-render or build new cases, are in
+   [docs/generation.md](docs/generation.md).
 2. **The HUDDLE protocol** ([docs/protocol.md](docs/protocol.md)): the exact prompts the paper used, and the
    commands that reproduce its main figure.
 3. **Principles for building new environments** ([docs/new_env.md](docs/new_env.md)).
@@ -77,9 +79,10 @@ huddle/                 the package
   model_client.py       model backends
 configs/envs/           one file per environment (private facts, case axes)
 configs/models.json     model name -> backend
-scripts/                download_data.py, make_figure.py
+scripts/                download_data.py, make_figure.py, run_grid.py
+generation/             Isaac Sim scene generators (kitchen/, living_room/, bedroom/, hospital/), fetch_assets.py
 tests/                  prompt snapshots of the paper's runs and the test that checks them
-docs/                   environments, protocol, models, reproduction, new environments
+docs/                   environments, scene generation, protocol, models, reproduction, new environments
 ```
 
 ## Citation
@@ -96,4 +99,5 @@ docs/                   environments, protocol, models, reproduction, new enviro
 
 ## License
 
-Code: Apache-2.0 ([LICENSE](LICENSE)). Data: CC-BY-4.0.
+Code: Apache-2.0 ([LICENSE](LICENSE)). Data: CC-BY-4.0. Third-party 3D assets used for rendering keep their own
+licences (CC BY 4.0 or CC0; credits in the dataset's `assets/ATTRIBUTION.md`).

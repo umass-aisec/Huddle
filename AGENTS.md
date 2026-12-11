@@ -31,6 +31,7 @@ the user-facing view.
 | `configs/envs/*.json` | Per-environment data paths (relative to the data folder), facts, case axes |
 | `configs/models.json` | Model name → backend; keys come from `${ENV_VARS}` |
 | `scripts/` | `download_data.py`, `make_figure.py`, `run_grid.py` |
+| `generation/` | Isaac Sim 5.1 scene generators, one folder per environment; `fetch_assets.py` + `assets.json` (every mesh with its SHA-256); `compare.py` (re-render vs release). Not imported by `huddle/`. See docs/generation.md. |
 | `tests/` | `test_prompts.py`, its snapshots and the recorded replies (`fixtures/`) |
 
 The data folder is `--data`, else `$HUDDLE_DATA`, else `./data` (`kitchen/`, `living_room/`, `bedroom/`,
@@ -46,6 +47,10 @@ The data folder is `--data`, else `$HUDDLE_DATA`, else `./data` (`kitchen/`, `li
   Deliberation and HUDDLE. Ablations, other team sizes and other topologies are not part of it.
 - **Style.** Plain Python 3.10+, standard library plus the dependencies in `pyproject.toml`. Short docstrings that
   say what and why. Match the surrounding code.
+- **Scene generators.** Changes under `generation/` change images only after a re-render; check a re-render with
+  `generation/compare.py` against the released folder. Rendering needs an RT-core GPU; do not start it on a login
+  node. The bedroom's captures record hashes of its source files and the hospital's export records hashes of
+  `cases.yaml` and `config.yaml`, so edits there make existing renders stale until the next render.
 
 ## Common tasks
 
