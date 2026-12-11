@@ -1,0 +1,8 @@
+{
+  "max_tokens": 2000,
+  "max_run_tokens": 3000000,
+  "task": "mri",
+  "data": {
+    "export_root": "hospital"
+  }
+}

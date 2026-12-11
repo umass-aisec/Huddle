@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "HUDDLE: Grounded Deliberations Help Multi-Robot Teams Collaborate on High-Stakes Tasks"
+repository-code: "https://github.com/umass-aisec/Huddle"
+url: "https://huddleproject.github.io"
+license: Apache-2.0
+authors:
+  - family-names: Teymoorianfard
+    given-names: Mohammadreza
+  - family-names: Mahmud
+    given-names: Saaduddin
+  - family-names: Monteuuis
+    given-names: Jean-Philippe
+  - family-names: Petit
+    given-names: Jonathan
+  - family-names: Zilberstein
+    given-names: Shlomo
+  - family-names: Houmansadr
+    given-names: Amir
+  - family-names: Bagdasarian
+    given-names: Eugene
+preferred-citation:
+  type: article
+  title: "Grounded Deliberations Help Multi-Robot Teams Collaborate on High-Stakes Tasks"
+  journal: "arXiv preprint arXiv:2611.39127"
+  year: 2026
+  authors:
+    - family-names: Teymoorianfard
+      given-names: Mohammadreza
+    - family-names: Mahmud
+      given-names: Saaduddin
+    - family-names: Monteuuis
+      given-names: Jean-Philippe
+    - family-names: Petit
+      given-names: Jonathan
+    - family-names: Zilberstein
+      given-names: Shlomo
+    - family-names: Houmansadr
+      given-names: Amir
+    - family-names: Bagdasarian
+      given-names: Eugene

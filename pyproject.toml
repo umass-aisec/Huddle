@@ -1,0 +1,38 @@
+[project]
+name = "huddle"
+version = "1.0.0"
+description = "HUDDLE: grounded deliberation for multi-robot teams of vision-language models (four environments, the protocol, and the paper's results)"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=2.0",          # type: openai / azure (OpenAI, xAI, vLLM, any OpenAI-compatible server)
+    "anthropic>=0.50",      # type: anthropic
+    "google-genai>=1.0",    # type: google_genai
+    "numpy",
+    "pillow",
+    "matplotlib>=3.8",      # scripts/make_figure.py
+    "huggingface-hub>=0.30", # scripts/download_data.py
+]
+
+[project.optional-dependencies]
+# type: local_hf -- run an open-weight checkpoint in this process (needs a GPU)
+local = ["torch>=2.4", "transformers>=4.50", "accelerate"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2611.39127"
+Website = "https://huddleproject.github.io"
+Dataset = "https://huggingface.co/datasets/mrteymoorian/huddle-multirobot"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["huddle*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

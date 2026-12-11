@@ -1,0 +1,7 @@
+{
+  "max_tokens": 2000,
+  "task": "bedroom",
+  "data": {
+    "export_root": "bedroom"
+  }
+}
