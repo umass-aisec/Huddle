@@ -36,16 +36,16 @@ they are suggestions for future ones, and we have not measured their effect.
   from the actions and the layout. Releasing pieces at fixed rounds is a *(proposed)* variant.
 
 **Information chain**
-
-Treat the required information as a small dependency graph. Each node is one piece: an observation (O) or a private
-fact (P). An edge means one piece is needed to find or interpret another. For example, a chain
-O₀ᶜ + Pᴬ + O_{a1}ᴮ + Pᴬ + Pᶜ + O_{a1}ᶜ mixes robots (superscripts) and pieces that appear only after an action
-(subscript a1). The chain gets harder with:
-
+ 
+List every piece of information the team needs for the decision: things a robot sees, and facts a robot was
+told. Then mark which pieces depend on others, meaning you need one piece to find or understand another. In the
+bedroom, for example, the plan tells Robot C which package to look at, and that package's label tells Robot A
+which record to read. These pieces and the links between them form the information chain. The chain gets harder with:
+ 
 - **Length**: the number of required pieces.
-- **Depth**: the longest path of dependencies, i.e. how sequential the gathering is. In the bedroom the plan says
-  which package to inspect, and the package label says which record to read.
-- **Fan-in**: how many pieces a critical piece depends on, and how many pieces depend on others at all.
+- **Depth**: how many pieces must be found one after another. In the bedroom, the plan, the package label and the
+  record must be read in that order.
+- **Links**: how many other pieces each piece depends on, and how many pieces depend on another at all.
 - **Actions**: how many pieces need an action to obtain, and how much spare budget the robots have. Give budgets that
   allow the needed path with little slack, deny illegal actions instead of crashing (the robot stays put and is told
   why), and record every move in the trace.
