@@ -3,7 +3,7 @@
 An environment for studying team deliberation is good when its cases can only be solved by **pooling**, and when it
 measures pooling and not something else (perception, world knowledge, prompt quirks). This page gives the principles
 behind the four environments, in a form you can use to build a new one by hand or with an automated pipeline, at the
-difficulty you need. Appendix E.1 of the paper gives the same principles in short form.
+difficulty you need. Appendix F of the paper gives the same principles in short form.
 
 The principles have three layers, plus a goal:
 
