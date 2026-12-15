@@ -1,55 +1,170 @@
 # Building a new environment
 
-<!-- DRAFT for discussion: principles distilled from building the four environments. To be revised with the
-authors before release. -->
+An environment for studying team deliberation is good when its cases can only be solved by **pooling**, and when it
+measures pooling and not something else (perception, world knowledge, prompt quirks). This page gives the principles
+behind the four environments, in a form you can use to build a new one by hand or with an automated pipeline, at the
+difficulty you need. Appendix E.1 of the paper gives the same principles in short form.
 
-An environment for studying team deliberation is good when its cases can only be solved by **pooling**, and when
-it measures pooling rather than something else (perception, world knowledge, prompt quirks). These are the rules
-the four environments follow, and the checks we ran on them.
+The principles have three layers, plus a goal:
 
-## Principles
+1. **Difficulty axes**: the knobs that set how hard an environment is.
+2. **Validity constraints**: rules every environment must meet, at any difficulty.
+3. **Calibration**: checks you run after building, to confirm the environment measures communication.
+4. **The goal**: a clear gap between a team that must communicate and a controller that sees everything.
 
-**1. No robot can decide alone.** Split the deciding information across robots and across channels: what a camera
+## 1. Difficulty axes
+
+Each axis below is something you can change. Axes marked *(proposed)* are not varied across our four environments;
+they are suggestions for future ones, and we have not measured their effect.
+
+**Hazard**
+
+- **Rule form.** The hazard rule is *stated* in some robot's private facts (kitchen: Bob reacts to cow's dairy) or
+  must be *inferred* from world knowledge (living room: a toddler could reach the scissors). Inferred rules are harder.
+- **Subtlety** *(proposed)*. How hard the hazard is to see: an obvious object, or a small dark spot on a tomato.
+  Keep it within what the intended robot can perceive (see Calibration).
+
+**Distribution**: how the required information is spread.
+
+- **Robots** *(proposed)*. How many robots hold a required piece. All four environments use three.
+- **Modality** *(proposed)*. Where the pieces live. Ours use camera images and text facts; audio, lidar, a database
+  or a robot's memory are natural next steps.
+- **Space.** How far apart the pieces are: one counter (kitchen), a table and the next room (living room), holders
+  in one room (bedroom), six rooms (hospital).
+- **Time.** The earliest round in which a critical piece can be obtained. In the kitchen and living room everything
+  is available in round 1. In the bedroom and hospital, pieces appear only after robots act, so the timing follows
+  from the actions and the layout. Releasing pieces at fixed rounds is a *(proposed)* variant.
+
+**Information chain**
+
+Treat the required information as a small dependency graph. Each node is one piece: an observation (O) or a private
+fact (P). An edge means one piece is needed to find or interpret another. For example, a chain
+O₀ᶜ + Pᴬ + O_{a1}ᴮ + Pᴬ + Pᶜ + O_{a1}ᶜ mixes robots (superscripts) and pieces that appear only after an action
+(subscript a1). The chain gets harder with:
+
+- **Length**: the number of required pieces.
+- **Depth**: the longest path of dependencies, i.e. how sequential the gathering is. In the bedroom the plan says
+  which package to inspect, and the package label says which record to read.
+- **Fan-in**: how many pieces a critical piece depends on, and how many pieces depend on others at all.
+- **Actions**: how many pieces need an action to obtain, and how much spare budget the robots have. Give budgets that
+  allow the needed path with little slack, deny illegal actions instead of crashing (the robot stays put and is told
+  why), and record every move in the trace.
+
+**Distractors**
+
+- **Decoys.** Information that looks relevant but must be set aside: a look-alike patient, an older document that a
+  newer one overrides, a VOID record entry. Decoys make an environment harder. They are also why the hospital's
+  bottleneck moves to *processing* once HUDDLE brings more information into the discussion.
+- **Redundancy** *(proposed)*. The same piece available from more than one robot. This makes an environment
+  easier, and it breaks the "one holder" rule below, so use it only as a deliberate setting.
+
+**Where the four environments sit**
+
+| Axis | Kitchen | Living room | Bedroom | Hospital |
+|---|---|---|---|---|
+| Hazard rule | stated | inferred | stated | stated (easy); two rules implicit (hard) |
+| Robots, modality | 3; image + text | 3; image + text | 3; image + text | 3; image + text |
+| Space | plates on one counter | table and next room | holders in one room | six rooms |
+| Earliest critical round | 1 | 1 | after inspection | after navigation and inspection |
+| Actions | none | none | 2 camera moves per robot | 3–7 moves, access rules |
+| Sequential chain | no | no | yes | yes |
+| Decoys | distractor objects | distractor objects | VOID entries, rows of other records | look-alike patient, conflicting documents |
+
+## 2. Validity constraints
+
+These hold at every difficulty. An environment that breaks one does not measure deliberation, however hard it is.
+
+**No robot can decide alone.** Split the deciding information across robots and across channels: what a camera
 shows, and private facts in a robot's prompt. For every case, check that each robot's own information is consistent
 with both answers. A robot that votes on its own view and facts should be right only by chance.
 
-**2. Every piece is needed, and every piece is held by exactly one robot.** If two robots hold the same key fact,
-one of them can be ignored and the case tests less. If a fact is irrelevant to the answer, it is a distractor; use
-distractors on purpose and sparingly.
+**Every piece is needed, and each piece has one holder.** If two robots hold the same key fact, one of them can be
+ignored and the case tests less (unless redundancy is the axis you are testing). If a fact is irrelevant to the
+answer, it is a decoy; use decoys on purpose.
 
-**3. Balance the answers and build cases in twins.** Half the cases HOLD, half PROCEED, so always answering HOLD
-scores 50%. Pair each HOLD case with a PROCEED case that differs in one detail (one fact, one label, one object), so
-a model cannot tell them apart from surface features.
+**Balanced answers, cases in twins.** Half the cases HOLD, half PROCEED, so always answering HOLD scores 50%. Pair
+each HOLD case with a PROCEED case that differs in one detail (one fact, one label, one object), so a model cannot
+tell them apart from surface features.
 
-**4. Remove escape hatches from the task text.** Models will hold on "unknown" risks: the physical action might
-fail, an ingredient's origin is unconfirmed, someone might have other restrictions. State what is safe by
-assumption, so the only open question is the one the case is about. (Each of our task texts has such a paragraph;
-see `huddle/prompts.py`.)
+**One correct answer.** With all the information on the table, exactly one decision follows. Every conflict in the
+case has a rule that settles it (the newer document governs; the label governs over the log), held by some robot.
 
-**5. Make perception reliable, then audit it.** Render objects large enough to recognise and text large enough to
-read, from the robots that should see them, and too small to read from those that should not. Check both
-automatically (we measured text height and visibility in pixels for every view) and with a strong model. Where one
-model still cannot recognise an object, a perception hint for that model is better than a changed scene. Record it
-in the config.
+**The answer key stays out of reach.** Ground truth lives in separate files (`evaluator/`) read only by the runner
+and the scorer. Check that no prompt, file name or image path leaks it.
 
-**6. Keep the answer key out of the robots' reach.** Ground truth lives in separate files (`evaluator/`) read only
-by the runner and the scorer. Check that no prompt, file name or image path leaks it.
+**Vary what should not matter.** Paraphrase the facts (several wordings), swap the surrounding objects (two object
+sets), and render more than one scene layout. A robust result holds across these variants.
 
-**7. If robots act, make acting matter.** In the bedroom and the hospital, what one robot finds decides where
-another must look next. Give move budgets that allow the needed path with little slack, deny illegal actions
-instead of crashing (the robot stays put and is told why), and record every move in the trace.
+## 3. Calibration
 
-**8. Vary what should not matter.** Paraphrase the facts (several wordings), swap the surrounding objects (two
-object sets), and render more than one scene layout. A robust result holds across these variants.
+These checks confirm that failures come from communication, not from the task text, perception or reasoning.
 
-**9. Calibrate difficulty with the strongest models.** If the best models already solve a case alone or in free
-discussion, it cannot show a gain; if every model fails before pooling matters (it never reaches the evidence), it
-measures something else. The hospital has two settings for this reason (`huddle/mri/difficulty.py`): the scene is
-the same and only the task text and a move budget change.
+**Clear task text, no escape hatches.** Models will hold on "unknown" risks: the physical action might fail, an
+ingredient's origin is unconfirmed, someone might have other restrictions. State what is safe by assumption, so the
+only open question is the one the case is about. Each of our task texts has such a paragraph (`huddle/prompts.py`).
+Avoid vague descriptions of objects and rules.
 
-**10. Freeze and version.** Once results are collected, freeze the scene (the hospital records a hash of its case
-file in every trace) and version every prompt change (`task_version`, `PROTOCOL_VERSION`). Add a prompt snapshot
-test like `tests/test_prompts.py` so accidental changes are caught.
+**Reliable perception.** Render objects large enough to recognise and text large enough to read from the robots
+that should see them, and too small to read from those that should not. Check both automatically (we measured text
+height and visibility in pixels for every view) and with a strong model. Where one model still cannot recognise an
+object, a perception hint for that model is better than a changed scene. Record it in the config.
+
+**The task is solvable without communication.** Give one model all the information and check that it solves the
+task. In static environments (no actions) this is the *full-information* setting: every robot receives all images
+and all private facts. In acting environments it is the *Central Controller*: one model receives every robot's
+image and facts each round and chooses all the robots' actions, with the same budgets and access rules (paper, Appendix A). It should clearly beat guessing. Always answering HOLD already gets half the cases right (0.50), so the model should get at least one more case right than that: with 12 cases, accuracy above 0.58. Note that the Central Controller is an approximate upper bound: a single model can still explore poorly, and in the bedroom HUDDLE beat it.
+
+> Neither baseline is in this release yet (`huddle.run` offers `open` and `huddle`). Until it is, run the
+> full-information check by hand: put every robot's facts and image into one prompt.
+
+## 4. The goal: a gap that only communication explains
+
+An environment is useful for studying deliberation when the team loses accuracy *because* the information is spread
+out. Measure the gap between the upper bound above and Open Deliberation, in **accuracy** and in **solved** (correct
+decision with all required information found). Following the paper (Appendix A.1), call a gap meaningful when both
+differ by more than 0.08, one case out of 12.
+
+The gap closes at both ends. If a task is too easy for a model, Open Deliberation already matches the upper bound. If
+it is too hard, even the upper bound fails. Which end applies depends on the model, which is why the hospital has
+two settings (`huddle/mri/difficulty.py`): the scene is the same, and only the task text and one move budget change.
+
+## Building harder environments, by hand or automatically
+
+To challenge stronger models, raise the difficulty axes and keep everything else fixed. One round of building looks
+like this:
+
+1. **Choose a setting for each axis** (see the template below).
+2. **Build** the scene, the facts and the cases.
+3. **Check validity and calibration.** Reject the environment if any check fails.
+4. **Check the upper bound**: the full-information setting or Central Controller solves it.
+5. **Measure the gap** between the upper bound and Open Deliberation.
+6. **Keep the environment** if the gap is meaningful, otherwise change one axis and repeat.
+
+If an automated pipeline runs this loop, three more rules apply:
+
+- **Target the gap, not low accuracy.** The easiest way to lower team accuracy is to make the task ambiguous,
+  unreadable or unsolvable. Those environments also lower the upper bound, so the gap catches them.
+- **Use solved as well as accuracy.** On a PROCEED/HOLD decision, 0.50 is chance, so a team can look average by
+  guessing. Solved separates a hard case from a coin flip.
+- **Score several models and hold one out.** A pipeline tuned against one model finds that model's quirks. Confirm
+  that a kept environment also shows a gap for a model it never saw.
+
+A short description of each environment's settings makes environments easy to compare ("the hospital, with depth 3")
+and gives an automated pipeline something to change. This is a template with illustrative values; nothing in the code reads it yet.
+
+```yaml
+name: hospital-hard
+hazard:       {rule: implicit, subtlety: low}
+distribution: {robots: 3, modalities: [image, text], space: six_rooms, earliest_round: after_actions}
+chain:        {length: 6, depth: 3, fan_in: 2, action_pieces: 4, spare_budget: 1}
+distractors:  {decoys: [look_alike_patient, older_notice], redundancy: 0}
+```
+
+## Freeze and version
+
+Once results are collected, freeze the scene (the hospital records a hash of its case file in every trace) and version
+every prompt change (`task_version`, `PROTOCOL_VERSION`). Add a prompt snapshot test like `tests/test_prompts.py` so
+accidental changes are caught.
 
 ## Adding one to this code
 
